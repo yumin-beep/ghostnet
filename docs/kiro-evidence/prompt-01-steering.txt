@@ -1,0 +1,8 @@
+Read docs/requirements/product-requirements.md (sections 4, 6 and 7 especially).
+Create exactly five Kiro steering files in .kiro/steering/ with front matter `inclusion: always`:
+1. product.md - what GhostNet is (resurrecting 1990s Korean dial-up "PC tongsin" networks as a playable web app), target users, tone: haunted but warm, no gore. Fictional network name GhostNet only; never use real Korean network brands, logos or real phone numbers.
+2. tech.md - Vite + TypeScript, no UI framework, Vitest + fast-check property-based tests, static build for GitHub Pages, no server, no paid APIs or services, Web Audio API for synthesized sound only.
+3. structure.md - folder layout: src/terminal, src/shell, src/boards, src/chat, src/door, src/audio, src/content, tests next to sources as *.test.ts, .kiro/ committed at repo root.
+4. english-copy.md - every user-facing string in English (ASCII plus CP437-style box/block characters); no Hangul anywhere in the UI or content; period-flavoured 1990s BBS wording; Korean setting conveyed through English story text.
+5. ansi-style.md - 80x25 grid, 16-colour ANSI palette, blue background default theme, SGR codes supported, every content line fits 80 columns.
+Keep each file concise (under 60 lines). Do not create any other files.
