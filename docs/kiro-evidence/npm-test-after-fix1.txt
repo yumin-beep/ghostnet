@@ -1,0 +1,435 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/terminal/throttle.test.ts (0 test)
+ ❯ src/terminal/bounds.test.ts (12 tests | 5 failed) 5ms
+       × should ensure all generated lines fit within 80 columns 2ms
+       × should ensure total generated content fits within 25 rows 0ms
+       × should reject lines wider than 80 characters 0ms
+       × should handle content exceeding 25 rows gracefully 0ms
+       × should handle files with ANSI escape codes correctly 0ms
+ ❯ src/shell/router.test.ts (15 tests | 6 failed) 13ms
+     × never throws on any input string (Property 5) 2ms
+     × dispatch never throws on any input (Property 5b) 0ms
+     × execute never throws on any input (Property 5c) 0ms
+     × recognizes valid go commands (Property 6a) 0ms
+     × handles very long inputs (1000+ chars) gracefully (Property 11c) 0ms
+     × processes 100+ random inputs without throwing (Acceptance Criterion) 0ms
+ ❯ src/terminal/parser.test.ts (18 tests | 13 failed) 26ms
+       × should produce visually identical output for any ANSI-formatted text 2ms
+       × should update cursor position without modifying previously rendered content 0ms
+       × should parse foreground colors 30-37 1ms
+       × should parse bold formatting 0ms
+       × should parse reverse video 0ms
+       × should handle combined SGR codes 0ms
+       × should handle SGR reset code 0 0ms
+       × should handle cursor positioning with ESC[row;colH 0ms
+       × should track current style across sequences 0ms
+       × should handle bright foreground colors 90-97 0ms
+       × should handle bright background colors 100-107 0ms
+       × should handle code 22 (normal intensity, not bold) 0ms
+       × should handle code 27 (not reversed) 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/terminal/throttle.test.ts [ src/terminal/throttle.test.ts ]
+Error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] [0mUnexpected token
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/terminal/throttle.test.ts:374:15 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m374 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m)[38;5;249m;[0m
+ [38;5;240m    │[0m               ┬  
+ [38;5;240m    │[0m               ╰── 
+[38;5;246m─────╯[0m
+
+  Plugin: vite:oxc
+  File: /Users/kang-yumin/Documents/GitHub/ghostnet/src/terminal/throttle.test.ts
+ ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:7673:19
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:7747:26
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8636:51
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20112:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > never throws on any input string (Property 5)
+TypeError: default.hexa is not a function
+ ❯ src/shell/router.test.ts:37:66
+     35|           fc.constant(undefined),
+     36|           fc.string(),
+     37|           fc.string({ minLength: 1000, maxLength: 1500, unit: fc.hexa(…
+       |                                                                  ^
+     38|           fc.string({ minLength: 10, maxLength: 50, unit: fc.hexa() }),
+     39|           fc.string({ minLength: 100, maxLength: 500 })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > dispatch never throws on any input (Property 5b)
+TypeError: default.hexa is not a function
+ ❯ src/shell/router.test.ts:71:66
+     69|           fc.constant(undefined),
+     70|           fc.string(),
+     71|           fc.string({ minLength: 1000, maxLength: 1500, unit: fc.hexa(…
+       |                                                                  ^
+     72|         ),
+     73|         async (input) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > execute never throws on any input (Property 5c)
+TypeError: default.hexa is not a function
+ ❯ src/shell/router.test.ts:105:65
+    103|           fc.constant(undefined),
+    104|           fc.string(),
+    105|           fc.string({ minLength: 100, maxLength: 1000, unit: fc.hexa()…
+       |                                                                 ^
+    106|         ),
+    107|         async (input) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > recognizes valid go commands (Property 6a)
+TypeError: default.hexa is not a function
+ ❯ src/shell/router.test.ts:131:69
+    129|
+    130|     fc.assert(
+    131|       fc.property(fc.string({ minLength: 1, maxLength: 20, unit: fc.he…
+       |                                                                     ^
+    132|         const input = `go ${keyword}`;
+    133|         const token = router.tokenize(input);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > handles very long inputs (1000+ chars) gracefully (Property 11c)
+TypeError: default.hexa is not a function
+ ❯ src/shell/router.test.ts:341:64
+    339|     fc.assert(
+    340|       fc.asyncProperty(
+    341|         fc.string({ minLength: 1000, maxLength: 5000, unit: fc.hexa() …
+       |                                                                ^
+    342|         async (longInput) => {
+    343|           const token = router.tokenize(longInput);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > processes 100+ random inputs without throwing (Acceptance Criterion)
+TypeError: default.hexa is not a function
+ ❯ src/shell/router.test.ts:399:66
+    397|           fc.constant(undefined),
+    398|           fc.string(),
+    399|           fc.string({ minLength: 1000, maxLength: 2000, unit: fc.hexa(…
+       |                                                                  ^
+    400|           fc.lorem({ maxCount: 100 })
+    401|         ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  src/terminal/bounds.test.ts > Terminal Screen Bounds Validation > Property 1: Generated Screen Content Bounds > should ensure all generated lines fit within 80 columns
+TypeError: default.hexa is not a function
+ ❯ src/terminal/bounds.test.ts:28:65
+     26|           fc.property(
+     27|             fc.array(
+     28|               fc.string({ minLength: 1, maxLength: 80, unit: fc.hexa()…
+       |                                                                 ^
+     29|               { minLength: 1, maxLength: 25 }
+     30|             ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  src/terminal/bounds.test.ts > Terminal Screen Bounds Validation > Property 1: Generated Screen Content Bounds > should ensure total generated content fits within 25 rows
+TypeError: default.hexa is not a function
+ ❯ src/terminal/bounds.test.ts:52:65
+     50|           fc.property(
+     51|             fc.array(
+     52|               fc.string({ minLength: 1, maxLength: 80, unit: fc.hexa()…
+       |                                                                 ^
+     53|               { minLength: 1, maxLength: 25 }
+     54|             ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  src/terminal/bounds.test.ts > Terminal Screen Bounds Validation > Property 2: Terminal Grid Bounds Validation > should reject lines wider than 80 characters
+TypeError: default.hexa is not a function
+ ❯ src/terminal/bounds.test.ts:92:65
+     90|         fc.assert(
+     91|           fc.property(
+     92|             fc.string({ minLength: 81, maxLength: 200, unit: fc.hexa()…
+       |                                                                 ^
+     93|             (longLine: string) => {
+     94|               const grid = new Terminal_Grid();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  src/terminal/bounds.test.ts > Terminal Screen Bounds Validation > Property 2: Terminal Grid Bounds Validation > should handle content exceeding 25 rows gracefully
+TypeError: default.hexa is not a function
+ ❯ src/terminal/bounds.test.ts:120:65
+    118|           fc.property(
+    119|             fc.array(
+    120|               fc.string({ minLength: 1, maxLength: 80, unit: fc.hexa()…
+       |                                                                 ^
+    121|               { minLength: 26, maxLength: 50 }
+    122|             ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  src/terminal/bounds.test.ts > Terminal Screen Bounds Validation > Property 3: Bundled ANSI Screens Validation > should handle files with ANSI escape codes correctly
+TypeError: default.hexa is not a function
+ ❯ src/terminal/bounds.test.ts:197:35
+    195|                 minLength: 1,
+    196|                 maxLength: 80,
+    197|                 unit: fc.oneof(fc.hexa(), fc.constant('\x1b'), fc.cons…
+       |                                   ^
+    198|               }),
+    199|               { minLength: 1, maxLength: 25 }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Property 1: Parse-Render Round-Trip > should produce visually identical output for any ANSI-formatted text
+TypeError: default.hexa is not a function
+ ❯ src/terminal/parser.test.ts:59:65
+     57|           fc.array(
+     58|             fc.oneof(
+     59|               fc.string({ minLength: 0, maxLength: 20, unit: fc.hexa()…
+       |                                                                 ^
+     60|               fc.array(sgrCodeArbitrary, { minLength: 1, maxLength: 3 …
+     61|                 `\x1b[${codes.join(';')}m`
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Property 4: Cursor Positioning Preserves Prior Content > should update cursor position without modifying previously rendered content
+TypeError: default.hexa is not a function
+ ❯ src/terminal/parser.test.ts:186:18
+    184|         minLength: 1,
+    185|         maxLength: 10,
+    186|         unit: fc.hexa()
+       |                  ^
+    187|       });
+    188|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should parse foreground colors 30-37
+AssertionError: expected 7 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 7
+
+ ❯ src/terminal/parser.test.ts:221:34
+    219|       expect(result).toHaveLength(3); // 'R', 'e', 'd'
+    220|       expect(result[0].char).toBe('R');
+    221|       expect(result[0].style.fg).toBe(1); // Red
+       |                                  ^
+    222|     });
+    223|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should parse bold formatting
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:236:36
+    234|
+    235|       const result = parser.parse('\x1b[1mBold');
+    236|       expect(result[0].style.bold).toBe(true);
+       |                                    ^
+    237|     });
+    238|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should parse reverse video
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:243:39
+    241|
+    242|       const result = parser.parse('\x1b[7mReverse');
+    243|       expect(result[0].style.reverse).toBe(true);
+       |                                       ^
+    244|     });
+    245|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle combined SGR codes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:250:36
+    248|
+    249|       const result = parser.parse('\x1b[1;31;44mText');
+    250|       expect(result[0].style.bold).toBe(true);
+       |                                    ^
+    251|       expect(result[0].style.fg).toBe(1); // Red
+    252|       expect(result[0].style.bg).toBe(4); // Blue
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle SGR reset code 0
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:262:42
+    260|       const normalIdx = result.findIndex((p) => p.char === 'N');
+    261|
+    262|       expect(result[boldIdx].style.bold).toBe(true);
+       |                                          ^
+    263|       expect(result[boldIdx].style.fg).toBe(1);
+    264|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle cursor positioning with ESC[row;colH
+AssertionError: expected undefined to deeply equal { row: 9, col: 4 }
+
+- Expected:
+{
+  "col": 4,
+  "row": 9,
+}
+
++ Received:
+undefined
+
+ ❯ src/terminal/parser.test.ts:279:28
+    277|       // Cursor state should be updated
+    278|       const state = parser.getState();
+    279|       expect(state.cursor).toEqual({ row: 9, col: 4 }); // 1-indexed t…
+       |                            ^
+    280|     });
+    281|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should track current style across sequences
+AssertionError: expected 7 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 7
+
+ ❯ src/terminal/parser.test.ts:305:24
+    303|       parser.parse('\x1b[31m'); // Red
+    304|       let state = parser.getState();
+    305|       expect(state.fg).toBe(1);
+       |                        ^
+    306|
+    307|       parser.parse('\x1b[1m'); // Bold
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle bright foreground colors 90-97
+AssertionError: expected 7 to be 9 // Object.is equality
+
+- Expected
++ Received
+
+- 9
++ 7
+
+ ❯ src/terminal/parser.test.ts:322:34
+    320|
+    321|       const result = parser.parse('\x1b[91mBright Red');
+    322|       expect(result[0].style.fg).toBe(9); // Bright red
+       |                                  ^
+    323|     });
+    324|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle bright background colors 100-107
+AssertionError: expected 4 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 4
+
+ ❯ src/terminal/parser.test.ts:329:34
+    327|
+    328|       const result = parser.parse('\x1b[104mBright Blue BG');
+    329|       expect(result[0].style.bg).toBe(12); // Bright blue
+       |                                  ^
+    330|     });
+    331|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle code 22 (normal intensity, not bold)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:337:26
+    335|       parser.parse('\x1b[1m'); // Bold
+    336|       let state = parser.getState();
+    337|       expect(state.bold).toBe(true);
+       |                          ^
+    338|
+    339|       parser.parse('\x1b[22m'); // Normal intensity
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle code 27 (not reversed)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:349:29
+    347|       parser.parse('\x1b[7m'); // Reverse
+    348|       let state = parser.getState();
+    349|       expect(state.reverse).toBe(true);
+       |                             ^
+    350|
+    351|       parser.parse('\x1b[27m'); // Not reversed
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  24 failed | 21 passed (45)
+   Start at  14:48:07
+   Duration  164ms (transform 108ms, setup 0ms, import 143ms, tests 44ms, environment 0ms)
+

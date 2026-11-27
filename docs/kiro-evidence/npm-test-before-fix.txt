@@ -1,0 +1,454 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/terminal/bounds.test.ts (0 test)
+ ❯ src/terminal/throttle.test.ts (7 tests | 4 failed) 9ms
+     × should output characters at timing matching the selected baud rate (±10% tolerance) 4ms
+     × should apply baud rate changes to future characters only 0ms
+     × should not drop or duplicate characters during throttled output 1ms
+     × should correctly report active state 0ms
+ ❯ src/shell/router.test.ts (15 tests | 6 failed) 12ms
+     × never throws on any input string (Property 5) 2ms
+     × dispatch never throws on any input (Property 5b) 0ms
+     × execute never throws on any input (Property 5c) 0ms
+     × recognizes valid go commands (Property 6a) 0ms
+     × handles very long inputs (1000+ chars) gracefully (Property 11c) 0ms
+     × processes 100+ random inputs without throwing (Acceptance Criterion) 0ms
+ ❯ src/terminal/parser.test.ts (18 tests | 13 failed) 25ms
+       × should produce visually identical output for any ANSI-formatted text 2ms
+       × should update cursor position without modifying previously rendered content 0ms
+       × should parse foreground colors 30-37 1ms
+       × should parse bold formatting 0ms
+       × should parse reverse video 0ms
+       × should handle combined SGR codes 0ms
+       × should handle SGR reset code 0 0ms
+       × should handle cursor positioning with ESC[row;colH 0ms
+       × should track current style across sequences 0ms
+       × should handle bright foreground colors 90-97 0ms
+       × should handle bright background colors 100-107 0ms
+       × should handle code 22 (normal intensity, not bold) 0ms
+       × should handle code 27 (not reversed) 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/terminal/bounds.test.ts [ src/terminal/bounds.test.ts ]
+Error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] [0mIdentifier expected. 'import' is a reserved word that cannot be used here.
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/terminal/bounds.test.ts:273:15 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m273 │[0m [38;5;249md[0m[38;5;249me[0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249me[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0mimport[38;5;249m:[0m[38;5;249m [0m[38;5;249m{[0m
+ [38;5;240m    │[0m               ───┬──  
+ [38;5;240m    │[0m                  ╰──── 
+[38;5;246m─────╯[0m
+
+  Plugin: vite:oxc
+  File: /Users/kang-yumin/Documents/GitHub/ghostnet/src/terminal/bounds.test.ts
+ ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:7673:19
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:7747:26
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8636:51
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20112:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > never throws on any input string (Property 5)
+TypeError: default.char256 is not a function
+ ❯ src/shell/router.test.ts:37:26
+     35|           fc.constant(undefined),
+     36|           fc.string(),
+     37|           fc.stringOf(fc.char256(), { minLength: 1000, maxLength: 1500…
+       |                          ^
+     38|           fc.stringOf(fc.alpha(), { minLength: 10, maxLength: 50 }),
+     39|           fc.string({ minLength: 100, maxLength: 500 })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > dispatch never throws on any input (Property 5b)
+TypeError: default.char256 is not a function
+ ❯ src/shell/router.test.ts:71:26
+     69|           fc.constant(undefined),
+     70|           fc.string(),
+     71|           fc.stringOf(fc.char256(), { minLength: 1000, maxLength: 1500…
+       |                          ^
+     72|         ),
+     73|         async (input) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > execute never throws on any input (Property 5c)
+TypeError: default.char256 is not a function
+ ❯ src/shell/router.test.ts:105:26
+    103|           fc.constant(undefined),
+    104|           fc.string(),
+    105|           fc.stringOf(fc.char256(), { minLength: 100, maxLength: 1000 …
+       |                          ^
+    106|         ),
+    107|         async (input) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > recognizes valid go commands (Property 6a)
+TypeError: default.alpha is not a function
+ ❯ src/shell/router.test.ts:131:22
+    129|
+    130|     fc.assert(
+    131|       fc.property(fc.alpha({ minLength: 1, maxLength: 20 }), (keyword)…
+       |                      ^
+    132|         const input = `go ${keyword}`;
+    133|         const token = router.tokenize(input);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > handles very long inputs (1000+ chars) gracefully (Property 11c)
+TypeError: default.char is not a function
+ ❯ src/shell/router.test.ts:341:24
+    339|     fc.assert(
+    340|       fc.asyncProperty(
+    341|         fc.stringOf(fc.char(), { minLength: 1000, maxLength: 5000 }),
+       |                        ^
+    342|         async (longInput) => {
+    343|           const token = router.tokenize(longInput);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  src/shell/router.test.ts > Command_Router Robustness (Property-Based Tests) > processes 100+ random inputs without throwing (Acceptance Criterion)
+TypeError: default.char is not a function
+ ❯ src/shell/router.test.ts:399:26
+    397|           fc.constant(undefined),
+    398|           fc.string(),
+    399|           fc.stringOf(fc.char(), { minLength: 1000, maxLength: 2000 }),
+       |                          ^
+    400|           fc.lorem({ maxCount: 100 })
+    401|         ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Property 1: Parse-Render Round-Trip > should produce visually identical output for any ANSI-formatted text
+TypeError: default.char is not a function
+ ❯ src/terminal/parser.test.ts:59:30
+     57|           fc.array(
+     58|             fc.oneof(
+     59|               fc.stringOf(fc.char(), { minLength: 0, maxLength: 20 }),
+       |                              ^
+     60|               fc.array(sgrCodeArbitrary, { minLength: 1, maxLength: 3 …
+     61|                 `\x1b[${codes.join(';')}m`
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Property 4: Cursor Positioning Preserves Prior Content > should update cursor position without modifying previously rendered content
+TypeError: default.char is not a function
+ ❯ src/terminal/parser.test.ts:183:44
+    181|         .map(([row, col]) => `\x1b[${row};${col}H`);
+    182|
+    183|       const textArbitrary = fc.stringOf(fc.char({ minLength: 32, maxLe…
+       |                                            ^
+    184|         minLength: 1,
+    185|         maxLength: 10,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should parse foreground colors 30-37
+AssertionError: expected 7 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 7
+
+ ❯ src/terminal/parser.test.ts:220:34
+    218|       expect(result).toHaveLength(3); // 'R', 'e', 'd'
+    219|       expect(result[0].char).toBe('R');
+    220|       expect(result[0].style.fg).toBe(1); // Red
+       |                                  ^
+    221|     });
+    222|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should parse bold formatting
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:235:36
+    233|
+    234|       const result = parser.parse('\x1b[1mBold');
+    235|       expect(result[0].style.bold).toBe(true);
+       |                                    ^
+    236|     });
+    237|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should parse reverse video
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:242:39
+    240|
+    241|       const result = parser.parse('\x1b[7mReverse');
+    242|       expect(result[0].style.reverse).toBe(true);
+       |                                       ^
+    243|     });
+    244|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle combined SGR codes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:249:36
+    247|
+    248|       const result = parser.parse('\x1b[1;31;44mText');
+    249|       expect(result[0].style.bold).toBe(true);
+       |                                    ^
+    250|       expect(result[0].style.fg).toBe(1); // Red
+    251|       expect(result[0].style.bg).toBe(4); // Blue
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle SGR reset code 0
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:261:42
+    259|       const normalIdx = result.findIndex((p) => p.char === 'N');
+    260|
+    261|       expect(result[boldIdx].style.bold).toBe(true);
+       |                                          ^
+    262|       expect(result[boldIdx].style.fg).toBe(1);
+    263|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle cursor positioning with ESC[row;colH
+AssertionError: expected undefined to deeply equal { row: 9, col: 4 }
+
+- Expected:
+{
+  "col": 4,
+  "row": 9,
+}
+
++ Received:
+undefined
+
+ ❯ src/terminal/parser.test.ts:278:28
+    276|       // Cursor state should be updated
+    277|       const state = parser.getState();
+    278|       expect(state.cursor).toEqual({ row: 9, col: 4 }); // 1-indexed t…
+       |                            ^
+    279|     });
+    280|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should track current style across sequences
+AssertionError: expected 7 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 7
+
+ ❯ src/terminal/parser.test.ts:304:24
+    302|       parser.parse('\x1b[31m'); // Red
+    303|       let state = parser.getState();
+    304|       expect(state.fg).toBe(1);
+       |                        ^
+    305|
+    306|       parser.parse('\x1b[1m'); // Bold
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle bright foreground colors 90-97
+AssertionError: expected 7 to be 9 // Object.is equality
+
+- Expected
++ Received
+
+- 9
++ 7
+
+ ❯ src/terminal/parser.test.ts:321:34
+    319|
+    320|       const result = parser.parse('\x1b[91mBright Red');
+    321|       expect(result[0].style.fg).toBe(9); // Bright red
+       |                                  ^
+    322|     });
+    323|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle bright background colors 100-107
+AssertionError: expected 4 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 4
+
+ ❯ src/terminal/parser.test.ts:328:34
+    326|
+    327|       const result = parser.parse('\x1b[104mBright Blue BG');
+    328|       expect(result[0].style.bg).toBe(12); // Bright blue
+       |                                  ^
+    329|     });
+    330|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle code 22 (normal intensity, not bold)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:336:26
+    334|       parser.parse('\x1b[1m'); // Bold
+    335|       let state = parser.getState();
+    336|       expect(state.bold).toBe(true);
+       |                          ^
+    337|
+    338|       parser.parse('\x1b[22m'); // Normal intensity
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Unit Tests: SGR Parser > should handle code 27 (not reversed)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:348:29
+    346|       parser.parse('\x1b[7m'); // Reverse
+    347|       let state = parser.getState();
+    348|       expect(state.reverse).toBe(true);
+       |                             ^
+    349|
+    350|       parser.parse('\x1b[27m'); // Not reversed
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  src/terminal/throttle.test.ts > Throttle: Baud Rate Timing Accuracy > should output characters at timing matching the selected baud rate (±10% tolerance)
+Error: Property failed after 1 tests
+{ seed: 730391429, path: "0:0:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: ["2400","          "]
+Shrunk 11 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ asyncThrowIfFailed node_modules/fast-check/lib/fast-check.js:2509:8
+
+Caused by: ReferenceError: requestAnimationFrame is not defined
+ ❯ Throttle.renderLoop src/terminal/throttle.ts:187:7
+ ❯ Throttle.start src/terminal/throttle.ts:121:10
+ ❯ src/terminal/throttle.test.ts:98:22
+ ❯ src/terminal/throttle.test.ts:75:18
+ ❯ AsyncProperty.predicate node_modules/fast-check/lib/fast-check.js:1307:104
+ ❯ AsyncProperty.run node_modules/fast-check/lib/fast-check.js:1241:30
+ ❯ asyncPropertyExecution node_modules/fast-check/lib/fast-check.js:2604:29
+ ❯ asyncRunIt node_modules/fast-check/lib/fast-check.js:2597:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  src/terminal/throttle.test.ts > Throttle: Baud Rate Timing Accuracy > should apply baud rate changes to future characters only
+Error: Property failed after 1 tests
+{ seed: 2006266063, path: "0:0", endOnFailure: true }
+Counterexample: ["2400","14400",20]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ asyncThrowIfFailed node_modules/fast-check/lib/fast-check.js:2509:8
+
+Caused by: ReferenceError: requestAnimationFrame is not defined
+ ❯ Throttle.renderLoop src/terminal/throttle.ts:187:7
+ ❯ Throttle.start src/terminal/throttle.ts:121:10
+ ❯ src/terminal/throttle.test.ts:186:22
+ ❯ src/terminal/throttle.test.ts:146:18
+ ❯ AsyncProperty.predicate node_modules/fast-check/lib/fast-check.js:1307:104
+ ❯ AsyncProperty.run node_modules/fast-check/lib/fast-check.js:1241:30
+ ❯ asyncPropertyExecution node_modules/fast-check/lib/fast-check.js:2604:29
+ ❯ asyncRunIt node_modules/fast-check/lib/fast-check.js:2597:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+ FAIL  src/terminal/throttle.test.ts > Throttle: Baud Rate Timing Accuracy > should not drop or duplicate characters during throttled output
+Error: Property failed after 2 tests
+{ seed: 1815554909, path: "1:0:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: ["2400","          "]
+Shrunk 11 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ asyncThrowIfFailed node_modules/fast-check/lib/fast-check.js:2509:8
+
+Caused by: ReferenceError: requestAnimationFrame is not defined
+ ❯ Throttle.renderLoop src/terminal/throttle.ts:187:7
+ ❯ Throttle.start src/terminal/throttle.ts:121:10
+ ❯ src/terminal/throttle.test.ts:296:22
+ ❯ src/terminal/throttle.test.ts:277:18
+ ❯ AsyncProperty.predicate node_modules/fast-check/lib/fast-check.js:1307:104
+ ❯ AsyncProperty.run node_modules/fast-check/lib/fast-check.js:1241:30
+ ❯ asyncPropertyExecution node_modules/fast-check/lib/fast-check.js:2604:29
+ ❯ asyncRunIt node_modules/fast-check/lib/fast-check.js:2597:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
+
+ FAIL  src/terminal/throttle.test.ts > Throttle: Baud Rate Timing Accuracy > should correctly report active state
+ReferenceError: requestAnimationFrame is not defined
+ ❯ Throttle.renderLoop src/terminal/throttle.ts:187:7
+    185|
+    186|     if (this.queue.length > 0) {
+    187|       this.rafHandle = requestAnimationFrame(this.renderLoop);
+       |       ^
+    188|     } else {
+    189|       this.isRunning = false;
+ ❯ Throttle.start src/terminal/throttle.ts:121:10
+ ❯ src/terminal/throttle.test.ts:348:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  23 failed | 17 passed (40)
+   Start at  14:45:33
+   Duration  158ms (transform 114ms, setup 0ms, import 148ms, tests 46ms, environment 0ms)
+

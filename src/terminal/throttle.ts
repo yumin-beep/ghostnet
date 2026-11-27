@@ -33,6 +33,17 @@ export interface ThrottleOptions {
    * Callback function called when all queued characters have been output.
    */
   onComplete?: () => void;
+
+  /**
+   * Optional scheduler function. If not provided, requestAnimationFrame is used (in browsers)
+   * or setTimeout is used (in Node.js test environments).
+   */
+  scheduler?: (callback: () => void) => number;
+
+  /**
+   * Optional function to cancel a scheduled callback.
+   */
+  cancelScheduler?: (id: number) => void;
 }
 
 /**
@@ -44,7 +55,7 @@ export interface ThrottleOptions {
  *   throttle.enqueue('Hello World');
  *   throttle.start();
  *
- * The throttle uses requestAnimationFrame to implement timing.
+ * The throttle uses requestAnimationFrame (or setTimeout in test environments) to implement timing.
  * Characters are dequeued at the rate specified by the baud rate.
  */
 export class Throttle {
@@ -55,6 +66,8 @@ export class Throttle {
   private onCharacter: ((char: string) => void) | undefined;
   private onComplete: (() => void) | undefined;
   private isRunning: boolean = false;
+  private scheduler: (callback: () => void) => number;
+  private cancelScheduler: (id: number) => void;
 
   constructor(options?: ThrottleOptions) {
     if (options?.baudRate) {
@@ -65,6 +78,23 @@ export class Throttle {
     }
     if (options?.onComplete) {
       this.onComplete = options.onComplete;
+    }
+
+    // Use provided scheduler or detect environment
+    if (options?.scheduler) {
+      this.scheduler = options.scheduler;
+    } else if (typeof requestAnimationFrame !== 'undefined') {
+      this.scheduler = requestAnimationFrame;
+    } else {
+      this.scheduler = (callback: () => void) => setTimeout(callback, 0);
+    }
+
+    if (options?.cancelScheduler) {
+      this.cancelScheduler = options.cancelScheduler;
+    } else if (typeof cancelAnimationFrame !== 'undefined') {
+      this.cancelScheduler = cancelAnimationFrame;
+    } else {
+      this.cancelScheduler = (id: number) => clearTimeout(id);
     }
   }
 
@@ -127,7 +157,7 @@ export class Throttle {
    */
   public stop(): void {
     if (this.rafHandle !== null) {
-      cancelAnimationFrame(this.rafHandle);
+      this.cancelScheduler(this.rafHandle);
       this.rafHandle = null;
     }
     this.isRunning = false;
@@ -184,7 +214,7 @@ export class Throttle {
     }
 
     if (this.queue.length > 0) {
-      this.rafHandle = requestAnimationFrame(this.renderLoop);
+      this.rafHandle = this.scheduler(this.renderLoop);
     } else {
       this.isRunning = false;
       this.onComplete?.();

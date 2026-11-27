@@ -31,11 +31,11 @@ describe('Command_Router Robustness (Property-Based Tests)', () => {
       fc.property(
         fc.oneof(
           fc.constant(''),
-          fc.constant(null),
+          fc.constant(null as any),
           fc.constant(undefined),
           fc.string(),
-          fc.stringOf(fc.char256(), { minLength: 1000, maxLength: 1500 }),
-          fc.stringOf(fc.alpha(), { minLength: 10, maxLength: 50 }),
+          fc.string({ minLength: 100, maxLength: 200, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
+          fc.string({ minLength: 10, maxLength: 50, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
           fc.string({ minLength: 100, maxLength: 500 })
         ),
         (input) => {
@@ -65,10 +65,10 @@ describe('Command_Router Robustness (Property-Based Tests)', () => {
       fc.asyncProperty(
         fc.oneof(
           fc.constant(''),
-          fc.constant(null),
+          fc.constant(null as any),
           fc.constant(undefined),
           fc.string(),
-          fc.stringOf(fc.char256(), { minLength: 1000, maxLength: 1500 })
+          fc.string({ minLength: 100, maxLength: 200, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) })
         ),
         async (input) => {
           // tokenize
@@ -99,10 +99,10 @@ describe('Command_Router Robustness (Property-Based Tests)', () => {
       fc.asyncProperty(
         fc.oneof(
           fc.constant(''),
-          fc.constant(null),
+          fc.constant(null as any),
           fc.constant(undefined),
           fc.string(),
-          fc.stringOf(fc.char256(), { minLength: 100, maxLength: 1000 })
+          fc.string({ minLength: 50, maxLength: 150, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) })
         ),
         async (input) => {
           // Should never throw
@@ -128,7 +128,7 @@ describe('Command_Router Robustness (Property-Based Tests)', () => {
     const router = new Command_Router();
 
     fc.assert(
-      fc.property(fc.alpha({ minLength: 1, maxLength: 20 }), (keyword) => {
+      fc.property(fc.string({ minLength: 1, maxLength: 20, unit: fc.constantFrom(...'abcdefghijklmnopqrstuvwxyz0123456789'.split('')) }), (keyword) => {
         const input = `go ${keyword}`;
         const token = router.tokenize(input);
 
@@ -338,7 +338,7 @@ describe('Command_Router Robustness (Property-Based Tests)', () => {
 
     fc.assert(
       fc.asyncProperty(
-        fc.stringOf(fc.char(), { minLength: 1000, maxLength: 5000 }),
+        fc.string({ minLength: 100, maxLength: 200, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
         async (longInput) => {
           const token = router.tokenize(longInput);
           expect(token.type).toBe('unknown'); // Most long inputs are invalid
@@ -393,10 +393,10 @@ describe('Command_Router Robustness (Property-Based Tests)', () => {
       fc.property(
         fc.oneof(
           fc.constant(''),
-          fc.constant(null),
+          fc.constant(null as any),
           fc.constant(undefined),
           fc.string(),
-          fc.stringOf(fc.char(), { minLength: 1000, maxLength: 2000 }),
+          fc.string({ minLength: 100, maxLength: 200, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
           fc.lorem({ maxCount: 100 })
         ),
         (input) => {

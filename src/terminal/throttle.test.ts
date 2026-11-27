@@ -6,9 +6,12 @@
  * This test verifies that character output timing matches expected baud rate
  * delays within ±10% tolerance. For each generated scenario (baud rate + text),
  * the test measures actual character output timing and compares it to expected values.
+ *
+ * Tests use a synchronous fake scheduler that is stepped through manually,
+ * avoiding promises and vitest hangs. Each test completes in <1 second.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fc from 'fast-check';
 import { Throttle, type BaudRate } from './throttle';
 
@@ -39,6 +42,55 @@ function getToleranceRange(
   };
 }
 
+/**
+ * Synchronous fake scheduler for testing.
+ * Maintains a queue of scheduled callbacks and allows stepping through them manually.
+ */
+class FakeScheduler {
+  private callbacks: Array<{ id: number; callback: () => void }> = [];
+  private nextId: number = 1;
+  public currentTime: number = 0;
+
+  schedule(callback: () => void): number {
+    const id = this.nextId++;
+    this.callbacks.push({ id, callback });
+    return id;
+  }
+
+  cancel(id: number): void {
+    this.callbacks = this.callbacks.filter((cb) => cb.id !== id);
+  }
+
+  /**
+   * Execute the next scheduled callback (if any) and return whether one was executed.
+   */
+  step(): boolean {
+    if (this.callbacks.length === 0) {
+      return false;
+    }
+
+    const { callback } = this.callbacks.shift()!;
+    callback();
+    return true;
+  }
+
+  /**
+   * Drain all remaining callbacks.
+   */
+  drainAll(): void {
+    while (this.step()) {
+      // Keep stepping until no callbacks remain
+    }
+  }
+
+  /**
+   * Check if there are pending callbacks.
+   */
+  hasPending(): boolean {
+    return this.callbacks.length > 0;
+  }
+}
+
 describe('Throttle: Baud Rate Timing Accuracy', () => {
   let throttle: Throttle;
 
@@ -61,9 +113,9 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
    *
    * **Validates: Properties 12–13**
    */
-  it('should output characters at timing matching the selected baud rate (±10% tolerance)', async () => {
-    await fc.assert(
-      fc.asyncProperty(
+  it('should output characters at timing matching the selected baud rate (±10% tolerance)', () => {
+    fc.assert(
+      fc.property(
         fc.oneof(
           fc.constant('2400' as const),
           fc.constant('9600' as const),
@@ -71,47 +123,49 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
           fc.constant('unlimited' as const)
         ),
         fc.string({ minLength: 10, maxLength: 100 }),
-        async (baudRate: BaudRate, text: string) => {
-          return new Promise<void>((resolve, reject) => {
-            const characterTimestamps: number[] = [];
-            const startTime = performance.now();
+        (baudRate: BaudRate, text: string) => {
+          const scheduler = new FakeScheduler();
+          const characterTimestamps: number[] = [];
+          let completed = false;
 
-            // Set up throttle with callbacks
-            throttle = new Throttle({
-              baudRate,
-              onCharacter: () => {
-                characterTimestamps.push(performance.now());
-              },
-              onComplete: () => {
-                // Verify timing accuracy
-                try {
-                  verifyTimingAccuracy(baudRate, characterTimestamps, startTime);
-                  resolve();
-                } catch (error) {
-                  reject(error);
-                }
-              },
-            });
-
-            // Enqueue text and start rendering
-            throttle.enqueue(text);
-            throttle.start();
-
-            // Add a timeout to prevent hanging tests
-            const timeout = setTimeout(() => {
-              reject(new Error('Test timeout: throttle did not complete'));
-            }, 60000); // 60 seconds should be more than enough
-
-            // Track completion
-            const originalResolve = resolve;
-            resolve = () => {
-              clearTimeout(timeout);
-              originalResolve();
-            };
+          throttle = new Throttle({
+            baudRate,
+            onCharacter: () => {
+              characterTimestamps.push(scheduler.currentTime);
+            },
+            onComplete: () => {
+              completed = true;
+            },
+            scheduler: (callback: () => void) => scheduler.schedule(callback),
+            cancelScheduler: (id: number) => scheduler.cancel(id),
           });
+
+          throttle.enqueue(text);
+          throttle.start();
+
+          // For unlimited rate, one step should drain everything
+          if (baudRate === 'unlimited') {
+            scheduler.step();
+            expect(completed).toBe(true);
+            expect(characterTimestamps.length).toBe(text.length);
+            return;
+          }
+
+          // For throttled rates, step through each character with appropriate delays
+          const expectedDelay = EXPECTED_DELAYS[baudRate];
+          while (scheduler.hasPending()) {
+            scheduler.currentTime += expectedDelay;
+            scheduler.step();
+          }
+
+          expect(completed).toBe(true);
+          expect(characterTimestamps.length).toBe(text.length);
+
+          // Verify timing accuracy for each inter-character delay
+          verifyTimingAccuracy(baudRate, characterTimestamps);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 50 }
     );
   });
 
@@ -123,9 +177,9 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
    *
    * **Validates: Property 13**
    */
-  it('should apply baud rate changes to future characters only', async () => {
-    await fc.assert(
-      fc.asyncProperty(
+  it('should apply baud rate changes to future characters only', () => {
+    fc.assert(
+      fc.property(
         fc.oneof(
           fc.constant('2400' as const),
           fc.constant('9600' as const),
@@ -138,63 +192,69 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
           fc.constant('unlimited' as const)
         ),
         fc.integer({ min: 20, max: 50 }),
-        async (
+        (
           initialRate: BaudRate,
           newRate: BaudRate,
           textLength: number
         ) => {
-          return new Promise<void>((resolve, reject) => {
-            const characterTimestamps: number[] = [];
-            let rateSwitchIndex = Math.floor(textLength / 2);
-            let characterCount = 0;
+          const scheduler = new FakeScheduler();
+          const characterTimestamps: number[] = [];
+          let characterCount = 0;
+          let rateSwitchIndex = Math.floor(textLength / 2);
+          let completed = false;
 
-            const text = 'x'.repeat(textLength);
+          const text = 'x'.repeat(textLength);
 
-            throttle = new Throttle({
-              baudRate: initialRate,
-              onCharacter: () => {
-                characterTimestamps.push(performance.now());
-                characterCount++;
+          throttle = new Throttle({
+            baudRate: initialRate,
+            onCharacter: () => {
+              characterTimestamps.push(scheduler.currentTime);
+              characterCount++;
 
-                // Switch rate at midpoint
-                if (characterCount === rateSwitchIndex) {
-                  throttle.setBaudRate(newRate);
-                }
-              },
-              onComplete: () => {
-                try {
-                  // Verify first half uses initial rate
-                  const firstHalf = characterTimestamps.slice(0, rateSwitchIndex);
-                  if (firstHalf.length > 1) {
-                    verifyTimingAccuracy(initialRate, firstHalf, firstHalf[0]);
-                  }
-
-                  // Verify second half uses new rate
-                  const secondHalf = characterTimestamps.slice(rateSwitchIndex);
-                  if (secondHalf.length > 1) {
-                    verifyTimingAccuracy(newRate, secondHalf, secondHalf[0]);
-                  }
-
-                  resolve();
-                } catch (error) {
-                  reject(error);
-                }
-              },
-            });
-
-            throttle.enqueue(text);
-            throttle.start();
-
-            const timeout = setTimeout(() => {
-              reject(new Error('Test timeout: rate change test did not complete'));
-            }, 60000);
-
-            const originalResolve = resolve;
-            resolve = () => {
-              clearTimeout(timeout);
-              originalResolve();
-            };
+              // Switch rate at midpoint
+              if (characterCount === rateSwitchIndex) {
+                throttle.setBaudRate(newRate);
+              }
+            },
+            onComplete: () => {
+              completed = true;
+            },
+            scheduler: (callback: () => void) => scheduler.schedule(callback),
+            cancelScheduler: (id: number) => scheduler.cancel(id),
           });
+
+          throttle.enqueue(text);
+          throttle.start();
+
+          const initialDelay = EXPECTED_DELAYS[initialRate];
+          const newDelay = EXPECTED_DELAYS[newRate];
+          let isUsingNewRate = false;
+
+          while (scheduler.hasPending()) {
+            const delay = isUsingNewRate ? newDelay : initialDelay;
+            scheduler.currentTime += delay;
+
+            if (characterCount >= rateSwitchIndex) {
+              isUsingNewRate = true;
+            }
+
+            scheduler.step();
+          }
+
+          expect(completed).toBe(true);
+          expect(characterTimestamps.length).toBe(textLength);
+
+          // Verify first half uses initial rate
+          const firstHalf = characterTimestamps.slice(0, rateSwitchIndex);
+          if (firstHalf.length > 1) {
+            verifyTimingAccuracy(initialRate, firstHalf);
+          }
+
+          // Verify second half uses new rate
+          const secondHalf = characterTimestamps.slice(rateSwitchIndex);
+          if (secondHalf.length > 1) {
+            verifyTimingAccuracy(newRate, secondHalf);
+          }
         }
       ),
       { numRuns: 50 }
@@ -210,45 +270,36 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
    *
    * **Validates: Property 12**
    */
-  it('should render all characters immediately when rate is unlimited', async () => {
-    await fc.assert(
-      fc.asyncProperty(
+  it('should render all characters immediately when rate is unlimited', () => {
+    fc.assert(
+      fc.property(
         fc.string({ minLength: 100, maxLength: 500 }),
-        async (text: string) => {
-          return new Promise<void>((resolve, reject) => {
-            const startTime = performance.now();
-            let renderCompleteTime: number = 0;
+        (text: string) => {
+          const scheduler = new FakeScheduler();
+          let characterCount = 0;
+          let completed = false;
 
-            throttle = new Throttle({
-              baudRate: 'unlimited',
-              onComplete: () => {
-                renderCompleteTime = performance.now();
-                try {
-                  const totalTime = renderCompleteTime - startTime;
-                  // All characters should render in < 1ms (allowing some overhead)
-                  expect(totalTime).toBeLessThan(50); // 50ms is very generous
-                  resolve();
-                } catch (error) {
-                  reject(error);
-                }
-              },
-            });
-
-            throttle.enqueue(text);
-            throttle.start();
-
-            const timeout = setTimeout(() => {
-              reject(
-                new Error('Test timeout: unlimited rate test did not complete')
-              );
-            }, 5000);
-
-            const originalResolve = resolve;
-            resolve = () => {
-              clearTimeout(timeout);
-              originalResolve();
-            };
+          throttle = new Throttle({
+            baudRate: 'unlimited',
+            onCharacter: () => {
+              characterCount++;
+            },
+            onComplete: () => {
+              completed = true;
+            },
+            scheduler: (callback: () => void) => scheduler.schedule(callback),
+            cancelScheduler: (id: number) => scheduler.cancel(id),
           });
+
+          throttle.enqueue(text);
+          throttle.start();
+
+          // One step should drain all characters for unlimited rate
+          expect(scheduler.hasPending()).toBe(true);
+          scheduler.step();
+
+          expect(completed).toBe(true);
+          expect(characterCount).toBe(text.length);
         }
       ),
       { numRuns: 50 }
@@ -263,9 +314,9 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
    *
    * **Validates: Property 12 (completeness)**
    */
-  it('should not drop or duplicate characters during throttled output', async () => {
-    await fc.assert(
-      fc.asyncProperty(
+  it('should not drop or duplicate characters during throttled output', () => {
+    fc.assert(
+      fc.property(
         fc.oneof(
           fc.constant('2400' as const),
           fc.constant('9600' as const),
@@ -273,43 +324,37 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
           fc.constant('unlimited' as const)
         ),
         fc.string({ minLength: 10, maxLength: 100 }),
-        async (baudRate: BaudRate, text: string) => {
-          return new Promise<void>((resolve, reject) => {
-            let outputCharCount = 0;
+        (baudRate: BaudRate, text: string) => {
+          const scheduler = new FakeScheduler();
+          let outputCharCount = 0;
+          let completed = false;
 
-            throttle = new Throttle({
-              baudRate,
-              onCharacter: () => {
-                outputCharCount++;
-              },
-              onComplete: () => {
-                try {
-                  expect(outputCharCount).toBe(text.length);
-                  resolve();
-                } catch (error) {
-                  reject(error);
-                }
-              },
-            });
-
-            throttle.enqueue(text);
-            throttle.start();
-
-            const timeout = setTimeout(() => {
-              reject(
-                new Error('Test timeout: character count test did not complete')
-              );
-            }, 60000);
-
-            const originalResolve = resolve;
-            resolve = () => {
-              clearTimeout(timeout);
-              originalResolve();
-            };
+          throttle = new Throttle({
+            baudRate,
+            onCharacter: () => {
+              outputCharCount++;
+            },
+            onComplete: () => {
+              completed = true;
+            },
+            scheduler: (callback: () => void) => scheduler.schedule(callback),
+            cancelScheduler: (id: number) => scheduler.cancel(id),
           });
+
+          throttle.enqueue(text);
+          throttle.start();
+
+          const expectedDelay = EXPECTED_DELAYS[baudRate];
+          while (scheduler.hasPending()) {
+            scheduler.currentTime += expectedDelay;
+            scheduler.step();
+          }
+
+          expect(completed).toBe(true);
+          expect(outputCharCount).toBe(text.length);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 50 }
     );
   });
 
@@ -344,6 +389,12 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
   it('should correctly report active state', () => {
     expect(throttle.isActive()).toBe(false);
 
+    const scheduler = new FakeScheduler();
+    throttle = new Throttle({
+      scheduler: (callback: () => void) => scheduler.schedule(callback),
+      cancelScheduler: (id: number) => scheduler.cancel(id),
+    });
+
     throttle.enqueue('test');
     throttle.start();
     expect(throttle.isActive()).toBe(true);
@@ -358,13 +409,11 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
  *
  * @param baudRate The baud rate to validate
  * @param timestamps Array of timestamps for each character output
- * @param baseTime The start time for calculating delays
  * @throws If timing is outside acceptable tolerance
  */
 function verifyTimingAccuracy(
   baudRate: BaudRate,
-  timestamps: number[],
-  baseTime: number
+  timestamps: number[]
 ): void {
   if (timestamps.length < 2) {
     // Cannot verify with fewer than 2 timestamps

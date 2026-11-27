@@ -56,7 +56,7 @@ describe('SGR_Parser', () => {
         .tuple(
           fc.array(
             fc.oneof(
-              fc.stringOf(fc.char(), { minLength: 0, maxLength: 20 }),
+              fc.string({ minLength: 0, maxLength: 20, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
               fc.array(sgrCodeArbitrary, { minLength: 1, maxLength: 3 }).map((codes) =>
                 `\x1b[${codes.join(';')}m`
               )
@@ -80,23 +80,22 @@ describe('SGR_Parser', () => {
           const reParsed = parser.parse(rendered);
 
           // Verify visual equivalence:
-          // - Both have the same visual representation
-          // - Every character's style matches between parsed and reParsed
-          expect(parsed.length).toBeGreaterThan(0);
-          expect(reParsed.length).toBeGreaterThan(0);
+          // If input has no printable characters (only escape codes), both results should be empty
+          if (parsed.length === 0) {
+            expect(reParsed.length).toBe(0);
+            return;
+          }
+
+          // Both must have the same number of printable characters
+          expect(reParsed.length).toBe(parsed.length);
 
           // Check style equivalence for each character
-          for (let i = 0; i < Math.min(parsed.length, reParsed.length); i++) {
+          for (let i = 0; i < parsed.length; i++) {
             const p = parsed[i];
             const rp = reParsed[i];
 
             // Visual equivalence: same character and same visual style
-            if (p.char === ' ' && rp.char === ' ') {
-              // Spaces may have different styles but appear the same
-              continue;
-            }
-
-            // For non-space characters, the style should match
+            expect(p.char).toBe(rp.char);
             expect(p.style.fg).toBe(rp.style.fg);
             expect(p.style.bg).toBe(rp.style.bg);
             expect(p.style.bold).toBe(rp.style.bold);
@@ -180,9 +179,10 @@ describe('SGR_Parser', () => {
         )
         .map(([row, col]) => `\x1b[${row};${col}H`);
 
-      const textArbitrary = fc.stringOf(fc.char({ minLength: 32, maxLength: 126 }), {
+      const textArbitrary = fc.string({
         minLength: 1,
         maxLength: 10,
+        unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c))
       });
 
       fc.assert(

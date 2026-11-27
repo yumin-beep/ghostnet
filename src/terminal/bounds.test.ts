@@ -25,7 +25,7 @@ describe('Terminal Screen Bounds Validation', () => {
         fc.assert(
           fc.property(
             fc.array(
-              fc.stringOf(fc.char(), { minLength: 1, maxLength: 80 }),
+              fc.string({ minLength: 1, maxLength: 80, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
               { minLength: 1, maxLength: 25 }
             ),
             (lines: string[]) => {
@@ -49,7 +49,7 @@ describe('Terminal Screen Bounds Validation', () => {
         fc.assert(
           fc.property(
             fc.array(
-              fc.stringOf(fc.char(), { minLength: 1, maxLength: 80 }),
+              fc.string({ minLength: 1, maxLength: 80, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
               { minLength: 1, maxLength: 25 }
             ),
             (lines: string[]) => {
@@ -89,7 +89,7 @@ describe('Terminal Screen Bounds Validation', () => {
       () => {
         fc.assert(
           fc.property(
-            fc.stringOf(fc.char(), { minLength: 81, maxLength: 200 }),
+            fc.string({ minLength: 81, maxLength: 200, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
             (longLine: string) => {
               const grid = new Terminal_Grid();
 
@@ -117,7 +117,7 @@ describe('Terminal Screen Bounds Validation', () => {
         fc.assert(
           fc.property(
             fc.array(
-              fc.stringOf(fc.char(), { minLength: 1, maxLength: 80 }),
+              fc.string({ minLength: 1, maxLength: 80, unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)) }),
               { minLength: 26, maxLength: 50 }
             ),
             (lines: string[]) => {
@@ -148,7 +148,7 @@ describe('Terminal Screen Bounds Validation', () => {
     it(
       'should validate all bundled screens fit within 80×25 bounds',
       () => {
-        const contentDir = path.join(import.meta.dir, 'content');
+        const contentDir = path.join(__dirname, 'content');
 
         // Check if content directory exists
         if (!fs.existsSync(contentDir)) {
@@ -191,14 +191,11 @@ describe('Terminal Screen Bounds Validation', () => {
           fc.property(
             fc.array(
               // Generate lines with potential ANSI codes mixed in
-              fc.stringOf(
-                fc.oneof(
-                  fc.char(),
-                  fc.constant('\x1b['),
-                  fc.constant('m')
-                ),
-                { minLength: 1, maxLength: 80 }
-              ),
+              fc.string({
+                minLength: 1,
+                maxLength: 80,
+                unit: fc.oneof(fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)), fc.constant('\x1b'), fc.constant('m'))
+              }),
               { minLength: 1, maxLength: 25 }
             ),
             (lines: string[]) => {
@@ -269,9 +266,11 @@ describe('Terminal Screen Bounds Validation', () => {
   });
 });
 
-// Helper to get the directory of the current file
-declare const import: {
-  meta: {
-    dir: string;
-  };
-};
+// Use __dirname for file path resolution in Node test environment
+const __dirname = (() => {
+  if (typeof import.meta !== 'undefined' && import.meta.url) {
+    const url = new URL(import.meta.url);
+    return url.pathname.substring(0, url.pathname.lastIndexOf('/'));
+  }
+  return '.';
+})();

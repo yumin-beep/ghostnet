@@ -1,0 +1,5 @@
+`npm test` still fails (24 of 45). Output: docs/kiro-evidence/npm-test-after-fix1.txt. Exact causes:
+1. fast-check 4.11 exports only `string`, `stringMatching`, `base64String` for strings: fc.hexa, fc.char, fc.char256, fc.alpha do not exist. In src/shell/router.test.ts and src/terminal/bounds.test.ts replace every `unit: fc.hexa()` with `unit: fc.constantFrom(...'0123456789abcdef'.split(''))` or a printable-ASCII unit such as `unit: fc.integer({min:32,max:126}).map(c=>String.fromCharCode(c))`. Also reduce minLength/maxLength of 1000+ to <= 200 so tests run fast.
+2. src/terminal/throttle.test.ts has a syntax error near line 373-375: an extra block `); }, 60000);` and a broken `resolve` reassignment after the end of a test. Remove the leftover fragment so the file parses.
+3. Remaining SGR parser and cursor failures in src/terminal/parser.test.ts (see output): fix src/terminal/parser.ts so ESC[row;colH (1-based) moves the cursor and the current style is tracked across sequences.
+Edit the files directly in one pass. You cannot run shell commands; I will run npm test after you finish. Mark completed tasks in .kiro/specs/terminal-shell/tasks.md.

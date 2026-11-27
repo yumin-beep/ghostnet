@@ -1,0 +1,46 @@
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/terminal/parser.test.ts (18 tests | 1 failed) 31ms
+       × should produce visually identical output for any ANSI-formatted text 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Property 1: Parse-Render Round-Trip > should produce visually identical output for any ANSI-formatted text
+Error: Property failed after 3 tests
+{ seed: 825944283, path: "2:0:0", endOnFailure: true }
+Counterexample: ["\u001b[41m"]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ src/terminal/parser.test.ts:69:10
+     67|         .map(([parts]) => parts.join(''));
+     68|
+     69|       fc.assert(
+       |          ^
+     70|         fc.property(ansiTextArbitrary, (ansiText) => {
+     71|           const parser = new SGR_Parser();
+
+Caused by: AssertionError: expected 0 to be greater than 0
+ ❯ src/terminal/parser.test.ts:85:33
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ src/terminal/parser.test.ts:69:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 44 passed (45)
+   Start at  14:59:15
+   Duration  144ms (transform 54ms, setup 0ms, import 87ms, tests 106ms, environment 0ms)
+

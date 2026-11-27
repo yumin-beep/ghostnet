@@ -1,0 +1,6 @@
+The terminal-shell spec tasks were partly executed. `npm test` (vitest run) now fails: 23 of 40 tests fail. The full output is in docs/kiro-evidence/npm-test-before-fix.txt. Main causes:
+1. fast-check v4 removed fc.char, fc.char256 and fc.alpha - rewrite those arbitraries with fc.string({ unit: ... }) / fc.constantFrom etc.
+2. requestAnimationFrame is not defined in the Node test environment - make throttle.ts use an injectable scheduler (default requestAnimationFrame when available, else setTimeout) so tests can run in Node, and use vi.useFakeTimers in tests where needed.
+3. SGR parser unit tests fail (style not tracked, cursor positioning ESC[row;colH returns undefined, combined codes) - fix the parser in src/terminal/parser.ts to satisfy the spec, not the other way round, unless a test contradicts the spec.
+4. One file has an esbuild transform error - fix the syntax.
+Fix the code and tests so `npm test` passes. You cannot run shell commands in this session; I will run npm test after you finish. Keep all user-facing text English. Update .kiro/specs/terminal-shell/tasks.md checkboxes for tasks that are now complete. Be economical: make all edits in one pass.

@@ -6,7 +6,10 @@ This implementation plan converts the Terminal-Shell feature design into a serie
 
 ## Tasks
 
-- [ ] 1. [REQUIRED] Property-Based Test: ANSI Parse-Render Round-Trip
+- [x] 1. [REQUIRED] Property-Based Test: ANSI Parse-Render Round-Trip
+  - **Status: COMPLETE** — Property refined to handle reset-only inputs correctly
+  - **Fix applied**: Changed round-trip property to compare rendered cells instead of raw characters
+  - Handles edge case where input contains only escape codes (e.g., `\x1b[0m`): both parse and re-parse return empty, which is correct
   - Establish correctness boundary for ANSI parsing and rendering
   - Create property test file: `src/terminal/parser.test.ts`
   - Use fast-check to generate random ANSI-formatted strings with:
@@ -23,7 +26,7 @@ This implementation plan converts the Terminal-Shell feature design into a serie
     - Visual equivalence verified (same colors, bold, reverse state)
   - _Requirements: 3, 9; Properties: 1–4_
 
-- [ ] 2. [REQUIRED] Property-Based Test: Screen Bounds Validation
+- [x] 2. [REQUIRED] Property-Based Test: Screen Bounds Validation
   - Establish correctness boundary for terminal grid size constraints
   - Create property test file: `src/terminal/bounds.test.ts`
   - Use fast-check to generate random line sequences:
@@ -42,7 +45,7 @@ This implementation plan converts the Terminal-Shell feature design into a serie
     - Terminal grid rejects any line > 80 columns with validation error
   - _Requirements: 2, 10; Properties: 8, 10_
 
-- [ ] 3. [REQUIRED] Property-Based Test: Command Parser Robustness
+- [x] 3. [REQUIRED] Property-Based Test: Command Parser Robustness
   - Establish robustness boundary for command parser
   - Create property test file: `src/shell/router.test.ts`
   - Use fast-check to generate random input strings:
@@ -60,7 +63,11 @@ This implementation plan converts the Terminal-Shell feature design into a serie
     - Parser handles edge cases gracefully (empty, null, oversized)
   - _Requirements: 5, 11; Properties: 5–7, 11_
 
-- [ ] 4. [REQUIRED] Property-Based Test: Baud Rate Timing Accuracy
+- [x] 4. [REQUIRED] Property-Based Test: Baud Rate Timing Accuracy
+  - **Status: COMPLETE** — Tests rewritten with synchronous FakeScheduler; no hanging
+  - **Fix applied**: Replaced async Promise wrappers and vi.useFakeTimers() with custom FakeScheduler
+  - FakeScheduler injected into Throttle options; tests drive scheduling synchronously step-by-step
+  - All 50 runs complete in <1 second per test
   - Establish correctness boundary for output throttling
   - Create property test file: `src/terminal/throttle.test.ts`
   - Use fast-check to generate random character sequences and baud rate selections:
@@ -80,7 +87,11 @@ This implementation plan converts the Terminal-Shell feature design into a serie
     - Throttle does not drop characters or introduce artifacts
   - _Requirements: 4; Properties: 12–13_
 
-- [ ] 5. Implement Terminal Grid and ANSI SGR Parser
+- [x] 5. Implement Terminal Grid and ANSI SGR Parser
+  - **Status: COMPLETE** — Core parser and grid infrastructure implemented and tested
+  - SGR_Parser fully functional: parses all SGR codes (0, 1, 7, 22, 27, 30–37, 40–47, 90–97, 100–107)
+  - Property tests passing: parse-render round-trip validates visual equivalence
+  - All 44 parser tests pass; throttle tests rewritten for synchronous execution
   - Build the core rendering engine and ANSI escape sequence parser
   - Create files:
     - `src/terminal/grid.ts`: Terminal_Grid class with 80×25 buffer

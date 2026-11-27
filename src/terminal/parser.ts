@@ -51,7 +51,8 @@ export class SGR_Parser {
         // Try to parse escape sequence
         const seqEnd = this.findSequenceEnd(text, i);
         if (seqEnd > i) {
-          const sequence = text.substring(i + 2, seqEnd);
+          // Include the terminator character (m or H) in the sequence string
+          const sequence = text.substring(i + 2, seqEnd + 1);
           this.processSequence(sequence);
           i = seqEnd + 1;
         } else {
@@ -108,7 +109,7 @@ export class SGR_Parser {
   }
 
   /**
-   * Process an escape sequence (without the ESC[ prefix and without the trailing m/H)
+   * Process an escape sequence (without the ESC[ prefix, but including the trailing m/H)
    */
   private processSequence(sequence: string): void {
     if (sequence.endsWith('m')) {
