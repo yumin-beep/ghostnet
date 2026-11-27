@@ -127,7 +127,7 @@ describe('Screen Validation', () => {
 
       // Should contain recognizable text
       expect(stripped).toContain('GhostNet');
-      expect(stripped).toContain(/MAIN MENU/i);
+      expect(stripped).toMatch(/MAIN MENU/i);
     });
   });
 
@@ -170,6 +170,26 @@ describe('Screen Validation', () => {
           `Screen "${name}" may not leave space for command line (uses ${lines.length} lines)`
         ).toBeLessThanOrEqual(25);
       }
+    });
+  });
+
+  describe('Connect State Rule', () => {
+    it('should ensure the connect screen is distinct from the main menu', () => {
+      const connectScreen = getConnectScreen();
+      const mainMenuScreen = getMainMenuANSI();
+
+      // Connect screen should contain dial prompt elements
+      expect(connectScreen).toContain('[CONNECT]');
+      expect(connectScreen).toContain('Ready to dial in');
+
+      // Main menu should not contain dial prompt
+      const mainMenuStripped = stripANSI(mainMenuScreen);
+      expect(mainMenuStripped).not.toContain('[CONNECT]');
+      expect(mainMenuStripped).not.toContain('Ready to dial in');
+
+      // Both should fit terminal bounds
+      expect(() => validateScreen(connectScreen, 80, 25)).not.toThrow();
+      expect(() => validateScreen(mainMenuScreen, 80, 25)).not.toThrow();
     });
   });
 

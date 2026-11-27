@@ -1,0 +1,4 @@
+Two problems after the last change:
+1. Regression: on the start screen, pressing Enter no longer starts the dial-up sequence (clicking [CONNECT] and Enter both worked before commit af1b6c0). Check the keydown handling in src/main.ts: the command-line input now probably captures Enter and sends an empty command to the router instead of dialing. Rule: while the app is in the "disconnected" state, Enter (with an empty command line) and the [CONNECT] click must both start the dial sequence; after connecting, Enter submits the command line.
+2. src/content/screens.test.ts line 130 uses `toContain(/MAIN MENU/i)`; toContain does not take a regex. Use `toMatch(/MAIN MENU/i)` against the main menu screen.
+Add a small test for the state rule if possible without a DOM. No shell commands. One pass.

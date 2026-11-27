@@ -179,7 +179,13 @@ class GhostNetApp {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        this.submitCommand();
+        // If disconnected and command line is empty, dial in; otherwise submit command
+        if (!this.isConnected && this.commandLine === '') {
+          this.commandLine = '';
+          this.startDialIn();
+        } else if (this.isConnected) {
+          this.submitCommand();
+        }
       } else if (e.key.length === 1) {
         e.preventDefault();
         this.commandLine += e.key.toUpperCase();
@@ -201,27 +207,13 @@ class GhostNetApp {
    */
   private showConnectPrompt(): void {
     const connectScreen = getConnectScreen();
-
     this.displayScreen(connectScreen);
 
-    // Handle Enter key to dial
-    const connectHandler = async (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        document.removeEventListener('keydown', connectHandler);
-        this.commandLine = '';
-        await this.startDialIn();
-      }
-    };
-
-    document.addEventListener('keydown', connectHandler);
-
-    // Also handle clicking the [CONNECT] button (make it clickable)
+    // Handle clicking the [CONNECT] button
     const connectButton = this.terminalElement.querySelector('[data-action="connect"]');
     if (connectButton) {
       connectButton.addEventListener('click', async (e) => {
         e.preventDefault();
-        document.removeEventListener('keydown', connectHandler);
         this.commandLine = '';
         await this.startDialIn();
       });
