@@ -180,12 +180,17 @@ class GhostNetApp {
         e.preventDefault();
         this.submitCommand();
       } else if (e.key.length === 1) {
+        e.preventDefault();
         this.commandLine += e.key.toUpperCase();
+        // Update command line and re-render
         this.renderCommandLine();
+        this.render();
       } else if (e.key === 'Backspace') {
         e.preventDefault();
         this.commandLine = this.commandLine.slice(0, -1);
+        // Update command line and re-render
         this.renderCommandLine();
+        this.render();
       }
     });
   }
@@ -260,7 +265,7 @@ class GhostNetApp {
   }
 
   /**
-   * Display screen content (clears terminal and shows new content)
+   * Display screen content (clears terminal and shows new content, preserving command line)
    */
   private displayScreen(content: string): void {
     this.grid.clear();
@@ -269,43 +274,54 @@ class GhostNetApp {
 
     let row = 0;
     let col = 0;
+    let shouldWrap = false; // Deferred wrap: only wrap when next char is printed
 
     for (const pc of parsed) {
       if (pc.char === '\n') {
         row++;
         col = 0;
-        if (row >= 25) break;
+        shouldWrap = false;
+        if (row >= 24) break; // Reserve row 24 for command line
       } else {
-        if (col < 80) {
-          const cell: CharCell = {
-            char: pc.char,
-            fg: pc.style.fg,
-            bg: pc.style.bg,
-            bold: pc.style.bold,
-            reverse: pc.style.reverse,
-          };
-          const buffer = this.grid.getBuffer();
-          if (buffer[row]) {
-            buffer[row][col] = cell;
-          }
-        }
-        col++;
-        if (col >= 80) {
+        // Apply deferred wrap: if previous char filled column 80, wrap now
+        if (shouldWrap) {
           row++;
           col = 0;
-          if (row >= 25) break;
+          shouldWrap = false;
+          if (row >= 24) break;
+        }
+
+        const cell: CharCell = {
+          char: pc.char,
+          fg: pc.style.fg,
+          bg: pc.style.bg,
+          bold: pc.style.bold,
+          reverse: pc.style.reverse,
+        };
+        const buffer = this.grid.getBuffer();
+        if (buffer[row]) {
+          buffer[row][col] = cell;
+        }
+        col++;
+
+        // Set deferred wrap if we just filled column 80
+        if (col >= 80) {
+          shouldWrap = true;
         }
       }
     }
 
+    // Always render the command line in row 24
+    this.renderCommandLine();
     this.render();
   }
 
   /**
-   * Render command line at bottom of terminal
+   * Render command line at bottom of terminal (row 24, reserved for input)
+   * This is called during displayScreen, which calls render() afterward.
    */
   private renderCommandLine(): void {
-    // Show command line in a separate element or at bottom
+    // Show command line in row 24
     const buffer = this.grid.getBuffer();
     if (buffer[24]) {
       // Clear last line and show command
@@ -356,8 +372,6 @@ class GhostNetApp {
         };
       }
     }
-
-    this.render();
   }
 
   /**
@@ -548,7 +562,7 @@ Command? `;
     const runs: RenderedRun[] = [];
     let currentRun: RenderedRun | null = null;
 
-    // Build runs of same-style consecutive characters
+    // Build runs of same-style consecutive characters, one row at a time
     for (let row = 0; row < buffer.length; row++) {
       for (let col = 0; col < buffer[row].length; col++) {
         const cell = buffer[row][col];
@@ -575,9 +589,10 @@ Command? `;
         }
       }
 
-      // Add line break
+      // End of row: emit current run and add newline
       if (currentRun) {
         runs.push(currentRun);
+        currentRun = null;
       }
       runs.push({
         text: '\n',
@@ -586,7 +601,6 @@ Command? `;
         bold: false,
         reverse: false,
       });
-      currentRun = null;
     }
 
     // Render to both terminal and plain mode
@@ -596,13 +610,17 @@ Command? `;
 
   /**
    * Render runs to DOM (CRT mode)
+   * Render text with newlines; CSS handles line height.
    */
   private renderToDOM(runs: RenderedRun[], element: HTMLElement): void {
-    element.innerHTML = '';
-
+    // Build all content including newlines
+    let currentSpanContainer = document.createElement('div');
+    
     for (const run of runs) {
       if (run.text === '\n') {
-        element.appendChild(document.createElement('br'));
+        // End current row div
+        element.appendChild(currentSpanContainer);
+        currentSpanContainer = document.createElement('div');
       } else {
         const span = document.createElement('span');
         span.textContent = run.text;
@@ -623,8 +641,13 @@ Command? `;
           span.classList.add(`bg-${run.bg}`);
         }
 
-        element.appendChild(span);
+        currentSpanContainer.appendChild(span);
       }
+    }
+
+    // Append the final row
+    if (currentSpanContainer.children.length > 0 || runs.length === 0) {
+      element.appendChild(currentSpanContainer);
     }
   }
 

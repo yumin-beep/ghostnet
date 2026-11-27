@@ -111,15 +111,23 @@ html, body {
   overflow: hidden;
   font-family: 'Courier New', Courier, monospace;
   font-size: 14px;
-  line-height: 1.2;
-  letter-spacing: 0;
-  white-space: pre;
   color: #cccccc;
   background-color: #000000;
-  /* Fix: Ensure terminal is exactly 25 rows × 80 columns */
+  /* Render exactly 25 rows of 1.2em each */
   height: calc(25 * 1.2em);
   width: 80ch;
   min-width: 80ch;
+}
+
+/* Each row is a div with no margins or padding */
+#terminal > div {
+  height: 1.2em;
+  line-height: 1.2em;
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  display: block;
+  overflow: hidden;
 }
 
 #plain-mode {
