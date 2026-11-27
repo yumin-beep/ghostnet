@@ -6,7 +6,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
 
 ## Tasks
 
-- [ ] 1. [REQUIRED] Property-Based Test: Post Content Width Validation
+- [x] 1. [REQUIRED] Property-Based Test: Post Content Width Validation
   - Establish baseline correctness property for all post content (Requirements 2, 5, 10)
   - Set up fast-check testing infrastructure in `src/boards/`
   - Generate random line sequences with varying widths using fast-check arbitraries
@@ -15,7 +15,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
   - Property validates: Post rendering never causes horizontal overflow on 80-column Terminal_Grid
   - _Requirements: 2.6, 5.8, 19.3_
 
-- [ ] 2. [REQUIRED] Property-Based Test: Door Game State Validity
+- [x] 2. [REQUIRED] Property-Based Test: Door Game State Validity
   - Establish baseline correctness property for game state invariants (Requirements 11, 12)
   - Set up fast-check testing infrastructure in `src/door/`
   - Generate random sequences of 100+ valid player actions (patrol, fix, talk, fight)
@@ -28,7 +28,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
   - Property validates: No sequence of valid actions corrupts game state
   - _Requirements: 11.4, 12.1–12.3_
 
-- [ ] 3. [REQUIRED] Property-Based Test: Sysop Ghost Reply Generation
+- [x] 3. [REQUIRED] Property-Based Test: Sysop Ghost Reply Generation
   - Establish baseline correctness property for sysop responses (Requirement 8)
   - Set up fast-check testing infrastructure in `src/chat/`
   - Generate random UTF-8 input strings (100+ examples) using fast-check string generators
@@ -40,7 +40,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
   - Property validates: Sysop always produces valid, bounded English responses
   - _Requirements: 8.4–8.5_
 
-- [ ] 4. Implement Board System (Listing, Reading, Writing, Persistence)
+- [x] 4. Implement Board System (Listing, Reading, Writing, Persistence)
   - Build complete board lifecycle: list, read, write posts, and persist to localStorage
   - _Requirements: 1, 2, 3, 6, 18, 19_
 
@@ -83,7 +83,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
     - Test pagination in Read_Screen
     - _Requirements: 1.1–1.5, 2.1–2.4, 3.1–3.5_
 
-- [ ] 5. Implement Haunting Post Growth Mechanic
+- [x] 5. Implement Haunting Post Growth Mechanic
   - Build the core narrative feature: detect, grow, and persist the Haunting_Post across sessions
   - _Requirements: 5, 10, 16, 20_
 
@@ -116,7 +116,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
     - Test merging of segments on startup
     - _Requirements: 5.1–5.6_
 
-- [ ] 6. Implement Ghost Reply Generator
+- [x] 6. Implement Ghost Reply Generator
   - Build automated reply system for user posts using period-flavored BBS templates
   - _Requirements: 4, 17_
 
@@ -150,7 +150,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
     - Test storage to localStorage and Post_List update
     - _Requirements: 4.1–4.5_
 
-- [ ] 7. Implement Chat Room and Sysop Conversation Engine
+- [x] 7. Implement Chat Room and Sysop Conversation Engine
   - Build interactive chat system with ELIZA-style pattern matching and ephemeral message history
   - _Requirements: 7, 8, 9, 15, 17, 18, 19_
 

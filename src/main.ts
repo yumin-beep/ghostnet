@@ -15,6 +15,11 @@ import { Terminal_Grid } from './terminal/grid';
 import { SGR_Parser, ParsedChar, SGR_State } from './terminal/parser';
 import { Audio_Synthesizer, Modem_Handshake } from './audio/synthesizer';
 import { getMainMenuANSI } from './content/main-menu';
+import { Board_Manager } from './boards/board-manager';
+import { Haunting_Post_Manager } from './boards/haunting-post';
+import { Ghost_Reply_Generator } from './boards/ghost-reply';
+import { Chat_Engine } from './chat/chat-engine';
+import { Session_Context_Manager } from './chat/chat-models';
 
 interface CharCell {
   char: string;
@@ -37,6 +42,9 @@ class GhostNetApp {
   private parser: SGR_Parser;
   private synthesizer: Audio_Synthesizer;
   private handshake: Modem_Handshake;
+  private boardManager: Board_Manager;
+  private chatEngine: Chat_Engine | null = null;
+  private sessionContext = Session_Context_Manager.createContext();
 
   private terminalElement: HTMLElement;
   private plainModeElement: HTMLElement;
@@ -53,6 +61,7 @@ class GhostNetApp {
     this.parser = new SGR_Parser();
     this.synthesizer = new Audio_Synthesizer();
     this.handshake = new Modem_Handshake(this.synthesizer);
+    this.boardManager = new Board_Manager();
 
     this.terminalElement = document.getElementById('terminal') || document.createElement('div');
     this.plainModeElement = document.getElementById('plain-mode') || document.createElement('div');
@@ -186,7 +195,7 @@ class GhostNetApp {
    */
   private showConnectPrompt(): void {
     const connectScreen = `\x1b[44m\x1b[37m
-\x1b[1m╭─ GhostNet Online Services ──────────────────────────────────────────────────────╮\x1b[0m\x1b[44m\x1b[37m
+\x1b[1m╭─ GhostNet Online Services ─────────────────────────────────────────────────────╮\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                                  \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m                      Ready to dial in? Press Enter or click CONNECT               \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                                  \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
@@ -198,7 +207,7 @@ class GhostNetApp {
 
     this.displayScreen(connectScreen);
 
-    // Listen for Enter key to dial
+    // Handle Enter key to dial
     const connectHandler = async (e: KeyboardEvent) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -209,6 +218,17 @@ class GhostNetApp {
     };
 
     document.addEventListener('keydown', connectHandler);
+
+    // Also handle clicking the [CONNECT] button (make it clickable)
+    const connectButton = this.terminalElement.querySelector('[data-action="connect"]');
+    if (connectButton) {
+      connectButton.addEventListener('click', async (e) => {
+        e.preventDefault();
+        document.removeEventListener('keydown', connectHandler);
+        this.commandLine = '';
+        await this.startDialIn();
+      });
+    }
   }
 
   /**
@@ -382,20 +402,20 @@ class GhostNetApp {
   }
 
   /**
-   * Handle menu selection
+   * Handle menu selection (1-5)
    */
   private handleMenuSelection(option: number): string {
     switch (option) {
       case 1:
-        return `\x1b[44m\x1b[37m\x1b[1m[Free Board]\x1b[0m\x1b[44m\x1b[37m\n\nNo posts yet. The last post grows each night you visit.\n\nCommand? `;
+        return this.handleGo('free');
       case 2:
-        return `\x1b[44m\x1b[37m\x1b[1m[Write Post]\x1b[0m\x1b[44m\x1b[37m\n\nFeature not yet implemented.\n\nCommand? `;
+        return this.handleGo('humor');
       case 3:
-        return `\x1b[44m\x1b[37m\x1b[1m[Chat with Sysop]\x1b[0m\x1b[44m\x1b[37m\n\nSysop is idle. Leave a message?\n\nCommand? `;
+        return this.handleGo('chat');
       case 4:
-        return `\x1b[44m\x1b[37m\x1b[1m[The Last Night Shift]\x1b[0m\x1b[44m\x1b[37m\n\nGame not yet available.\n\nCommand? `;
+        return this.handleGo('door');
       case 5:
-        return `\x1b[44m\x1b[37m\x1b[1m[Hall of Fame]\x1b[0m\x1b[44m\x1b[37m\n\nNo high scores yet.\n\nCommand? `;
+        return this.handleGo('hall');
       default:
         return `\x1b[44m\x1b[37mInvalid selection. Try 'h' for help.\n\nCommand? `;
     }
@@ -405,7 +425,86 @@ class GhostNetApp {
    * Handle go command
    */
   private handleGo(board: string): string {
-    return `\x1b[44m\x1b[37mBoard 'go ${board}' not found.\n\nCommand? `;
+    const lower = board.toLowerCase().trim();
+
+    if (lower === 'free' || lower === 'boards') {
+      Session_Context_Manager.recordBoardVisit(this.sessionContext, 'Free');
+      const posts = this.boardManager.getPostsFromBoard('Free');
+      return this.renderBoardList('Free', posts);
+    } else if (lower === 'humor') {
+      Session_Context_Manager.recordBoardVisit(this.sessionContext, 'Humor');
+      const posts = this.boardManager.getPostsFromBoard('Humor');
+      return this.renderBoardList('Humor', posts);
+    } else if (lower === 'game' || lower === 'game club') {
+      Session_Context_Manager.recordBoardVisit(this.sessionContext, 'Game Club');
+      const posts = this.boardManager.getPostsFromBoard('Game Club');
+      return this.renderBoardList('Game Club', posts);
+    } else if (lower === 'chat') {
+      return this.handleChat();
+    } else if (lower === 'door') {
+      return `\x1b[44m\x1b[37m\x1b[1m[The Last Night Shift]\x1b[0m\x1b[44m\x1b[37m\n\nDoor game not yet fully implemented.\n\nCommand? `;
+    } else if (lower === 'hall') {
+      return `\x1b[44m\x1b[37m\x1b[1m[Hall of Fame]\x1b[0m\x1b[44m\x1b[37m\n\nNo high scores yet.\n\nCommand? `;
+    } else {
+      return `\x1b[44m\x1b[37mBoard 'go ${board}' not found. Try 'go free', 'go humor', 'go game', 'go chat'.\n\nCommand? `;
+    }
+  }
+
+  /**
+   * Render a board's post list
+   */
+  private renderBoardList(boardName: string, posts: any[]): string {
+    let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[${boardName} Board]\x1b[0m\x1b[44m\x1b[37m\n\n`;
+
+    if (posts.length === 0) {
+      output += `No posts yet.\n\n[P] Previous  [H] Help\n\nCommand? `;
+    } else {
+      output += `\x1b[1m Post  Author        Subject\x1b[0m\x1b[44m\x1b[37m\n`;
+      output += `\x1b[1m──────────────────────────────────────────────────────────────────────────\x1b[0m\x1b[44m\x1b[37m\n`;
+
+      for (let i = 0; i < Math.min(posts.length, 10); i++) {
+        const post = posts[i];
+        const author = (post.author || 'Ghost').substring(0, 12).padEnd(12);
+        const subject = (post.subject || '').substring(0, 48);
+        output += `\x1b[1m ${i + 1}\x1b[0m\x1b[44m\x1b[37m     ${author} ${subject}\n`;
+      }
+
+      output += `\n[1-${Math.min(posts.length, 9)}] Read post  [P] Previous  [W] Write post\n\nCommand? `;
+    }
+
+    return output;
+  }
+
+  /**
+   * Handle chat
+   */
+  private handleChat(): string {
+    if (!this.chatEngine) {
+      this.chatEngine = new Chat_Engine(this.sessionContext);
+      this.chatEngine.openChatRoom();
+    }
+
+    const messages = this.chatEngine.getMessages();
+    const ghostUsers = this.chatEngine.getGhostUsers();
+
+    let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[Chat Room]\x1b[0m\x1b[44m\x1b[37m\n`;
+
+    if (messages.length > 0) {
+      for (const msg of messages.slice(-8)) {
+        output += `\x1b[1m${msg.author}\x1b[0m\x1b[44m\x1b[37m: ${msg.text}\n`;
+      }
+    } else {
+      output += `\nWelcome to the chat room. The sysop has gone home. Only ghosts remain.\n\n`;
+    }
+
+    output += `\n\x1b[1mGhost Users:\x1b[0m\x1b[44m\x1b[37m\n`;
+    for (const user of ghostUsers) {
+      output += `  ${user.name}\n`;
+    }
+
+    output += `\nEnter message or [X] to exit\n\nCommand? `;
+
+    return output;
   }
 
   /**
@@ -418,10 +517,11 @@ class GhostNetApp {
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [T]   Return to main menu (Top)                                           \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [P]   Previous screen                                                     \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [X]   Logoff (same as [bye])                                               \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [GO <name>] Visit a board (e.g., 'go boards')                             \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
+\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [GO <name>] Visit a board (e.g., 'go free', 'go humor', 'go chat')      \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                              \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m│\x1b[0m\x1b[44m\x1b[37m  Welcome to GhostNet. The network is preserved as it was the night          \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  it shut down. Someone never logged off.                                    \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
+\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  it shut down. Someone never logged off. The last post grows each          \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
+\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  time you visit it.                                                        \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
 \x1b[1m╰───────────────────────────────────────────────────────────────────────────────────╯\x1b[0m\x1b[44m\x1b[37m
 
 Command? `;
