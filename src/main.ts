@@ -15,6 +15,7 @@ import { Terminal_Grid } from './terminal/grid';
 import { SGR_Parser, ParsedChar, SGR_State } from './terminal/parser';
 import { Audio_Synthesizer, Modem_Handshake } from './audio/synthesizer';
 import { getMainMenuANSI } from './content/main-menu';
+import { getConnectScreen, getLogoffScreen, getHelpScreen } from './content/screens';
 import { Board_Manager } from './boards/board-manager';
 import { Haunting_Post_Manager } from './boards/haunting-post';
 import { Ghost_Reply_Generator } from './boards/ghost-reply';
@@ -199,16 +200,7 @@ class GhostNetApp {
    * Show initial CONNECT prompt
    */
   private showConnectPrompt(): void {
-    const connectScreen = `\x1b[44m\x1b[37m
-\x1b[1m╭─ GhostNet Online Services ─────────────────────────────────────────────────────╮\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                                  \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                      Ready to dial in? Press Enter or click CONNECT               \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                                  \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                      (Dial-in audio will play unless muted)                       \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                                  \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m╰──────────────────────────────────────────────────────────────────────────────────╯\x1b[0m\x1b[44m\x1b[37m
-
-\x1b[1m[CONNECT]\x1b[0m\x1b[44m\x1b[37m`;
+    const connectScreen = getConnectScreen();
 
     this.displayScreen(connectScreen);
 
@@ -525,20 +517,7 @@ class GhostNetApp {
    * Handle help
    */
   private handleHelp(): string {
-    return `\x1b[44m\x1b[37m\x1b[1m╭─ HELP ───────────────────────────────────────────────────────────────────────╮\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [1-5] Select menu option                                                   \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [H]   This help                                                            \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [T]   Return to main menu (Top)                                           \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [P]   Previous screen                                                     \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [X]   Logoff (same as [bye])                                               \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  [GO <name>] Visit a board (e.g., 'go free', 'go humor', 'go chat')      \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                              \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  Welcome to GhostNet. The network is preserved as it was the night          \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  it shut down. Someone never logged off. The last post grows each          \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m  time you visit it.                                                        \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m╰───────────────────────────────────────────────────────────────────────────────────╯\x1b[0m\x1b[44m\x1b[37m
-
-Command? `;
+    return getHelpScreen();
   }
 
   /**
@@ -546,12 +525,7 @@ Command? `;
    */
   private handleLogoff(): string {
     this.isConnected = false;
-    return `\x1b[44m\x1b[37m
-\x1b[1m╭─ GhostNet Online Services ──────────────────────────────────────────────────────╮\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                                  \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                            No carrier. Goodbye.                               \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m│\x1b[0m\x1b[44m\x1b[37m                                                                                  \x1b[1m│\x1b[0m\x1b[44m\x1b[37m
-\x1b[1m╰──────────────────────────────────────────────────────────────────────────────────╯\x1b[0m\x1b[44m\x1b[37m`;
+    return getLogoffScreen();
   }
 
   /**

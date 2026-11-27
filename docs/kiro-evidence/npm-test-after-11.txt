@@ -1,0 +1,120 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/content/screens.test.ts (12 tests | 5 failed) 7ms
+       × should ensure all screens fit within 80 columns 2ms
+       × should validate each screen using validateScreen utility 1ms
+       × should not count ANSI escape codes in line width calculation 0ms
+       × should preserve printable characters when stripping ANSI codes 1ms
+       × should not have lines that are excessively short (potential wrapping issues) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > Screen Bounds > should ensure all screens fit within 80 columns
+AssertionError: Screen "connect" line 3 exceeds 80 columns: 83 chars: expected 83 to be less than or equal to 80
+ ❯ src/content/screens.test.ts:36:13
+     34|             stripped.length,
+     35|             `Screen "${name}" line ${i + 1} exceeds 80 columns: ${stri…
+     36|           ).toBeLessThanOrEqual(80);
+       |             ^
+     37|         }
+     38|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > Screen Bounds > should validate each screen using validateScreen utility
+AssertionError: Screen "connect" validation failed: Line 3 is 83 columns, exceeds max width of 80; Line 5 is 83 columns, exceeds max width of 80: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/content/screens.test.ts:61:11
+     59|           result.isValid,
+     60|           `Screen "${name}" validation failed: ${result.errors.join(';…
+     61|         ).toBe(true);
+       |           ^
+     62|       }
+     63|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > ANSI Code Handling > should not count ANSI escape codes in line width calculation
+AssertionError: Screen "connect" line 1 produces non-ASCII after stripping: expected '╭────────────────────────── GhostNet …' to match /^[\x00-\x7F]*$/
+
+- Expected:
+/^[\x00-\x7F]*$/
+
++ Received:
+"╭────────────────────────── GhostNet Online Services ──────────────────────────╮"
+
+ ❯ src/content/screens.test.ts:114:13
+    112|             stripped,
+    113|             `Screen "${name}" line ${i + 1} produces non-ASCII after s…
+    114|           ).toMatch(/^[\x00-\x7F]*$/);
+       |             ^
+    115|
+    116|           // Every line should have a visual width
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > ANSI Code Handling > should preserve printable characters when stripping ANSI codes
+AssertionError: expected '╭────────────────────────────────────…' to contain 'Menu'
+
+- Expected
++ Received
+
+- Menu
++ ╭──────────────────────────────────────────────────────────────────────────────╮
++ │                             Welcome to GhostNet                                 │
++ │                     Free Community Online Services (since '94)                   │
++ ╰──────────────────────────────────────────────────────────────────────────────╯
++
++ ╭───────────────────────────────── MAIN MENU ──────────────────────────────────╮
++ │                                                                              │
++ │  [1] Read Posts (Free Board)                                                   │
++ │  [2] Write Post (Compose New Message)                                          │
++ │  [3] Chat with Sysop                                                            │
++ │  [4] The Last Night Shift (Door Game)                                          │
++ │  [5] Hall of Fame (High Scores)                                                │
++ │  [H] Help                                                                       │
++ │  [X] Logoff                                                                     │
++ │                                                                              │
++ ╰──────────────────────────────────────────────────────────────────────────────╯
++
++ Command? 
+
+ ❯ src/content/screens.test.ts:130:24
+    128|       // Should contain recognizable text
+    129|       expect(stripped).toContain('GhostNet');
+    130|       expect(stripped).toContain('Menu');
+       |                        ^
+    131|     });
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > No Blank Line Issues > should not have lines that are excessively short (potential wrapping issues)
+AssertionError: expected 83 to be less than or equal to 80
+ ❯ src/content/screens.test.ts:189:37
+    187|           // As long as we validate they're under 80, this is fine
+    188|           if (stripped.length > 0) {
+    189|             expect(stripped.length).toBeLessThanOrEqual(80);
+       |                                     ^
+    190|           }
+    191|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  5 failed | 167 passed (172)
+   Start at  15:38:00
+   Duration  8.70s (transform 402ms, setup 78ms, import 510ms, tests 8.80s, environment 1ms)
+
