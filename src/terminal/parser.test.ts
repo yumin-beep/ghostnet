@@ -76,8 +76,10 @@ describe('SGR_Parser', () => {
           // Render: reconstruct a canonical form
           const rendered = renderParsedChars(parsed);
 
-          // Parse again
-          const reParsed = parser.parse(rendered);
+          // Parse again with a fresh parser: the parser keeps style state
+          // between calls, so reusing it would leak the final style of the
+          // first pass into the second.
+          const reParsed = new SGR_Parser().parse(rendered);
 
           // Verify visual equivalence:
           // If input has no printable characters (only escape codes), both results should be empty
@@ -391,7 +393,9 @@ function styleChanged(a: SGR_State, b: SGR_State): boolean {
  * Helper: Build SGR codes from a style state
  */
 function buildSGRCodes(style: SGR_State): number[] {
-  const codes: number[] = [];
+  // Start from a reset so attributes from the previous run (bold, reverse)
+  // cannot carry over into this one.
+  const codes: number[] = [0];
 
   if (style.bold) {
     codes.push(1);

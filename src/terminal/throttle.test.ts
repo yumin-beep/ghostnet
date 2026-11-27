@@ -153,6 +153,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
             },
             scheduler: (callback: () => void) => scheduler.schedule(callback),
             cancelScheduler: (id: number) => scheduler.cancel(id),
+            now: () => scheduler.currentTime,
           });
 
           throttle.enqueue(text);
@@ -238,6 +239,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
             },
             scheduler: (callback: () => void) => scheduler.schedule(callback),
             cancelScheduler: (id: number) => scheduler.cancel(id),
+            now: () => scheduler.currentTime,
           });
 
           throttle.enqueue(text);
@@ -248,12 +250,13 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
           let isUsingNewRate = false;
 
           while (scheduler.hasPending()) {
-            const delay = isUsingNewRate ? newDelay : initialDelay;
-            scheduler.currentTime += delay;
-
+            // Decide the rate before advancing the clock, so the step right
+            // after the switch already uses the new delay.
             if (characterCount >= rateSwitchIndex) {
               isUsingNewRate = true;
             }
+            const delay = isUsingNewRate ? newDelay : initialDelay;
+            scheduler.currentTime += delay;
 
             scheduler.step();
           }
@@ -308,14 +311,15 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
             },
             scheduler: (callback: () => void) => scheduler.schedule(callback),
             cancelScheduler: (id: number) => scheduler.cancel(id),
+            now: () => scheduler.currentTime,
           });
 
           throttle.enqueue(text);
           throttle.start();
 
-          // One step should drain all characters for unlimited rate
-          expect(scheduler.hasPending()).toBe(true);
-          scheduler.step();
+          // Unlimited rate drains the queue synchronously inside start():
+          // nothing is left for the scheduler.
+          expect(scheduler.hasPending()).toBe(false);
 
           expect(completed).toBe(true);
           expect(characterCount).toBe(text.length);
@@ -359,6 +363,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
             },
             scheduler: (callback: () => void) => scheduler.schedule(callback),
             cancelScheduler: (id: number) => scheduler.cancel(id),
+            now: () => scheduler.currentTime,
           });
 
           throttle.enqueue(text);
@@ -414,6 +419,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
     throttle = new Throttle({
       scheduler: (callback: () => void) => scheduler.schedule(callback),
       cancelScheduler: (id: number) => scheduler.cancel(id),
+            now: () => scheduler.currentTime,
     });
 
     throttle.enqueue('test');

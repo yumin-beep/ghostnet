@@ -19,6 +19,12 @@ export type BaudRate = '2400' | '9600' | '14400' | 'unlimited';
 
 export interface ThrottleOptions {
   /**
+   * Clock used to measure elapsed time, in milliseconds.
+   * Defaults to performance.now(). Tests inject a fake clock.
+   */
+  now?: () => number;
+
+  /**
    * Initial baud rate. Defaults to '14400'.
    */
   baudRate?: BaudRate;
@@ -68,8 +74,10 @@ export class Throttle {
   private isRunning: boolean = false;
   private scheduler: (callback: () => void) => number;
   private cancelScheduler: (id: number) => void;
+  private now: () => number;
 
   constructor(options?: ThrottleOptions) {
+    this.now = options?.now ?? (() => performance.now());
     if (options?.baudRate) {
       this.baudRate = options.baudRate;
     }
@@ -147,7 +155,7 @@ export class Throttle {
       return;
     }
     this.isRunning = true;
-    this.lastRenderTime = performance.now();
+    this.lastRenderTime = this.now();
     this.renderLoop();
   }
 
@@ -187,7 +195,7 @@ export class Throttle {
       return;
     }
 
-    const now = performance.now();
+    const now = this.now();
     const delayPerChar = this.getDelayPerCharMs();
 
     // For unlimited rate, render all queued characters at once
@@ -205,12 +213,17 @@ export class Throttle {
     // For throttled rates, dequeue one character per delay period
     let elapsedSinceLastRender = now - this.lastRenderTime;
 
-    while (this.queue.length > 0 && elapsedSinceLastRender >= delayPerChar) {
+    // Emit every character whose time slot has passed. A browser frame
+    // (~16 ms) can cover several slots at 2400+ baud, so more than one
+    // character may go out per frame. The epsilon absorbs floating-point
+    // error from summing fractional delays.
+    const EPSILON = 1e-9;
+    while (this.queue.length > 0 && elapsedSinceLastRender + EPSILON >= delayPerChar) {
       const char = this.queue[0];
       this.queue = this.queue.slice(1);
       this.onCharacter?.(char);
-      this.lastRenderTime = now;
-      elapsedSinceLastRender = 0;
+      this.lastRenderTime += delayPerChar;
+      elapsedSinceLastRender -= delayPerChar;
     }
 
     if (this.queue.length > 0) {
