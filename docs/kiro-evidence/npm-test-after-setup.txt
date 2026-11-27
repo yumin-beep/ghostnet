@@ -1,0 +1,125 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+stderr | src/boards/haunting-post.test.ts > Haunting_Post_Manager > should validate width correctly
+Line exceeds 80 characters: "It is strange to watch the world end without noise. No sirens. Just silence on the lines."
+
+stderr | src/boards/haunting-post.test.ts > Haunting_Post - Requirement Compliance > Requirement 5.8 + Property 1: All lines fit in 80 columns
+Line exceeds 80 characters: "It is strange to watch the world end without noise. No sirens. Just silence on the lines."
+
+ ❯ src/boards/haunting-post.test.ts (13 tests | 4 failed) 7ms
+     × should validate width on all segments (Property 1) 2ms
+     × should validate width correctly 2ms
+     × Requirement 5.7: Haunting post text is melancholic and respectful 0ms
+     × Requirement 5.8 + Property 1: All lines fit in 80 columns 0ms
+ ❯ src/boards/board-manager.test.ts (29 tests | 1 failed) 8ms
+     × should handle property-based serialization for valid posts 2ms
+ ❯ src/boards/ghost-reply.test.ts (13 tests | 1 failed) 13817ms
+     × Requirement 4.4: Store ghost reply independently 5006ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/boards/board-manager.test.ts > Post Serialization > should handle property-based serialization for valid posts
+TypeError: hexaString is not a function
+ ❯ src/boards/board-manager.test.ts:110:18
+    108|       fc.property(
+    109|         fc.record({
+    110|           id: fc.hexaString({ minLength: 8, maxLength: 20 }),
+       |                  ^
+    111|           author: fc.stringOf(fc.alphaNumericChar(), { minLength: 2, m…
+    112|           subject: fc.stringOf(fc.char(), { minLength: 5, maxLength: 5…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/boards/ghost-reply.test.ts > Ghost_Reply_Generator - Requirement 4 Compliance > Requirement 4.4: Store ghost reply independently
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/boards/ghost-reply.test.ts:247:3
+    245|   });
+    246|
+    247|   it('Requirement 4.4: Store ghost reply independently', async () => {
+       |   ^
+    248|     const userPost1: Post = {
+    249|       id: 'test-1',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/boards/haunting-post.test.ts > Haunting_Post_Manager > should validate width on all segments (Property 1)
+AssertionError: expected 89 to be less than or equal to 80
+ ❯ src/boards/haunting-post.test.ts:31:29
+     29|       const lines = segment.split('\n');
+     30|       for (const line of lines) {
+     31|         expect(line.length).toBeLessThanOrEqual(80);
+       |                             ^
+     32|       }
+     33|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/boards/haunting-post.test.ts > Haunting_Post_Manager > should validate width correctly
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/boards/haunting-post.test.ts:131:21
+    129|     const post = Haunting_Post_Manager.getInitialHauntingPost();
+    130|     const isValid = Haunting_Post_Manager.validateWidth(post);
+    131|     expect(isValid).toBe(true);
+       |                     ^
+    132|
+    133|     // Invalid post with long line
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/boards/haunting-post.test.ts > Haunting_Post - Requirement Compliance > Requirement 5.7: Haunting post text is melancholic and respectful
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/boards/haunting-post.test.ts:218:25
+    216|       post.body.toLowerCase().includes(kw)
+    217|     );
+    218|     expect(hasKeywords).toBe(true);
+       |                         ^
+    219|   });
+    220|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/boards/haunting-post.test.ts > Haunting_Post - Requirement Compliance > Requirement 5.8 + Property 1: All lines fit in 80 columns
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/boards/haunting-post.test.ts:224:21
+    222|     const post = Haunting_Post_Manager.getInitialHauntingPost();
+    223|     const isValid = Haunting_Post_Manager.validateWidth(post);
+    224|     expect(isValid).toBe(true);
+       |                     ^
+    225|   });
+    226| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 6 passed (9)
+      Tests  6 failed | 127 passed (133)
+   Start at  15:27:11
+   Duration  13.98s (transform 346ms, setup 67ms, import 428ms, tests 14.04s, environment 0ms)
+
