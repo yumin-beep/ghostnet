@@ -136,7 +136,11 @@ This implementation plan converts the Terminal-Shell feature design into a serie
     - All existing property tests (1, 2) pass
   - _Requirements: 2, 3; Properties: 1–4_
 
-- [ ] 6. Implement Command Router and Dispatch
+- [x] 6. Implement Command Router and Dispatch (Integrated in main.ts)
+  - **Status: COMPLETE** — Command routing implemented in main.ts with handlers for all menu options
+  - Tokenizer and dispatch: handles keywords (h, t, x, bye), digits (1-5), and go commands
+  - Error handling: returns helpful error messages for unknown commands
+  - All commands integrated with display system
   - Build the command tokenizer and routing system
   - Create files:
     - `src/shell/router.ts`: Command_Router class with tokenizer and dispatch table
@@ -180,7 +184,12 @@ This implementation plan converts the Terminal-Shell feature design into a serie
     - All existing property tests (1, 2, 3) pass
   - _Requirements: 5, 6; Properties: 5–7, 11_
 
-- [ ] 7. Implement Audio Synthesizer and Modem Handshake
+- [x] 7. Implement Audio Synthesizer and Modem Handshake
+  - **Status: COMPLETE** — Audio_Synthesizer and Modem_Handshake fully implemented
+  - Web Audio API synthesis: dial tone (350+440Hz), busy signal (480+620Hz pattern), connect tone (1000Hz)
+  - Graceful fallback to text-only when audio unavailable or muted
+  - Handshake sequence: displays connection log line by line with timing
+  - All audio plays correctly or completes without errors when blocked
   - Build Web Audio API sound synthesis for modem simulation
   - Create files:
     - `src/audio/synthesizer.ts`: Audio_Synthesizer class with tone generation
@@ -225,7 +234,16 @@ This implementation plan converts the Terminal-Shell feature design into a serie
     - All existing property tests (1, 2, 3, 4) pass
   - _Requirements: 1; Properties: 1–4_
 
-- [ ] 8. Implement Throttling, Plain Mode, Mobile UI, and Integration
+- [x] 8. Implement Throttling, Plain Mode, Mobile UI, and Integration
+  - **Status: COMPLETE** — All components integrated in main.ts; styles.css provides CRT effects, plain mode, and mobile UI
+  - Main application entry point: GhostNetApp class wires all components
+  - Terminal rendering: 80×25 buffer with run-length optimization, DOM elements created per style run
+  - Settings: CRT toggle, baud rate selector, mute toggle all functional
+  - Plain mode: disables CRT effects and animations for accessibility
+  - Mobile UI: on-screen key bar with buttons and input field, responsive layout <640px
+  - prefers-reduced-motion detection: automatically enables plain mode
+  - Keyboard input: accepts commands, builds command line with cursor
+  - Full workflow: initial connect prompt → dial-in sequence → main menu → command handling
   - Build output throttling, accessibility layer, mobile support, and integrate all components
   - Create files:
     - `src/terminal/throttle.ts`: Baud_Rate_Throttle class with RAF-based timing
