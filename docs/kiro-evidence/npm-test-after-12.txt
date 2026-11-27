@@ -1,0 +1,30 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/content/screens.test.ts (12 tests | 1 failed) 6ms
+       × should preserve printable characters when stripping ANSI codes 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > ANSI Code Handling > should preserve printable characters when stripping ANSI codes
+AssertionError: expected '╭────────────────────────────────────…' to include /MAIN MENU/i
+ ❯ src/content/screens.test.ts:130:24
+    128|       // Should contain recognizable text
+    129|       expect(stripped).toContain('GhostNet');
+    130|       expect(stripped).toContain(/MAIN MENU/i);
+       |                        ^
+    131|     });
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 171 passed (172)
+   Start at  15:39:59
+   Duration  9.35s (transform 402ms, setup 77ms, import 520ms, tests 9.45s, environment 1ms)
+

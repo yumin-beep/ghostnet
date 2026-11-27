@@ -9,8 +9,13 @@
  * Build a boxed screen with title and content lines.
  * Returns ANSI string where every visible line is exactly `width` columns.
  *
+ * box() receives raw content lines (without padding) and owns all padding:
+ * - Truncates or pads each line to width - 2 visible columns
+ * - Adds the two borders (│ characters)
+ * Result: every line is exactly `width` columns (excluding ANSI codes)
+ *
  * @param title - Title text (centered in top border)
- * @param lines - Content lines (each padded to width)
+ * @param lines - Content lines (raw, without pre-padding)
  * @param width - Desired width in columns (default 80)
  * @returns ANSI string safe for 80×25 terminal
  */
@@ -30,22 +35,36 @@ export function box(title: string, lines: string[], width: number = 80): string 
   // Top border with title
   // Format: ╭─ title ─╮  (with dashes padding the title)
   const titlePart = title.length > 0 ? `─ ${title} ─` : '─'.repeat(Math.max(0, contentWidth));
-  const paddingNeeded = contentWidth - stripANSI(titlePart).length;
+  const titleStripped = stripANSI(titlePart);
+  const paddingNeeded = contentWidth - titleStripped.length;
 
   if (paddingNeeded > 0) {
     const leftPad = Math.floor(paddingNeeded / 2);
     const rightPad = paddingNeeded - leftPad;
     result.push(`${style}${bold}╭${'─'.repeat(leftPad)}${titlePart}${'─'.repeat(rightPad)}╮${reset}${style}`);
   } else {
-    result.push(`${style}${bold}╭${titlePart.substring(0, contentWidth)}╮${reset}${style}`);
+    // Title is too long; truncate it
+    const truncated = titlePart.substring(0, contentWidth);
+    result.push(`${style}${bold}╭${truncated}╮${reset}${style}`);
   }
 
   // Content lines
+  // box() owns all padding: truncate or pad each line to contentWidth
   for (const line of lines) {
     const stripped = stripANSI(line);
-    const padding = Math.max(0, contentWidth - stripped.length);
-    const padded = line + ' '.repeat(padding);
-    result.push(`${style}${bold}│${reset}${style}${padded}${bold}│${reset}${style}`);
+    
+    // Truncate if too long, pad if too short
+    let processedLine: string;
+    if (stripped.length > contentWidth) {
+      // Preserve any ANSI codes in the substring
+      processedLine = line.substring(0, contentWidth);
+    } else {
+      // Pad with spaces to reach contentWidth
+      const padding = contentWidth - stripped.length;
+      processedLine = line + ' '.repeat(padding);
+    }
+    
+    result.push(`${style}${bold}│${reset}${style}${processedLine}${bold}│${reset}${style}`);
   }
 
   // Bottom border

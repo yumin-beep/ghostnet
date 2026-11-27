@@ -18,9 +18,9 @@ const reset = `\x1b[0m`;
 export function getConnectScreen(): string {
   const lines = [
     '',
-    '                     Ready to dial in? Press Enter or click CONNECT              ',
+    'Ready to dial in? Press Enter or click CONNECT',
     '',
-    '                     (Dial-in audio will play unless muted)                      ',
+    '(Dial-in audio will play unless muted)',
     '',
   ];
 

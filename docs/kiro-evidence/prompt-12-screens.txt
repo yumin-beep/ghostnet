@@ -1,0 +1,4 @@
+5 of 172 tests fail, all in src/content/screens.test.ts (docs/kiro-evidence/npm-test-after-11.txt):
+1. The "connect" screen lines 3 and 5 are 83 columns: the centred text lines add padding after the text instead of letting box() pad to width. Make box() own all padding: it receives raw content lines, truncates or pads each to width - 2 visible columns, then adds the two borders.
+2. Two tests are wrong against the steering (ansi-style.md allows CP437-style box characters): the "non-ASCII after stripping" test must allow box-drawing characters U+2500-U+257F and block characters U+2580-U+259F, and the "contain 'Menu'" test must check the main menu screen for the text it actually shows ("MAIN MENU"), case-insensitively.
+No shell commands. One pass. Keep the other 167 tests passing.

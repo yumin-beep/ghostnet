@@ -107,11 +107,11 @@ describe('Screen Validation', () => {
           const withCodes = lines[i];
           const stripped = stripANSI(withCodes);
 
-          // Stripped version should be valid ASCII
+          // Stripped version should be valid ASCII + box-drawing/block chars (U+2500–U+257F, U+2580–U+259F)
           expect(
             stripped,
-            `Screen "${name}" line ${i + 1} produces non-ASCII after stripping`
-          ).toMatch(/^[\x00-\x7F]*$/);
+            `Screen "${name}" line ${i + 1} produces non-ASCII (excluding box chars) after stripping`
+          ).toMatch(/^[\x00-\x7F\u2500-\u257F\u2580-\u259F]*$/);
 
           // Every line should have a visual width
           if (stripped.length > 0) {
@@ -127,7 +127,7 @@ describe('Screen Validation', () => {
 
       // Should contain recognizable text
       expect(stripped).toContain('GhostNet');
-      expect(stripped).toContain('Menu');
+      expect(stripped).toContain(/MAIN MENU/i);
     });
   });
 
