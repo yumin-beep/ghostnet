@@ -317,3 +317,83 @@ body:not(.plain-mode) #terminal {
     opacity: 1;
   }
 }
+
+/* ------------------------------------------------------------------
+ * Layout and CRT pass (manual fix, not Kiro)
+ * - centre the terminal and scale the font so 80 columns fill the view
+ * - remove the black gaps between rows (rows and cells share one height)
+ * - make the CRT effect visible: rounded glass, scanlines, glow, vignette
+ * ------------------------------------------------------------------ */
+.terminal-wrapper {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  min-height: 0;
+}
+
+#terminal {
+  flex: 0 0 auto;
+  /* 80 columns of a monospace font are ~48em wide; 25 rows of 1.2em are 30em.
+     Pick the largest size that fits both the width and the height. */
+  font-size: clamp(9px, min(calc((100vw - 48px) / 48.5), calc((100vh - 140px) / 30.5)), 32px);
+  line-height: 1.2em;
+  width: 80ch;
+  min-width: 0;
+  height: calc(25 * 1.2em);
+  background-color: var(--color-blue, #0000aa);
+  letter-spacing: 0;
+  box-sizing: content-box;
+}
+
+#terminal > div {
+  height: 1.2em;
+  line-height: 1.2em;
+  background-color: var(--color-blue, #0000aa);
+}
+
+#terminal > div > span {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  vertical-align: top;
+}
+
+body:not(.plain-mode) #terminal {
+  border-radius: 18px / 14px;
+  padding: 0.6em 0.9em;
+  box-shadow:
+    0 0 0 3px #1a1a1a,
+    0 0 0 10px #2b2b2b,
+    0 0 40px 12px rgba(80, 120, 255, 0.25),
+    inset 0 0 60px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 6px rgba(120, 160, 255, 0.35);
+  animation: flicker 4s infinite;
+}
+
+body:not(.plain-mode) #terminal::before {
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(0, 0, 0, 0.28) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 1; }
+  50% { opacity: 0.96; }
+  52% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.plain-mode) #terminal {
+    animation: none;
+  }
+}
+

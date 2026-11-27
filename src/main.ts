@@ -579,6 +579,11 @@ class GhostNetApp {
    * Render text with newlines; CSS handles line height.
    */
   private renderToDOM(runs: RenderedRun[], element: HTMLElement): void {
+    // Replace the previous frame. Without this, every render appended 25 more
+    // rows below the old ones, so the first screen stayed visible forever and
+    // Enter / CONNECT looked like they did nothing (manual fix, not Kiro).
+    element.replaceChildren();
+
     // Build all content including newlines
     let currentSpanContainer = document.createElement('div');
     
