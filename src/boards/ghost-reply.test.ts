@@ -5,7 +5,7 @@
  * Requirements: 4, 17
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import * as fc from 'fast-check';
 import { Ghost_Reply_Generator } from './ghost-reply';
 import { Post } from './board-models';
@@ -245,6 +245,8 @@ describe('Ghost_Reply_Generator - Requirement 4 Compliance', () => {
   });
 
   it('Requirement 4.4: Store ghost reply independently', async () => {
+    vi.useFakeTimers();
+    
     const userPost1: Post = {
       id: 'test-1',
       author: 'You',
@@ -265,10 +267,17 @@ describe('Ghost_Reply_Generator - Requirement 4 Compliance', () => {
       haunting: false,
     };
 
-    const reply1 = await Ghost_Reply_Generator.generateReply(userPost1, 0);
-    const reply2 = await Ghost_Reply_Generator.generateReply(userPost2, 0);
+    const promise1 = Ghost_Reply_Generator.generateReply(userPost1, 0);
+    const promise2 = Ghost_Reply_Generator.generateReply(userPost2, 0);
+    
+    vi.runAllTimers();
+    
+    const reply1 = await promise1;
+    const reply2 = await promise2;
 
     // Should be independent (different IDs)
     expect(reply1.id).not.toBe(reply2.id);
+    
+    vi.useRealTimers();
   });
 });

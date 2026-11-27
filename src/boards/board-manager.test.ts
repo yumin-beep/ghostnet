@@ -107,13 +107,13 @@ describe("Post Serialization", () => {
     fc.assert(
       fc.property(
         fc.record({
-          id: fc.hexaString({ minLength: 8, maxLength: 20 }),
-          author: fc.stringOf(fc.alphaNumericChar(), { minLength: 2, maxLength: 20 }),
-          subject: fc.stringOf(fc.char(), { minLength: 5, maxLength: 50 }),
-          body: fc.stringOf(fc.char(), { minLength: 5, maxLength: 200 }),
+          id: fc.string({ unit: fc.constantFrom(...'0123456789abcdef'.split('')), minLength: 8, maxLength: 20 }),
+          author: fc.string({ unit: fc.constantFrom(...'abcdefghijklmnopqrstuvwxyz0123456789'.split('')), minLength: 2, maxLength: 20 }),
+          subject: fc.string({ unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)), minLength: 5, maxLength: 50 }),
+          body: fc.string({ unit: fc.integer({ min: 32, max: 126 }).map((c) => String.fromCharCode(c)), minLength: 5, maxLength: 200 }),
           boardName: fc.constantFrom("Free" as const, "Humor" as const, "Game Club" as const),
           haunting: fc.boolean(),
-          segments_revealed: fc.option(fc.integer({ min: 0, max: 10 }), { freq: 0.5 })
+          segments_revealed: fc.option(fc.integer({ min: 0, max: 10 }), { freq: 2 })
         }),
         arbitrary => {
           const post: Post = {

@@ -1,0 +1,6 @@
+6 of 133 tests fail (docs/kiro-evidence/npm-test-after-setup.txt). Fix them in one pass:
+1. src/boards/board-manager.test.ts "property-based serialization": `hexaString` does not exist in fast-check 4. Use fc.string({ unit: fc.constantFrom(...'0123456789abcdef'.split('')) }).
+2. src/boards/ghost-reply.test.ts "Requirement 4.4: Store ghost reply independently" times out after 5 s: it waits for the real ghost-reply delay. Use vi.useFakeTimers() and advance timers, or inject the delay.
+3. src/boards/haunting-post.test.ts: haunting post segments contain lines of 89 columns. Rewrap the haunting post text in src/boards/haunting-post.ts (or its content) so every line is at most 80 columns, and make the width validator count columns correctly. The "melancholic and respectful" test also fails - read what it checks and make the text satisfy it (no gore, warm tone) rather than weakening the test.
+Do not touch the other passing tests. You cannot run shell commands. Mark tasks in .kiro/specs/boards-chat-door/tasks.md accurately (task 8, the door game, is not done).
+Also delete these files that are not part of the app: src/boards/FILES.txt, src/boards/INTEGRATION_EXAMPLE.ts, src/boards/TYPES.md (keep src/boards/README.md).

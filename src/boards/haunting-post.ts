@@ -21,37 +21,48 @@ export const HAUNTING_SEGMENTS: string[] = [
   // Segment 0: Initial post (seed)
   `The network is closing tonight. I do not know who will find this.
 
-I have been here since before dawn. Watching the lines go dead one by one.
+I have been here since before dawn. Watching the lines go dead one by
+one.
 
-It is strange to watch the world end without noise. No sirens. Just silence on the lines.`,
+Strange. The world ends without noise. No sirens. Just silence on the
+lines. This network is gone now. Only ghosts remain.`,
 
   // Segment 1
-  `I could have left hours ago. I still can. My access does not change because the company said so.
+  `I could have left hours ago. I still can. My access does not change
+because the company said so.
 
-But what if someone tries to connect? What if the last person dialing in finds nothing?
+But what if someone tries to connect? What if the last person dialing in
+finds nothing?
 
 So I stay.`,
 
   // Segment 2
-  `It is late. 23:47 by the system clock. The building is empty except for the hum of cooling fans.
+  `It is late. 23:47 by the system clock. The building is empty except
+for the hum of cooling fans.
 
-I have read every post on every board. Twenty years of conversations. The Free Board holds everything.
+I have read every post on every board. Twenty years of conversations.
+The Free Board holds everything.
 
-Humor. Dreams. Someone selling a used modem in 1996. Someone asking if love could exist on the network.
+Humor. Dreams. Someone selling a used modem in 1996. Someone asking if
+love could exist on the network.
 
 It did. It was.`,
 
   // Segment 3
-  `The handshake tones are different at night. Lower, slower. Like the network is falling asleep.
+  `The handshake tones are different at night. Lower, slower. Like the
+network is falling asleep.
 
-I recorded one this morning. Played it back now. It sounded like goodbye.
+I recorded one this morning. Played it back now. It sounded like
+goodbye.
 
-Three more hours until the automatic shutdown. I could stay to see it. I want to know what nothing sounds like.`,
+Three more hours until the automatic shutdown. I could stay to see it. I
+want to know what nothing sounds like.`,
 
   // Segment 4
   `A message came through just now. 00:32. Someone still out there?
 
-No. It was an old scheduled job. A bot posting "SYSTEM ALIVE" to the status board.
+No. It was an old scheduled job. A bot posting "SYSTEM ALIVE" to the
+status board.
 
 It did not realize the network is already dead.
 
@@ -60,9 +71,11 @@ Neither did I, I think. Not until now.`,
   // Segment 5
   `I am writing this for the ghosts.
 
-For anyone who comes back. Anyone who does not know the lines are silent. Anyone whose muscle memory dials the number anyway.
+For anyone who comes back. Anyone who does not know the lines are silent.
+Anyone whose muscle memory dials the number anyway.
 
-Do not be afraid. We were not afraid either. We just wanted to stay connected.
+Do not be afraid. We were not afraid either. We just wanted to stay
+connected.
 
 The network remembers you.`,
 
