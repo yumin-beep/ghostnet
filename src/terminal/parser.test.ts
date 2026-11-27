@@ -357,18 +357,20 @@ describe('SGR_Parser', () => {
 /**
  * Helper function to render parsed characters back to ANSI string.
  * This is used for the round-trip property test.
+ * 
+ * Important: Emits SGR codes for every character (including spaces) if the style
+ * has changed, ensuring that style changes on space cells are preserved in the
+ * round-trip parse → render → parse cycle.
  */
 function renderParsedChars(parsed: ParsedChar[]): string {
   let result = '';
   let lastStyle: SGR_State | null = null;
 
   for (const p of parsed) {
-    // Emit SGR codes if style changed
+    // Emit SGR codes if style changed, even for spaces
     if (!lastStyle || styleChanged(lastStyle, p.style)) {
       const codes = buildSGRCodes(p.style);
-      if (codes.length > 0) {
-        result += `\x1b[${codes.join(';')}m`;
-      }
+      result += `\x1b[${codes.join(';')}m`;
       lastStyle = { ...p.style };
     }
 

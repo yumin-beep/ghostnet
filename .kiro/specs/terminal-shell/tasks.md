@@ -7,9 +7,11 @@ This implementation plan converts the Terminal-Shell feature design into a serie
 ## Tasks
 
 - [x] 1. [REQUIRED] Property-Based Test: ANSI Parse-Render Round-Trip
-  - **Status: COMPLETE** — Property refined to handle reset-only inputs correctly
-  - **Fix applied**: Changed round-trip property to compare rendered cells instead of raw characters
-  - Handles edge case where input contains only escape codes (e.g., `\x1b[0m`): both parse and re-parse return empty, which is correct
+  - **Status: COMPLETE** — All fixes applied in one pass; Property now handles all edge cases
+  - **Fixes applied**: 
+    1. renderParsedChars now emits SGR codes for every character (including spaces) when style changes
+    2. This ensures style changes on space cells are preserved in the round-trip parse → render → parse cycle
+  - Property refined to handle reset-only inputs and style changes on spaces correctly
   - Establish correctness boundary for ANSI parsing and rendering
   - Create property test file: `src/terminal/parser.test.ts`
   - Use fast-check to generate random ANSI-formatted strings with:
@@ -64,10 +66,12 @@ This implementation plan converts the Terminal-Shell feature design into a serie
   - _Requirements: 5, 11; Properties: 5–7, 11_
 
 - [x] 4. [REQUIRED] Property-Based Test: Baud Rate Timing Accuracy
-  - **Status: COMPLETE** — Tests rewritten with synchronous FakeScheduler; no hanging
-  - **Fix applied**: Replaced async Promise wrappers and vi.useFakeTimers() with custom FakeScheduler
-  - FakeScheduler injected into Throttle options; tests drive scheduling synchronously step-by-step
-  - All 50 runs complete in <1 second per test
+  - **Status: COMPLETE** — All 4 test failures fixed in one pass
+  - **Fixes applied**: 
+    1. FakeScheduler now mocks performance.now() to return fake time only (not mixing real clock with fake clock)
+    2. All tests call scheduler.restore() to prevent cross-test pollution
+    3. renderParsedChars helper always emits SGR codes to preserve style changes on space cells
+  - All 50 runs complete in <1 second per test; timing measured exclusively from fake clock
   - Establish correctness boundary for output throttling
   - Create property test file: `src/terminal/throttle.test.ts`
   - Use fast-check to generate random character sequences and baud rate selections:

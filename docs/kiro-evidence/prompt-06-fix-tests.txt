@@ -1,0 +1,5 @@
+48 of 52 tests pass now (docs/kiro-evidence/npm-test-after-fix3.txt). Four failures remain:
+1. parser.test.ts Property 1 round-trip, counterexample "\u001b[1m \u001b[0m ": style changes on space cells are lost. Compare parsed cells (char + fg + bg + bold + reverse) of the input with parsed cells of render(parsed cells), and make render emit SGR codes so that comparison holds for any input, including spaces.
+2. throttle.test.ts timing tests at 2400 baud measure ~478887 ms per char instead of ~4.17 ms: the test computes elapsed time from Date.now()/performance.now() deltas that mix real and fake clocks. Use only the injected fake clock value when measuring.
+3. throttle.test.ts "unlimited" test: at rate unlimited every queued character must be emitted synchronously in the same tick, without the scheduler.
+Fix in one pass; you cannot run shell commands. Mark completed tasks in .kiro/specs/terminal-shell/tasks.md.

@@ -45,11 +45,19 @@ function getToleranceRange(
 /**
  * Synchronous fake scheduler for testing.
  * Maintains a queue of scheduled callbacks and allows stepping through them manually.
+ * Also mocks performance.now() to return a consistent fake time.
  */
 class FakeScheduler {
   private callbacks: Array<{ id: number; callback: () => void }> = [];
   private nextId: number = 1;
   public currentTime: number = 0;
+  private originalPerformanceNow: typeof performance.now;
+
+  constructor() {
+    // Mock performance.now() to return the fake time
+    this.originalPerformanceNow = performance.now;
+    performance.now = () => this.currentTime;
+  }
 
   schedule(callback: () => void): number {
     const id = this.nextId++;
@@ -88,6 +96,13 @@ class FakeScheduler {
    */
   hasPending(): boolean {
     return this.callbacks.length > 0;
+  }
+
+  /**
+   * Restore performance.now() to its original implementation.
+   */
+  restore(): void {
+    performance.now = this.originalPerformanceNow;
   }
 }
 
@@ -148,6 +163,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
             scheduler.step();
             expect(completed).toBe(true);
             expect(characterTimestamps.length).toBe(text.length);
+            scheduler.restore();
             return;
           }
 
@@ -163,6 +179,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
 
           // Verify timing accuracy for each inter-character delay
           verifyTimingAccuracy(baudRate, characterTimestamps);
+          scheduler.restore();
         }
       ),
       { numRuns: 50 }
@@ -255,6 +272,8 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
           if (secondHalf.length > 1) {
             verifyTimingAccuracy(newRate, secondHalf);
           }
+
+          scheduler.restore();
         }
       ),
       { numRuns: 50 }
@@ -300,6 +319,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
 
           expect(completed).toBe(true);
           expect(characterCount).toBe(text.length);
+          scheduler.restore();
         }
       ),
       { numRuns: 50 }
@@ -352,6 +372,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
 
           expect(completed).toBe(true);
           expect(outputCharCount).toBe(text.length);
+          scheduler.restore();
         }
       ),
       { numRuns: 50 }
@@ -401,6 +422,7 @@ describe('Throttle: Baud Rate Timing Accuracy', () => {
 
     throttle.stop();
     expect(throttle.isActive()).toBe(false);
+    scheduler.restore();
   });
 });
 

@@ -1,0 +1,162 @@
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/terminal/throttle.test.ts (7 tests | 3 failed) 15ms
+     × should output characters at timing matching the selected baud rate (±10% tolerance) 6ms
+     × should apply baud rate changes to future characters only 1ms
+     × should render all characters immediately when rate is unlimited 5ms
+ ❯ src/terminal/parser.test.ts (18 tests | 1 failed) 31ms
+       × should produce visually identical output for any ANSI-formatted text 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/terminal/parser.test.ts > SGR_Parser > Property 1: Parse-Render Round-Trip > should produce visually identical output for any ANSI-formatted text
+Error: Property failed after 3 tests
+{ seed: 714148674, path: "2:2:0:2:2:3:3", endOnFailure: true }
+Counterexample: [" \u001b[1m"]
+Shrunk 6 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ src/terminal/parser.test.ts:69:10
+     67|         .map(([parts]) => parts.join(''));
+     68|
+     69|       fc.assert(
+       |          ^
+     70|         fc.property(ansiTextArbitrary, (ansiText) => {
+     71|           const parser = new SGR_Parser();
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/parser.test.ts:101:34
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ src/terminal/parser.test.ts:69:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/terminal/throttle.test.ts > Throttle: Baud Rate Timing Accuracy > should output characters at timing matching the selected baud rate (±10% tolerance)
+Error: Property failed after 2 tests
+{ seed: -1248988891, path: "1:0:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: ["14400","          "]
+Shrunk 11 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ src/terminal/throttle.test.ts:132:8
+    130|    */
+    131|   it('should output characters at timing matching the selected baud ra…
+    132|     fc.assert(
+       |        ^
+    133|       fc.property(
+    134|         fc.oneof(
+
+Caused by: AssertionError: expected 1.3888888888888888 to be less than or equal to 0.7638888888888888
+ ❯ verifyTimingAccuracy src/terminal/throttle.test.ts:458:21
+ ❯ src/terminal/throttle.test.ts:181:11
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ src/terminal/throttle.test.ts:132:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/terminal/throttle.test.ts > Throttle: Baud Rate Timing Accuracy > should apply baud rate changes to future characters only
+Error: Property failed after 1 tests
+{ seed: 1000440712, path: "0:0", endOnFailure: true }
+Counterexample: ["2400","14400",20]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ src/terminal/throttle.test.ts:198:8
+    196|    */
+    197|   it('should apply baud rate changes to future characters only', () =>…
+    198|     fc.assert(
+       |        ^
+    199|       fc.property(
+    200|         fc.oneof(
+
+Caused by: AssertionError: expected 8.333333333333334 to be less than or equal to 4.583333333333334
+ ❯ verifyTimingAccuracy src/terminal/throttle.test.ts:458:21
+ ❯ src/terminal/throttle.test.ts:267:13
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ src/terminal/throttle.test.ts:198:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/terminal/throttle.test.ts > Throttle: Baud Rate Timing Accuracy > should render all characters immediately when rate is unlimited
+Error: Property failed after 1 tests
+{ seed: 58865466, path: "0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: ["                                                                                                    "]
+Shrunk 91 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ src/terminal/throttle.test.ts:293:8
+    291|    */
+    292|   it('should render all characters immediately when rate is unlimited'…
+    293|     fc.assert(
+       |        ^
+    294|       fc.property(
+    295|         fc.string({ minLength: 100, maxLength: 500 }),
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/terminal/throttle.test.ts:317:42
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ src/terminal/throttle.test.ts:293:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  4 failed | 48 passed (52)
+   Start at  15:03:36
+   Duration  164ms (transform 101ms, setup 0ms, import 153ms, tests 121ms, environment 0ms)
+
