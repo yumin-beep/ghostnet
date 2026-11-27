@@ -1,0 +1,10 @@
+Free Board - Latest Posts
+─────────────────────────────────────────────────────────────────────────────────
+
+[1] 1997/03/15 23:30  jdoe      Still here?
+[2] 1997/03/15 22:50  alice     The network feels quiet tonight
+[3] 1997/03/15 21:00  ghost     ...
+[4] 1997/03/15 19:30  system    Network maintenance window completed
+
+─────────────────────────────────────────────────────────────────────────────────
+[p]revious  [t]op  [1-4] select  [w]rite  [h]elp  [bye] logoff

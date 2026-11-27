@@ -1,0 +1,81 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. [REQUIRED] Property-Based Test: ANSI Parse-Render Round-Trip": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214965
+      },
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795664126968
+      }
+    ],
+    "2. [REQUIRED] Property-Based Test: Screen Bounds Validation": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214967
+      },
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795664128258
+      }
+    ],
+    "3. [REQUIRED] Property-Based Test: Command Parser Robustness": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214969
+      },
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795664128510
+      }
+    ],
+    "4. [REQUIRED] Property-Based Test: Baud Rate Timing Accuracy": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214970
+      },
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795664128717
+      }
+    ],
+    "5. Implement Terminal Grid and ANSI SGR Parser": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214971
+      }
+    ],
+    "6. Implement Command Router and Dispatch": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214972
+      }
+    ],
+    "7. Implement Audio Synthesizer and Modem Handshake": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214973
+      }
+    ],
+    "8. Implement Throttling, Plain Mode, Mobile UI, and Integration": [
+      {
+        "executionId": "4a7c6ac4-3c03-4e07-afc9-181d422db384",
+        "chatSessionId": "sess_d0a8f968-ca88-4e7c-a896-5a2da4dc7603",
+        "timestamp": 1795662214974
+      }
+    ]
+  }
+}
