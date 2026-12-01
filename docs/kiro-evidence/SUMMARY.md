@@ -1,6 +1,6 @@
 # Kiro usage summary (GhostNet)
 
-Written 2026-12-01 from the repository history and the files in this folder. Counts are as of commit 9d1f450.
+Written 2026-12-01 from the repository history and the files in this folder. Counts are as of commit 541a917.
 
 ## Kiro features used, with evidence
 
@@ -15,14 +15,14 @@ Written 2026-12-01 from the repository history and the files in this folder. Cou
 ## Numbers
 
 - Specs: 2. Top-level tasks: 8 (terminal-shell) + 8 (boards-chat-door); 52 checklist lines in total including sub-tasks.
-- Commits: 36 in total.
-  - 29 commits made from Kiro output: steering (94e597e), the two specs (d8d47f4, 61cfc77), the first task run (9e75ae8) and 25 commits starting with "Kiro". One of them, a9c4b62, also contains one test expectation changed by hand.
-  - Fixes made outside Kiro: 207a626, bce3c6e, 63f0b3c. Mixed commits (part Kiro, part by hand; each message says which part): 5affa12, a9c4b62, ff8e52e.
-  - Documentation written outside Kiro: 6e108e8 (first version of this summary). Initial commit: 6964e44 (license and the product requirements document).
-- Tests: 386 passing (`npm test`, Vitest + fast-check). One property test failed once in about twenty full runs (not reproduced).
+- Commits: 39 in total.
+  - 30 commits made from Kiro output: steering (94e597e), the two specs (d8d47f4, 61cfc77), the first task run (9e75ae8) and 26 commits starting with "Kiro". Two of them also contain small changes made by hand, and their messages say so: a9c4b62 (one test expectation) and 42f13f7 (one Kiro change reverted before the next Kiro run).
+  - Fixes made outside Kiro: 207a626, bce3c6e, 63f0b3c. Mixed commits (part Kiro, part by hand; each message says which part): 5affa12, ff8e52e.
+  - Documentation written outside Kiro: 6e108e8, 9942c8a, 541a917 (this summary and the README list). Initial commit: 6964e44 (license and the product requirements document).
+- Tests: 386 passing (`npm test`, Vitest + fast-check); `tsc --noEmit` reports no errors. A rare failure (about 1 in 20 full runs) was seen twice and not reproduced in 40 later runs; fast-check now uses a fixed seed.
 - Seed posts: 27 (Free 8, Humor 9, Game Club 10).
 - Hook runs logged in `hook-runs.log`: 30 lines, all three hooks present.
-- Kiro credits (free plan, 50 per month, no paid plan or add-on credits): November cycle 41.95 used; December cycle 34.39 used and 15.61 left as of 2026-12-01.
+- Kiro credits (free plan, 50 per month, no paid plan or add-on credits): November cycle 41.95 used; December cycle 35.12 used and 14.88 left as of 2026-12-01.
 - Model: claude-haiku-4.5 for almost all runs; one run with `auto` (prompt-04).
 
 ## How the work was split
