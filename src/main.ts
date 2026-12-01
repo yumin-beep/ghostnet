@@ -25,6 +25,9 @@ import { Session_Context_Manager } from './chat/chat-models';
 import { Ghost_Post } from './boards/board-models';
 import { Door_Game } from './door/door-game';
 import { renderGamePlayScreen, renderEndingScreen, renderHallOfFameScreen } from './door/door-screen';
+import { loadHallOfFame, saveHallOfFame, loadCurrentScore, saveCurrentScore, clearCurrentScore } from './door/hall-of-fame-storage';
+import { createUserPost } from './boards/post-creation';
+import { getUnreadMailCount, markMailAsRead } from './chat/mail-storage';
 import {
   getAppMode,
   shouldExitChat,
@@ -75,7 +78,9 @@ class GhostNetApp {
   private handshakeSkipped: boolean = false;  // Flag to skip handshake mid-sequence
   private appMode: AppMode = 'command';
   private screenContext: ScreenContext = 'other';
-  private postBuffer: string = '';  // Accumulates text in post-writing mode
+  private postBuffer: string[] = [];  // Accumulates lines in post-writing mode
+  private postSubject: string = '';  // Post subject being written
+  private postWriteStep: 'subject' | 'body' | 'none' = 'none';  // Track post-writing step
   private isViewingPost: boolean = false;  // Track if we're viewing a post
 
   constructor() {
@@ -230,7 +235,7 @@ class GhostNetApp {
         if (this.appMode === 'chat') {
           this.commandLine += e.key;
         } else if (this.appMode === 'post') {
-          this.postBuffer += e.key;
+          this.commandLine += e.key;  // Collect in commandLine, then submit when Enter pressed
         } else {
           this.commandLine += e.key;
         }
@@ -238,10 +243,8 @@ class GhostNetApp {
         this.render();
       } else if (e.key === 'Backspace') {
         e.preventDefault();
-        if (this.appMode === 'chat' || this.appMode === 'command') {
+        if (this.appMode === 'chat' || this.appMode === 'command' || this.appMode === 'post') {
           this.commandLine = this.commandLine.slice(0, -1);
-        } else if (this.appMode === 'post') {
-          this.postBuffer = this.postBuffer.slice(0, -1);
         }
         this.renderCommandLine();
         this.render();
@@ -335,7 +338,7 @@ class GhostNetApp {
    * Show main menu
    */
   private showMainMenu(): void {
-    const menu = getMainMenuANSI(this.currentBaudRate);
+    const menu = getMainMenuANSI(this.currentBaudRate, this.boardManager);
     this.appMode = 'command';
     this.screenContext = 'main_menu';
     this.displayScreen(menu);
@@ -502,7 +505,39 @@ class GhostNetApp {
         return;
       }
 
-      // Try to handle action (1-4)
+      if (input.toLowerCase() === 'p') {
+        // Save score to Hall of Fame
+        if (this.doorGame) {
+          const score = this.doorGame.getCurrentScore();
+          const ending = this.doorGame.resolveEnding();
+          
+          // Load existing hall of fame and add new entry
+          const hof = loadHallOfFame();
+          const updated = this.doorGame.submitScore("You") ? 
+            this.doorGame.getHallOfFame() :
+            hof;
+          
+          // Also manually ensure it's sorted and saved
+          if (updated) {
+            updated.sort((a: any, b: any) => b.score - a.score);
+            saveHallOfFame(updated);
+            clearCurrentScore();
+          }
+          
+          // Show updated Hall of Fame
+          const latestHof = loadHallOfFame();
+          this.displayScreen(renderHallOfFameScreen(latestHof));
+        }
+        return;
+      }
+
+      // After ending screen, only P, H, X work; ignore number keys
+      if (this.doorGame && this.doorGame.isGameOver()) {
+        // Game is over, ignore number key presses
+        return;
+      }
+
+      // Try to handle action (1-4) during game
       if (/^[1-4]$/.test(input)) {
         const actionCode = this.getDoorActionCode(parseInt(input, 10));
         if (this.doorGame && actionCode) {
@@ -513,6 +548,7 @@ class GhostNetApp {
               // Show ending screen
               const ending = this.doorGame.resolveEnding();
               const score = this.doorGame.getCurrentScore();
+              saveCurrentScore(score, ending);
               this.displayScreen(renderEndingScreen(state, ending, score));
             } else {
               // Show updated game screen
@@ -561,11 +597,13 @@ class GhostNetApp {
       }
 
       if (input.toLowerCase() === 'w') {
-        // Write a new post (not fully implemented)
+        // Start writing a new post - ask for subject first
         this.appMode = 'post';
         this.screenContext = 'writing_post';
-        this.postBuffer = '';
-        this.displayScreen(this.getWritePostScreen());
+        this.postBuffer = [];
+        this.postSubject = '';
+        this.postWriteStep = 'subject';
+        this.displayScreen(this.getWritePostSubjectScreen());
         return;
       }
 
@@ -580,26 +618,82 @@ class GhostNetApp {
     }
 
     if (this.appMode === 'post') {
-      // In post-writing mode, accumulate text or handle commands
+      // In post-writing mode, collect subject or body
       const line = this.commandLine.trim();
       this.commandLine = '';
 
-      if (line.toLowerCase() === 'x' || line.toLowerCase() === 't') {
+      // Check for cancel commands (X, T, /X all cancel)
+      if (line.toLowerCase() === 'x' || line.toLowerCase() === 't' || line === '/X') {
         // Exit post mode without saving
         this.appMode = 'command';
-        this.screenContext = 'main_menu';
-        this.postBuffer = '';
-        this.showMainMenu();
-      } else if (line === '/S') {
-        // Submit post (not fully implemented yet)
-        this.appMode = 'command';
-        this.postBuffer = '';
-        this.showMainMenu();
-      } else {
-        // Add line to post buffer with newline
-        this.postBuffer += (this.postBuffer ? '\n' : '') + line;
-        this.commandLine = '';
+        this.screenContext = 'board_list';
+        this.postBuffer = [];
+        this.postSubject = '';
+        this.postWriteStep = 'none';
+        
+        // Return to board list
+        if (this.currentBoardName) {
+          const posts = this.boardManager.getPostsFromBoard(this.currentBoardName);
+          this.displayScreen(this.renderBoardList(this.currentBoardName, posts));
+        } else {
+          this.showMainMenu();
+        }
+        return;
       }
+
+      if (this.postWriteStep === 'subject') {
+        // Collecting subject line
+        if (line.length === 0) {
+          // Empty subject, show error and re-prompt
+          this.displayScreen(this.getWritePostSubjectScreen('Subject cannot be empty.'));
+          return;
+        }
+
+        this.postSubject = line;
+        this.postWriteStep = 'body';
+        this.postBuffer = [];
+        this.displayScreen(this.getWritePostBodyScreen());
+        return;
+      }
+
+      if (this.postWriteStep === 'body') {
+        // Collecting body lines
+        if (line === '/S') {
+          // Save post
+          if (this.postSubject && this.currentBoardName) {
+            const body = this.postBuffer.join('\n');
+            const post = createUserPost(
+              this.postSubject,
+              body,
+              this.currentBoardName as "Free" | "Humor" | "Game Club"
+            );
+            
+            const result = this.boardManager.addPost(post);
+            if (result.success) {
+              // Post saved, return to board list
+              this.appMode = 'command';
+              this.screenContext = 'board_list';
+              this.postBuffer = [];
+              this.postSubject = '';
+              this.postWriteStep = 'none';
+              
+              const posts = this.boardManager.getPostsFromBoard(this.currentBoardName);
+              this.displayScreen(this.renderBoardList(this.currentBoardName, posts));
+            } else {
+              // Error saving post
+              this.displayScreen(this.getWritePostBodyScreen(`Error: ${result.message}`));
+            }
+          }
+          return;
+        }
+
+        // Add line to post buffer
+        this.postBuffer.push(line);
+        this.renderCommandLine();
+        this.render();
+        return;
+      }
+
       return;
     }
 
@@ -659,14 +753,14 @@ class GhostNetApp {
       // Previous: go back to main menu
       this.appMode = 'command';
       this.screenContext = 'main_menu';
-      return getMainMenuANSI(this.currentBaudRate);
+      return getMainMenuANSI(this.currentBaudRate, this.boardManager);
     } else if (cmd === 'x' || cmd === 'bye' || cmd === 'logoff') {
       this.appMode = 'command';
       return this.handleLogoff();
     } else if (cmd === 't' || cmd === 'top') {
       this.appMode = 'command';
       this.screenContext = 'main_menu';
-      return getMainMenuANSI(this.currentBaudRate);
+      return getMainMenuANSI(this.currentBaudRate, this.boardManager);
     } else if (/^[1-8]$/.test(cmd)) {
       return this.handleMenuSelection(parseInt(cmd, 10));
     } else if (cmd.startsWith('go ')) {
@@ -750,6 +844,10 @@ class GhostNetApp {
       // Start a new door game
       if (!this.doorGame) {
         this.doorGame = new Door_Game();
+        
+        // Load Hall of Fame from localStorage
+        const hof = loadHallOfFame();
+        this.doorGame.setHallOfFame(hof);
       }
       const state = this.doorGame.startNewGame();
       this.appMode = 'door';
@@ -834,14 +932,58 @@ class GhostNetApp {
   }
 
   /**
-   * Get write post screen
+   * Get write post subject screen
    */
-  private getWritePostScreen(): string {
+  private getWritePostSubjectScreen(error?: string): string {
     let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[Write Post]\x1b[0m\x1b[44m\x1b[37m\n\n`;
-    output += `Enter your message. Press [X] or [T] to cancel.\n\n`;
-    output += this.postBuffer ? this.postBuffer + '\n' : '';
-    output += `\n[X] Cancel  [T] Cancel`;
+    if (error) {
+      output += `\x1b[1mError: ${error}\x1b[0m\x1b[44m\x1b[37m\n\n`;
+    }
+    output += `Enter subject line:\n\n`;
+    output += `Press [X] or [T] to cancel.\n\n`;
     return output;
+  }
+
+  /**
+   * Get write post body screen
+   */
+  private getWritePostBodyScreen(error?: string): string {
+    let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[Write Post]\x1b[0m\x1b[44m\x1b[37m\n\n`;
+    output += `Subject: \x1b[1m${this.postSubject}\x1b[0m\x1b[44m\x1b[37m\n\n`;
+    if (error) {
+      output += `\x1b[1mError: ${error}\x1b[0m\x1b[44m\x1b[37m\n\n`;
+    }
+    output += `Enter message body (each line as typed):\n`;
+    output += `Press /S on its own line to save, or [X]/[T] to cancel.\n\n`;
+    
+    if (this.postBuffer.length > 0) {
+      for (const line of this.postBuffer) {
+        output += `${line}\n`;
+      }
+    }
+    
+    return output;
+  }
+
+  /**
+   * Helper to add score to Hall of Fame and sort
+   */
+  private addScoreToHallOfFame(
+    playerName: string,
+    score: number,
+    ending: any,
+    hof: any[]
+  ): any[] {
+    const entry = {
+      playerName,
+      score,
+      timestamp: new Date(),
+      ending,
+    };
+    
+    const updated = [...hof, entry];
+    updated.sort((a, b) => b.score - a.score);
+    return updated.slice(0, 10);
   }
 
   /**
@@ -954,8 +1096,18 @@ class GhostNetApp {
     const reset = `\x1b[0m`;
     
     let output = `${style}${bold}[Mail]${reset}${style}\n\n`;
-    output += `1 unread message from ${bold}[SYSOP]${reset}${style}:\n\n`;
-    output += `"The last user never logged off. Neither should you."\n\n`;
+    
+    const unreadCount = getUnreadMailCount();
+    if (unreadCount > 0) {
+      output += `${unreadCount} unread message from ${bold}[SYSOP]${reset}${style}:\n\n`;
+      output += `"The last user never logged off. Neither should you."\n\n`;
+      
+      // Mark as read now that we've shown it
+      markMailAsRead();
+    } else {
+      output += `No unread messages.\n\n`;
+    }
+    
     output += `[P] Previous  [H] Help`;
     
     return output;
@@ -968,6 +1120,10 @@ class GhostNetApp {
     // Start a new door game
     if (!this.doorGame) {
       this.doorGame = new Door_Game();
+      
+      // Load Hall of Fame from localStorage
+      const hof = loadHallOfFame();
+      this.doorGame.setHallOfFame(hof);
     }
     const state = this.doorGame.startNewGame();
     this.appMode = 'door';

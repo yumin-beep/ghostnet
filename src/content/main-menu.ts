@@ -8,6 +8,9 @@
  * Visual design per mock.html: logo block, status line, menu with counts, sysop message.
  */
 
+import { Board_Manager } from '../boards/board-manager';
+import { getUnreadMailCount } from '../chat/mail-storage';
+
 const style = `\x1b[0m\x1b[44m\x1b[37m`; // Reset, blue bg, white fg
 const bold = `\x1b[1m`;
 const cyan = `\x1b[36m`;
@@ -45,15 +48,32 @@ function getLogoLines(): string[] {
   ];
 }
 
-export function getMainMenuANSI(baudRate: string = '14400'): string {
+export function getMainMenuANSI(baudRate: string = '14400', boardManager?: Board_Manager): string {
   const statusLine = getStatusLine(baudRate);
   const logoLines = getLogoLines();
 
-  // Build menu lines with counts (simulated for now)
+  // Get real post counts from board manager
+  let freeCount = 0;
+  let humorCount = 0;
+  let gameCount = 0;
+  if (boardManager) {
+    const stats = boardManager.getAllBoardStats();
+    for (const stat of stats) {
+      if (stat.name === 'Free') freeCount = stat.postCount;
+      if (stat.name === 'Humor') humorCount = stat.postCount;
+      if (stat.name === 'Game Club') gameCount = stat.postCount;
+    }
+  }
+
+  // Get unread mail count
+  const mailCount = getUnreadMailCount();
+  const mailIndicator = mailCount > 0 ? `[${mailCount} unread]` : '[0 unread]';
+
+  // Build menu lines with counts
   const menuLines = [
-    `  ${bold}${cyan}1.${reset}${style} Free Board          ${bold}${bright_cyan}[214 posts]${reset}${style}     ${bold}${cyan}5.${reset}${style} Chat Room         ${bold}${bright_cyan}[3 inside]${reset}${style}`,
-    `  ${bold}${cyan}2.${reset}${style} Humor Board         ${bold}${bright_cyan}[88 posts]${reset}${style}      ${bold}${cyan}6.${reset}${style} Door Games        ${bold}${bright_cyan}[1 waiting]${reset}${style}`,
-    `  ${bold}${cyan}3.${reset}${style} Game Club           ${bold}${bright_cyan}[57 posts]${reset}${style}      ${bold}${cyan}7.${reset}${style} Mail              ${bold}${bright_cyan}[1 unread]${reset}${style}`,
+    `  ${bold}${cyan}1.${reset}${style} Free Board          ${bold}${bright_cyan}[${freeCount} posts]${reset}${style}     ${bold}${cyan}5.${reset}${style} Chat Room         ${bold}${bright_cyan}[3 inside]${reset}${style}`,
+    `  ${bold}${cyan}2.${reset}${style} Humor Board         ${bold}${bright_cyan}[${humorCount} posts]${reset}${style}      ${bold}${cyan}6.${reset}${style} Door Games        ${bold}${bright_cyan}[night shift]${reset}${style}`,
+    `  ${bold}${cyan}3.${reset}${style} Game Club           ${bold}${bright_cyan}[${gameCount} posts]${reset}${style}      ${bold}${cyan}7.${reset}${style} Mail              ${bold}${bright_cyan}${mailIndicator}${reset}${style}`,
     `  ${bold}${cyan}4.${reset}${style} Notices             ${bold}${bright_cyan}[NEW 1]${reset}${style}         ${bold}${cyan}8.${reset}${style} Help${reset}${style}`,
   ];
 
