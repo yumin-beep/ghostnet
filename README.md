@@ -10,7 +10,7 @@ This project is a Kiroween 2026 entry in the Resurrection category. It runs enti
 
 ### Core experience
 
-- **Dial in** with a modem handshake and baud-rate throttling (optional CRT effects).
+- **Dial in** with a synthesized modem handshake and a line-by-line connect log (optional CRT effects). The baud selector changes the connect speed shown in the status line; it does not slow down screen output yet.
 - **Navigate boards** with DOS-style `go` commands (`go free`, `go humor`, `go game`).
 - **Read posts** that grow by a few lines each night you visit — a frozen memory of the network's last operator.
 - **Chat** with an idle sysop ghost (pattern-based, no AI service).
@@ -113,8 +113,8 @@ Each property has 100–200 runs with shrinking; if a property fails, fast-check
 
 GhostNet supports both graphical and accessible modes:
 
-- **CRT mode** (default): Rounded glass terminal, scanlines, phosphor glow, baud-rate throttling. Visual effects can be toggled. Respects `prefers-reduced-motion`.
-- **Plain text mode**: Semantic HTML (headings, lists, paragraphs), no visual effects, no throttling, aria-live announcements for screen reader users.
+- **CRT mode** (default): Rounded glass terminal, scanlines, phosphor glow. Visual effects can be toggled. Respects `prefers-reduced-motion`.
+- **Plain text mode**: Semantic HTML (headings, lists, paragraphs), no visual effects, aria-live announcements for screen reader users.
 - **Input**: Command line is always keyboard-accessible; mobile devices get an on-screen key bar and touch-friendly input field.
 
 Toggle plain text mode with the "Plain text" checkbox in the toolbar, or the browser will auto-enable it if `prefers-reduced-motion` is detected.
@@ -124,7 +124,7 @@ Toggle plain text mode with the "Plain text" checkbox in the toolbar, or the bro
 ```
 ghostnet/
 ├── src/
-│   ├── terminal/          # Grid renderer, ANSI parser, throttle, text conversion
+│   ├── terminal/          # Grid renderer, ANSI parser, throttle module (tested, not yet wired to screen output), text conversion
 │   ├── shell/             # Command router (go, menu, p, t, x, bye, h)
 │   ├── boards/            # Post list, read, write; seed data; haunting mechanics
 │   ├── chat/              # Sysop conversation engine (pattern-based)

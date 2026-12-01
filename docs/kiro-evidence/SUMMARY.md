@@ -10,7 +10,7 @@ Written 2026-12-01 from the repository history and the files in this folder. Cou
 | Specs (spec mode) | 2 feature specs created with `/spec new` (requirements → design → tasks): `terminal-shell`, `boards-chat-door` | `.kiro/specs/`, `run-02-spec-a.typescript`, `run-02-spec-a-resume.typescript`, commits d8d47f4, 61cfc77 |
 | Task execution | Part of the terminal-shell tasks ran in spec mode (sub-agents); all later tasks were run as headless kiro-cli prompts that point at the spec tasks | `run-02-spec-a-resume.typescript`, `prompt-03` … `prompt-27`, `run-03` … `run-27` logs |
 | Agent hooks | 3 PostFileSave hooks: ANSI 80-column check, content safety (no Hangul, real network brands, phone numbers), related tests | `.kiro/hooks/`, `scripts/`; listed as loaded by `/hooks` in kiro-cli; hook runs recorded in `hook-runs.log` (first entries 2026-12-01T01:06:40Z) |
-| Property-based tests | fast-check properties written by Kiro: ANSI parse/render round-trip, screen bounds, command parser never throws, throttle timing, post width, sysop reply, door game state validity | `src/**/*.test.ts` |
+| Property-based tests | fast-check properties written by Kiro: ANSI parse/render round-trip, screen bounds, command parser never throws, throttle timing (the throttle module is tested but not yet wired to screen output), post width, sysop reply, door game state validity | `src/**/*.test.ts` |
 
 ## Numbers
 
