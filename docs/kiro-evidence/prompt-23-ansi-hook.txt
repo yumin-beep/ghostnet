@@ -1,0 +1,5 @@
+scripts/check-ansi-width.mjs is wrong: it measures raw source-code lines of .ts files (e.g. main-menu.ts line 28 is 186 characters of TypeScript), not what appears on screen, so it always fails. Change it to:
+- For a saved src/content/posts/*.json file: check that every line of every post body and subject is at most 80 columns.
+- For a saved .ts file under src/content or src/door: run the screen-width tests that render the real screens (`npx vitest run src/content/screens.test.ts src/door/door-screen.test.ts`) and pass their exit code through.
+- With no path: do both.
+Also fix a hang: when file paths are given as arguments, or when stdin is a TTY, do not wait for STDIN (only read STDIN when !process.stdin.isTTY and no arguments were given, with a short timeout). Apply the same STDIN rule to check-content.mjs and run-related-tests.mjs. No shell commands, minimal edits.

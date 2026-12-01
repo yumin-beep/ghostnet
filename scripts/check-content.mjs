@@ -9,7 +9,7 @@
  *   - No suspicious phone number patterns
  * 
  * Usage:
- *   - Via hook (STDIN JSON): reads { "file": "..." } and checks that file
+ *   - Via hook (STDIN JSON): reads { "file": "..." } and checks that file (only when stdin is not a TTY)
  *   - Direct: `node check-content.mjs [files...]` or `node check-content.mjs` to check all
  * 
  * Exit codes:
@@ -120,25 +120,39 @@ function checkFile(filePath) {
 }
 
 /**
- * Main: read file paths from STDIN JSON (hook protocol) or args
+ * Main: read file paths from STDIN JSON (hook protocol) only when needed, or args
  */
 async function main() {
   let input = '';
 
-  process.stdin.setEncoding('utf-8');
+  // Only read STDIN if no arguments and stdin is not a TTY
+  if (process.argv.length <= 2 && !process.stdin.isTTY) {
+    process.stdin.setEncoding('utf-8');
+    
+    const timeout = setTimeout(() => {
+      processFiles(input, []);
+      process.exit(0);
+    }, 100);
 
-  for await (const chunk of process.stdin) {
-    input += chunk;
+    for await (const chunk of process.stdin) {
+      input += chunk;
+    }
+    clearTimeout(timeout);
   }
 
+  const argFilePaths = process.argv.length > 2 ? process.argv.slice(2) : [];
+  processFiles(input, argFilePaths);
+}
+
+function processFiles(stdinInput, argFilePaths) {
   let filePaths = [];
   let checkedCount = 0;
 
-  if (input) {
+  if (stdinInput) {
     // Hook input: JSON on STDIN
     let hookData;
     try {
-      hookData = JSON.parse(input);
+      hookData = JSON.parse(stdinInput);
     } catch (err) {
       console.error(`JSON parse error: ${err.message}`);
       process.exit(2);
@@ -157,9 +171,9 @@ async function main() {
       // No file path found in hook input, check all relevant files
       filePaths = findJsonFiles('src/content');
     }
-  } else if (process.argv.length > 2) {
+  } else if (argFilePaths.length > 0) {
     // Direct command: file paths as arguments
-    filePaths = process.argv.slice(2).filter(isRelevantFile);
+    filePaths = argFilePaths.filter(isRelevantFile);
   } else {
     // Direct command: no args, check all content files
     filePaths = findJsonFiles('src/content');

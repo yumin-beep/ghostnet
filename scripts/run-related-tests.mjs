@@ -4,10 +4,11 @@
  * run-related-tests.mjs
  * 
  * Runs vitest with --related flag for a saved source file.
- * Reads the file path from STDIN JSON (hook protocol).
+ * Reads the file path from STDIN JSON (hook protocol) only when stdin is not a TTY and no args provided.
  * 
  * Usage:
  *   - Via hook (STDIN JSON): reads file path and runs vitest related for that file
+ *   - Direct: `node run-related-tests.mjs <file>` or `node run-related-tests.mjs` with stdin
  *   - Skips non-.ts files and prints "ok: 0 files checked"
  * 
  * Exit codes:
@@ -34,17 +35,30 @@ function isRelevantFile(filePath) {
 }
 
 /**
- * Main: read file path from STDIN JSON (hook protocol)
+ * Main: read file path from STDIN JSON (hook protocol) only when needed
  */
 async function main() {
   let input = '';
 
-  process.stdin.setEncoding('utf-8');
+  // Only read STDIN if no arguments and stdin is not a TTY
+  if (process.argv.length <= 2 && !process.stdin.isTTY) {
+    process.stdin.setEncoding('utf-8');
+    
+    const timeout = setTimeout(() => {
+      processFile(input);
+      process.exit(0);
+    }, 100);
 
-  for await (const chunk of process.stdin) {
-    input += chunk;
+    for await (const chunk of process.stdin) {
+      input += chunk;
+    }
+    clearTimeout(timeout);
   }
 
+  processFile(input);
+}
+
+function processFile(input) {
   if (!input) {
     console.log(`ok: 0 files checked`);
     process.exit(0);
