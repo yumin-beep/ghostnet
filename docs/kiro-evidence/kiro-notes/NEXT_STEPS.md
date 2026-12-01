@@ -60,7 +60,7 @@ All four reported issues have been fixed and are ready for testing and deploymen
 
 ### 1. Verify Tests Pass ✓ REQUIRED
 ```bash
-cd /Users/kang-yumin/Documents/GitHub/ghostnet
+cd ./
 npm test
 ```
 
