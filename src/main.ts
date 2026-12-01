@@ -21,6 +21,8 @@ import { Haunting_Post_Manager } from './boards/haunting-post';
 import { Ghost_Reply_Generator } from './boards/ghost-reply';
 import { Chat_Engine } from './chat/chat-engine';
 import { Session_Context_Manager } from './chat/chat-models';
+import { Door_Game } from './door/door-game';
+import { renderGamePlayScreen, renderEndingScreen, renderHallOfFameScreen } from './door/door-screen';
 
 interface CharCell {
   char: string;
@@ -43,8 +45,9 @@ interface RenderedRun {
  * - 'command': normal command router mode
  * - 'chat': in chat room, text goes to Chat_Engine
  * - 'post': writing a post, text accumulates in buffer
+ * - 'door': playing the door game, digits are actions
  */
-type AppMode = 'command' | 'chat' | 'post';
+type AppMode = 'command' | 'chat' | 'post' | 'door';
 
 /**
  * Pure function to determine app mode based on context.
@@ -52,13 +55,16 @@ type AppMode = 'command' | 'chat' | 'post';
  */
 function getAppMode(
   currentMode: AppMode,
-  screenContext: 'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'other'
+  screenContext: 'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'door_game' | 'other'
 ): AppMode {
   if (screenContext === 'chat_room') {
     return 'chat';
   }
   if (screenContext === 'writing_post') {
     return 'post';
+  }
+  if (screenContext === 'door_game') {
+    return 'door';
   }
   return 'command';
 }
@@ -70,6 +76,7 @@ class GhostNetApp {
   private handshake: Modem_Handshake;
   private boardManager: Board_Manager;
   private chatEngine: Chat_Engine | null = null;
+  private doorGame: Door_Game | null = null;
   private sessionContext = Session_Context_Manager.createContext();
 
   private terminalElement: HTMLElement;
@@ -82,7 +89,7 @@ class GhostNetApp {
   private commandLine: string = '';
   private handshakeSkipped: boolean = false;
   private appMode: AppMode = 'command';
-  private screenContext: 'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'other' = 'other';
+  private screenContext: 'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'door_game' | 'other' = 'other';
   private postBuffer: string = '';  // Accumulates text in post-writing mode
 
   constructor() {
@@ -434,6 +441,57 @@ class GhostNetApp {
       return;
     }
 
+    if (this.appMode === 'door') {
+      // In door game mode, handle game actions
+      const input = this.commandLine.trim().toLowerCase();
+      this.commandLine = '';
+
+      if (input === 'x') {
+        // Exit door game
+        this.appMode = 'command';
+        this.screenContext = 'other';
+        this.doorGame = null;
+        this.showMainMenu();
+        return;
+      }
+
+      if (input === 'h') {
+        // Show hall of fame
+        if (this.doorGame) {
+          const hof = this.doorGame.getHallOfFame();
+          this.displayScreen(renderHallOfFameScreen(hof));
+        }
+        return;
+      }
+
+      // Try to handle action (1-4)
+      if (/^[1-4]$/.test(input)) {
+        const actionCode = this.getDoorActionCode(parseInt(input, 10));
+        if (this.doorGame && actionCode) {
+          try {
+            const state = this.doorGame.submitAction(actionCode);
+
+            if (this.doorGame.isGameOver()) {
+              // Show ending screen
+              const ending = this.doorGame.resolveEnding();
+              const score = this.doorGame.getCurrentScore();
+              this.displayScreen(renderEndingScreen(state, ending, score));
+            } else {
+              // Show updated game screen
+              this.displayScreen(renderGamePlayScreen(state));
+            }
+          } catch (e) {
+            // Invalid action, show current screen again
+            const state = this.doorGame.getCurrentGameState();
+            if (state) {
+              this.displayScreen(renderGamePlayScreen(state));
+            }
+          }
+        }
+      }
+      return;
+    }
+
     if (this.appMode === 'post') {
       // In post-writing mode, accumulate text or handle commands
       const line = this.commandLine.trim();
@@ -484,6 +542,11 @@ class GhostNetApp {
       this.appMode = 'command';
       this.screenContext = 'other';
       return this.handleHelp();
+    } else if (cmd === 'p' || cmd === 'previous') {
+      // Previous: go back to main menu
+      this.appMode = 'command';
+      this.screenContext = 'main_menu';
+      return getMainMenuANSI(this.currentBaudRate);
     } else if (cmd === 'x' || cmd === 'bye' || cmd === 'logoff') {
       this.appMode = 'command';
       return this.handleLogoff();
@@ -561,11 +624,23 @@ class GhostNetApp {
     } else if (lower === 'chat') {
       return this.handleChat();
     } else if (lower === 'door') {
-      this.screenContext = 'other';
-      return `\x1b[44m\x1b[37m\x1b[1m[The Last Night Shift]\x1b[0m\x1b[44m\x1b[37m\n\nDoor game not yet fully implemented.`;
+      // Start a new door game
+      if (!this.doorGame) {
+        this.doorGame = new Door_Game();
+      }
+      const state = this.doorGame.startNewGame();
+      this.appMode = 'door';
+      this.screenContext = 'door_game';
+      return renderGamePlayScreen(state);
     } else if (lower === 'hall') {
+      // Show hall of fame
+      let hof: any[] = [];
+      if (this.doorGame) {
+        hof = this.doorGame.getHallOfFame();
+      }
       this.screenContext = 'other';
-      return `\x1b[44m\x1b[37m\x1b[1m[Hall of Fame]\x1b[0m\x1b[44m\x1b[37m\n\nNo high scores yet.`;
+      this.appMode = 'command';
+      return renderHallOfFameScreen(hof);
     } else {
       this.screenContext = 'other';
       return `\x1b[44m\x1b[37mBoard 'go ${board}' not found. Try 'go free', 'go humor', 'go game', 'go chat'.`;
@@ -649,6 +724,25 @@ class GhostNetApp {
   }
 
   /**
+   * Convert door game numeric choice to action code
+   * 1 = patrol, 2 = fix, 3 = talk, 4 = fight
+   */
+  private getDoorActionCode(choice: number): string | null {
+    switch (choice) {
+      case 1:
+        return 'patrol';
+      case 2:
+        return 'fix';
+      case 3:
+        return 'talk';
+      case 4:
+        return 'fight';
+      default:
+        return null;
+    }
+  }
+
+  /**
    * Handle help
    */
   private handleHelp(): string {
@@ -703,12 +797,13 @@ class GhostNetApp {
     const bold = `\x1b[1m`;
     const reset = `\x1b[0m`;
     
-    let output = `${style}${bold}[The Last Night Shift]${reset}${style}\n`;
-    output += `${bold}Opening Soon${reset}${style}\n\n`;
+    let output = `${style}${bold}[The Last Night Shift]${reset}${style}\n\n`;
     output += `A turn-based door game where you play as the last operator,\n`;
     output += `witnessing the final night of the network.\n\n`;
     output += `Multiple endings, hidden paths, and secrets to discover.\n\n`;
-    output += `[P] Previous  [H] Help`;
+    output += `Use 'go door' to start a new game.\n`;
+    output += `Use 'go hall' to see the Hall of Fame.\n`;
+    output += `Use 'p' to return to the main menu.`;
     
     return output;
   }

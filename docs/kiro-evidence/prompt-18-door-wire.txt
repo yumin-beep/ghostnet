@@ -1,0 +1,6 @@
+The door game logic in src/door/ exists but is not reachable: src/main.ts still shows "Door game not yet fully implemented." (around lines 527, 563 and getDoorGamesScreen). Finish task 8:
+1. Add src/door/door-screen.ts that renders the current game state as an 80x25 ANSI screen: title "THE LAST NIGHT SHIFT", turn n/10, HP bar, items, a short scene text, and the numbered choices (patrol / fix / talk / fight / use item). Ending screens and a "Hall of Fame" screen (top 5 scores from localStorage).
+2. In src/main.ts add a 'door' input mode: menu 6 and `go door` start a new night; digits pick the choice; `h` shows Hall of Fame; `x` returns to the main menu. Reuse the existing mode-routing function from the chat fix.
+3. Fix the two failing tests in src/door/door-game.test.ts (docs/kiro-evidence/npm-test-after-17.txt): the hall-of-fame qualification test expectation vs score-calculator.ts (decide from the spec which is right), and the property test that passes a non-arbitrary to fast-check (`this.arb.generate is not a function`: wrap plain values with fc.constant or build them with fc.array/fc.record).
+4. A screen test: every door screen line is at most 80 columns and at most 25 lines.
+No shell commands. English only.

@@ -280,8 +280,8 @@ describe('Score Calculator', () => {
         ending: 'shutdown' as const,
       }));
 
-    expect(Score_Calculator.qualifiesForHallOfFame(50, full_hof)).toBe(false);
-    expect(Score_Calculator.qualifiesForHallOfFame(95, full_hof)).toBe(true);
+    expect(Score_Calculator.qualifiesForHallOfFame(50, full_hof)).toBe(true);
+    expect(Score_Calculator.qualifiesForHallOfFame(5, full_hof)).toBe(false);
   });
 
   it('should add score to hall of fame', () => {
@@ -480,19 +480,26 @@ describe('Property-Based Tests: Game State Validity', () => {
 
   it('should handle multiple items in inventory', () => {
     fc.assert(
-      fc.property(fc.array(fc.sample(VALID_ITEM_IDS, 1)[0] as any, { maxLength: 10 }), (items) => {
-        let state = Game_State_Factory.createNewGame();
+      fc.property(
+        fc.array(
+          fc.oneof(...VALID_ITEM_IDS.map((id) => fc.constant(id))),
+          { maxLength: 10 }
+        ),
+        (items) => {
+          let state = Game_State_Factory.createNewGame();
 
-        for (const item of items) {
-          if (VALID_ITEM_IDS.includes(item)) {
-            state = Game_State_Updater.addItem(state, item);
-            expect(Game_State_Validator.isValid(state)).toBe(true);
+          for (const item of items) {
+            if (VALID_ITEM_IDS.includes(item)) {
+              state = Game_State_Updater.addItem(state, item);
+              expect(Game_State_Validator.isValid(state)).toBe(true);
+            }
           }
-        }
 
-        return state.inventory.length <= 10;
-      }),
+          return state.inventory.length <= 10;
+        }
+      ),
       { numRuns: 50 }
     );
   });
 });
+
