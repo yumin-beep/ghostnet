@@ -1,15 +1,16 @@
 {
   "version": "v1",
-  "name": "content-safety",
-  "description": "Check seed posts for Hangul, real network brands, and real phone numbers",
-  "trigger": "PostFileSave",
-  "matcher": {
-    "path": "/(src\\/content\\/posts\\/.*\\.json)/"
-  },
-  "commands": [
+  "hooks": [
     {
-      "run": "node scripts/check-content.mjs",
-      "input": "file"
+      "name": "content-safety",
+      "description": "Check seed posts for Hangul, real network brands, and real phone numbers",
+      "trigger": "PostFileSave",
+      "matcher": "src/content/posts/.*\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/check-content.mjs"
+      },
+      "timeout": 60
     }
   ]
 }

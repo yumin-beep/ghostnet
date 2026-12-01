@@ -1,15 +1,16 @@
 {
   "version": "v1",
-  "name": "ansi-width",
-  "description": "Validate that all rendered screens and posts fit within 80 columns",
-  "trigger": "PostFileSave",
-  "matcher": {
-    "path": "/(src\/(content|door)\/.*\\.(ts|json))/"
-  },
-  "commands": [
+  "hooks": [
     {
-      "run": "node scripts/check-ansi-width.mjs",
-      "input": "file"
+      "name": "ansi-width",
+      "description": "Validate that all rendered screens and posts fit within 80 columns",
+      "trigger": "PostFileSave",
+      "matcher": "src/(content|door)/.*\\.(ts|json)$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/check-ansi-width.mjs"
+      },
+      "timeout": 60
     }
   ]
 }

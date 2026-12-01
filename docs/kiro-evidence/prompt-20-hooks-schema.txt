@@ -1,0 +1,5 @@
+The three files in .kiro/hooks/ do not follow the Kiro hook schema, so Kiro will not load them. The documented schema (https://kiro.dev/docs/hooks) is:
+{ "version": "v1", "hooks": [ { "name": "...", "description": "...", "trigger": "PostFileSave", "matcher": "<regex string against the file path>", "action": { "type": "command", "command": "<shell command>" }, "timeout": 60 } ] }
+The saved file path and session context arrive as JSON on STDIN.
+Rewrite ansi-width.json, content-safety.json and related-tests.json in that shape (matcher is a plain regex string, not an object). Update scripts/check-ansi-width.mjs and scripts/check-content.mjs so that, when run by the hook, they read the STDIN JSON, take the saved file path from it, and check that file; when run with no STDIN (or with file paths as arguments) they check all files under src/content and src/door. For related-tests, use a tiny script scripts/run-related-tests.mjs that reads the path from STDIN and runs `npx vitest related --run <path>`.
+Also include scripts/*.test.ts in vitest.config.ts so the script tests run. No shell commands. One pass.

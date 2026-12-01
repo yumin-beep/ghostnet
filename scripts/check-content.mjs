@@ -8,6 +8,10 @@
  *   - No real Korean network brand names (Hitel, Chollian, Nownuri, Unitel)
  *   - No suspicious phone number patterns
  * 
+ * Usage:
+ *   - Via hook (STDIN JSON): reads { "file": "..." } and checks that file
+ *   - Direct: `node check-content.mjs [files...]` or `node check-content.mjs` to check all
+ * 
  * Exit codes:
  *   0: file valid
  *   1: safety issue detected
@@ -16,6 +20,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { glob } from 'glob';
 
 /**
  * Check content for Hangul characters (U+AC00 to U+D7AF)
@@ -75,7 +80,7 @@ function checkFile(filePath) {
 }
 
 /**
- * Main: read file paths from STDIN JSON (hook protocol)
+ * Main: read file paths from STDIN JSON (hook protocol) or args
  */
 async function main() {
   let input = '';
@@ -86,34 +91,50 @@ async function main() {
     input += chunk;
   }
 
-  if (!input) {
-    process.exit(0);
-  }
+  let filePaths = [];
 
-  let hookData;
-  try {
-    hookData = JSON.parse(input);
-  } catch (err) {
-    console.error(`JSON parse error: ${err.message}`);
-    process.exit(2);
-  }
-
-  const filePath = hookData.file;
-  if (!filePath) {
-    console.error('Hook input missing "file" field');
-    process.exit(2);
-  }
-
-  const result = checkFile(filePath);
-
-  if (!result.valid) {
-    for (const error of result.errors) {
-      console.error(error);
+  if (input) {
+    // Hook input: JSON on STDIN
+    let hookData;
+    try {
+      hookData = JSON.parse(input);
+    } catch (err) {
+      console.error(`JSON parse error: ${err.message}`);
+      process.exit(2);
     }
-    process.exit(1);
+
+    const filePath = hookData.file;
+    if (!filePath) {
+      console.error('Hook input missing "file" field');
+      process.exit(2);
+    }
+
+    filePaths = [filePath];
+  } else if (process.argv.length > 2) {
+    // Direct command: file paths as arguments
+    filePaths = process.argv.slice(2);
+  } else {
+    // Direct command: no args, check all content files
+    try {
+      filePaths = await glob('src/content/**/*.json');
+    } catch (err) {
+      console.error(`Glob error: ${err.message}`);
+      process.exit(2);
+    }
   }
 
-  process.exit(0);
+  let hasErrors = false;
+  for (const filePath of filePaths) {
+    const result = checkFile(filePath);
+    if (!result.valid) {
+      hasErrors = true;
+      for (const error of result.errors) {
+        console.error(error);
+      }
+    }
+  }
+
+  process.exit(hasErrors ? 1 : 0);
 }
 
 main().catch((err) => {

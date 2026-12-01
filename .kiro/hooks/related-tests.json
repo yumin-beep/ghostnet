@@ -1,15 +1,16 @@
 {
   "version": "v1",
-  "name": "related-tests",
-  "description": "Run tests related to the saved source file",
-  "trigger": "PostFileSave",
-  "matcher": {
-    "path": "/(src\\/.*\\.ts)/"
-  },
-  "commands": [
+  "hooks": [
     {
-      "run": "npx vitest related --run",
-      "input": "file"
+      "name": "related-tests",
+      "description": "Run tests related to the saved source file",
+      "trigger": "PostFileSave",
+      "matcher": "src/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/run-related-tests.mjs"
+      },
+      "timeout": 60
     }
   ]
 }
