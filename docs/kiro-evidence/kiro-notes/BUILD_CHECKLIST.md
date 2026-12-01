@@ -33,7 +33,7 @@ This checklist guides you through building and integrating the board system.
 
 ### Step 1: Install Dependencies
 ```bash
-cd /Users/kang-yumin/Documents/GitHub/ghostnet
+cd ./
 npm install
 ```
 - [ ] npm install completes successfully

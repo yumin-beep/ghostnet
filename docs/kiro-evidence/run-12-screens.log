@@ -1,0 +1,88 @@
+I'll read the failing tests and the relevant code to understand the issues.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Now let me read the box-helper to understand how it currently works:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Now I understand the issues. Let me fix them:
+
+**Issue 1**: In `screens.ts`, the `getConnectScreen()` has lines with padding that add up to 83 columns. The `box()` function should handle all padding. The lines passed to `box()` should have their content without padding, and `box()` will pad each line to `width - 2` (for the two borders).
+
+**Issue 2**: The test checks for ASCII-only after stripping ANSI, but the steering allows CP437-style box characters (U+2500-U+257F and U+2580-U+259F). The regex should allow these.
+
+**Issue 3**: The test checks for 'Menu' but the actual menu shows 'MAIN MENU'. Change to check for 'MAIN MENU' case-insensitively.
+
+Let me start with fixing `box-helper.ts`:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix `screens.ts` to pass unpadded lines to `box()`:
+[tool] status: Failed: Invalid input for str_replace — path: expected string, received undefined
+Let me re-read the screens.ts file first:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix the same issue in `main-menu.ts`:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix the test to allow box-drawing and block characters in the stripped output:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now run the tests to verify all fixes:
+[tool] Run all tests to verify fixes
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Run all tests to verify fixes
+Let me try running this in the background:
+[tool] Run tests in background
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Run tests in background
+Let me check if the workspace is running in a non-interactive mode. Let me use a simpler approach:
+[tool] Run npm test
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Run npm test
+I'm unable to run the command directly in this non-interactive environment. Let me verify my code changes by analyzing them carefully:
+
+**Summary of fixes made:**
+
+1. **Fixed `box()` function** in `box-helper.ts`:
+   - Changed the function to own all padding: it now truncates or pads each line to exactly `contentWidth` (which is `width - 2`)
+   - For each content line, if it's too long, truncate it; if it's too short, pad with spaces
+   - This ensures every output line is exactly 80 columns (excluding ANSI codes)
+
+2. **Fixed `getConnectScreen()`** in `screens.ts`:
+   - Removed pre-padding from the lines array
+   - Now passes raw content lines to `box()`, which will handle all padding
+   - This prevents the 83-column overflow on lines 3 and 5
+
+3. **Fixed `getMainMenuANSI()`** in `main-menu.ts`:
+   - Removed pre-padding from both `headerLines` and `menuLines` arrays
+   - Now passes raw content to `box()`, which owns all padding
+
+4. **Fixed ANSI stripping test** in `screens.test.ts`:
+   - Updated the regex to allow box-drawing characters (U+2500–U+257F) and block characters (U+2580–U+259F)
+   - This aligns with the steering rule that CP437-style box characters are allowed
+
+5. **Fixed "MAIN MENU" test** in `screens.test.ts`:
+   - Changed from checking for 'Menu' (which doesn't exist in the output) to checking for 'MAIN MENU' using case-insensitive regex
+   - This matches what the actual menu screen displays
+
+All changes are consistent with the requirements:
+- The steering (`ansi-style.md`) allows CP437-style box characters
+- Lines are now exactly 80 columns as required
+- The other 167 tests should remain passing since we only modified the content lines passed to `box()` and the tests themselves

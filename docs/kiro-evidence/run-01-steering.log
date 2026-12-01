@@ -1,0 +1,63 @@
+I'll start by reading the product requirements document to understand the project scope.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Perfect. Now I'll create the five steering files as specified. Let me create them in the `.kiro/steering/` directory with the exact structure requested.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+I'll continue creating the remaining three steering files.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Continuing with the remaining two steering files:
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now creating the final steering file:
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Perfect. All five steering files have been created successfully. Let me verify they're all in place:
+[tool] Run Command
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Run Command
+Let me verify all five steering files are created and properly formatted:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Failed: Read File
+[tool] Run Command
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Run Command
+Let me read each file individually to confirm they were created:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Done. All five steering files have been created in `.kiro/steering/` with the required front matter `inclusion: always`:
+
+1. **product.md** — GhostNet vision (resurrection of 1990s Korean PC tongsin), target users (curious visitors, retro enthusiasts, players), tone (haunted but warm, respectful, never grotesque), and boundaries (fictional network only, English UI, no Hangul, no real brands/numbers).
+
+2. **tech.md** — Vite + TypeScript, no UI framework, static GitHub Pages build, modular architecture (terminal, shell, boards, chat, door, audio, content), Vitest + fast-check tests, no paid APIs/services.
+
+3. **structure.md** — Repository layout with `src/` modules, test placement as `*.test.ts` next to sources, `.kiro/` committed to Git.
+
+4. **english-copy.md** — All UI text in English (ASCII + CP437), period-flavoured 1990s BBS vocabulary, Korean setting via story text only, no Hangul, fictional place names and GhostNet brand only.
+
+5. **ansi-style.md** — 80×25 ANSI terminal, 16-color palette, blue background default theme, every line fits 80 columns, baud-rate throttling, CRT effects as optional CSS, accessibility via plain mode and motion preferences.
+
+All files are under 60 lines and ready for Kiro-driven development.

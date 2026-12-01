@@ -1,0 +1,13 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 ./
+
+
+ Test Files  20 passed (20)
+      Tests  378 passed (378)
+   Start at  10:33:33
+   Duration  7.57s (transform 1.00s, setup 122ms, import 1.20s, tests 7.76s, environment 1ms)
+

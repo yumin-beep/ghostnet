@@ -1,0 +1,3 @@
+Two fixes, no shell commands, minimal edits:
+1. The haunted LastOperator post grows past the screen: after a few visits its last lines overlap the reserved "Command?" row 24. The post view must fit rows 0-23: when the post (header + body + footer) is longer than 23 rows, show the most recent lines that fit with a "(continued above)" marker at the top, or page it with [N]ext / [P]revious. Add a test that every post view, including the fully grown haunted post, renders in at most 23 rows.
+2. The three hook scripts write absolute paths such as /Users/<name>/Documents/GitHub/ghostnet/src/... into docs/kiro-evidence/hook-runs.log. Log paths relative to the repository root instead (e.g. src/content/posts/game-club.json).

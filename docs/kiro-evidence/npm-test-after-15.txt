@@ -3,7 +3,7 @@
 > vitest run
 
 
- RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+ RUN  v4.1.12 ./
 
  ❯ src/boards/board-manager.test.ts (29 tests | 2 failed) 16ms
      × should have correct number of seed posts per board 3ms

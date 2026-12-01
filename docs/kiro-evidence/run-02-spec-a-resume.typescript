@@ -325,7 +325,7 @@
 [2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◔[39m [36m14%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 3s · Type to steer · Ctrl+S to queue[39m[0m
-[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m/Users/kang-yumin/Documents/GitHub/ghostnet/.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
+[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m./.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[0m
 [2K[0m[33m•[39m [39mGood[39m[0m
 [2K[0m[0m
@@ -346,7 +346,7 @@
 [2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◔[39m [36m14%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 4s · Type to steer · Ctrl+S to queue[39m[0m
-[2K[0m[0m[?2026l[1A[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m/Users/kang-yumin/Documents/GitHub/ghostnet/.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 5s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
+[2K[0m[0m[?2026l[1A[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m./.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 5s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[0m
 [2K[0m[33m•[39m [39mNow I[39m[0m
 [2K[0m[0m
@@ -413,7 +413,7 @@
 [2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◔[39m [36m17%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 1m 48s · Type to steer · Ctrl+S to queue[39m[0m
-[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m/Users/kang-yumin/Documents/GitHub/ghostnet/.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 1m 49s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
+[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m./.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 1m 49s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[0m
 [2K[0m[33m•[39m [39mNow[39m[0m
 [2K[0m[0m
@@ -680,12 +680,12 @@
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 3s · Type to steer · Ctrl+S to queue[39m[0m
 [2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[97m◦[39m[37m [39m[37mr[39m[37mu[39m[37mn[39m[37m [39m[37m [39m[37m [39m[37m [39m[37mC[39m[37mr[39m[37me[39m[37ma[39m[37mt[39m[37me[39m[37m [39m[37ms[39m[37mp[39m[37me[39m[37mc[39m[37m [39m[37md[39m[37mi[39m[37mr[39m[37me[39m[37mc[39m[37mt[39m[37mo[39m[37mr[39m[37my[39m[37m [39m[37mf[39m[37mo[39m[37mr[39m[37m [39m[37mb[39m[37mo[39m[37ma[39m[37mr[39m[37md[39m[37ms[39m[37m-[39m[37mc[39m[37mh[39m[37ma[39m[37mt[39m[37m-[39m[37md[39m[37mo[39m[37mo[39m[37mr[39m[37m [39m[37mf[39m[37me[39m[37ma[39m[37mt[39m[37mu[39m[37mr[39m[30me[39m[0m[?2026l[5B[3G[?25l]7501;state=blocked:kind=permission:app=kiro-cli[?2026h[5A[2K[0m[37m↓[39m [39mShell[39m[0m
 [2K[0m    [37m╰ [39m[37mmkdir -p[0m
-[2K[0m    [37m/Users/kang-yumin/Documents/GitHub/ghostnet/.kiro/specs/boards-chat-door[39m[0m
+[2K[0m    [37m./.kiro/specs/boards-chat-door[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mCreate spec directory for boards-chat-door feature requires approval[39m[0m
 [2K[0m [37mshell → mkdir -p[0m
-[2K[0m [37m/Users/kang-yumin/Documents/GitHub/ghostnet/.kiro/specs/boards-chat-door[39m[0m
+[2K[0m [37m./.kiro/specs/boards-chat-door[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m
 [2K[0m   [39mDeny once                                          [39m[0m
@@ -1047,7 +1047,7 @@
 [2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◔[39m [36m24%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 3s · Type to steer · Ctrl+S to queue[39m[0m
-[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m/Users/kang-yumin/Documents/GitHub/ghostnet/.kiro/specs/boar…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 4s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
+[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m./.kiro/specs/boar…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 4s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[0m
 [2K[0m[33m•[39m [39mNow[39m[0m
 [2K[0m[0m
@@ -1402,7 +1402,7 @@
 [2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◑[39m [36m30%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 3s · Type to steer · Ctrl+S to queue[39m[0m
-[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m/Users/kang-yumin/Documents/GitHub/ghostnet[39m[37m                    [39m[37m[2m0.0s[22m[39m[0m
+[2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m./[39m[37m                    [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◑[39m [36m26%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m[?2026l[2B[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 4s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
@@ -1419,7 +1419,7 @@
 [2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◑[39m [36m26%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 4s · Type to steer · Ctrl+S to queue[39m[0m
-[2K[0m[0m[?2026l[1A[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m/Users/kang-yumin/Documents/GitHub/ghostnet/.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 5s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
+[2K[0m[0m[?2026l[1A[3G[?25l[?2026h[5A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mread   [39m[37m./.kiro/specs/term…[39m[37m  [39m[37m[2m0.0s[22m[39m[0m[?2026l[5B[3G[?25l[3G[?25l[?2026h[2K[0m[39m› [39m[7m [0m[37mKiro is working · 5s · Type to steer · Ctrl+S to queue[39m[0m[?2026l[3G[?25l[?2026h[5A[2K[0m[95m    ▸ [39m[37m1 step · read 1 file[39m[37m                                                  [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[0m
 [2K[0m[33m•[39m [39mNow[39m[0m
 [2K[0m[0m
@@ -1462,13 +1462,13 @@
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 9s · Type to steer · Ctrl+S to queue[39m[0m
 [2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[3G[?25l]7501;state=blocked:kind=permission:app=kiro-cli[?2026h[5A[2K[0m[37m↓[39m [39mShell[39m[0m
-[2K[0m    [37m╰ [39m[37mcd /Users/kang-yumin/Documents/GitHub/ghostnet && npm init -y && npm[0m
+[2K[0m    [37m╰ [39m[37mcd ./ && npm init -y && npm[0m
 [2K[0m    [37minstall vite typescript vitest fast-check @vitest/…[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mInitialize npm project and install Vite, TypeScript, Vitest, and fast-check[0m
 [2K[0m requires approval[39m[0m
-[2K[0m [37mshell → cd /Users/kang-yumin/Documents/GitHub/ghostnet && npm init -y && npm[0m
+[2K[0m [37mshell → cd ./ && npm init -y && npm[0m
 [2K[0m [37minstall vite typescript vitest fast-check @vitest/ui --save-dev && npm install[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m
@@ -1508,11 +1508,11 @@
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 19s · Type to steer · Ctrl+S to queue[39m[0m
 [2K[0m[0m[?2026l[1A[3G[?25l[?2026h[2A[2K[0m[33mSpec[39m [37m·[39m [39mclaude-haiku-4.5[39m [37m·[39m [36m◑[39m [36m29%[39m             [97m~/Documents/GitHub/ghostnet[39m [37m·[39m [37m([39m[39mmain[39m[37m)[39m[0m[?2026l[2B[3G[?25l[3G[?25l]7501;state=blocked:kind=permission:app=kiro-cli[?2026h[5A[2K[0m[37m↓[39m [39mShell[39m[0m
-[2K[0m    [37m╰ [39m[37mcat > /Users/kang-yumin/Documents/GitHub/ghostnet/tsconfig.json << 'EOF'[39m[0m
+[2K[0m    [37m╰ [39m[37mcat > ./tsconfig.json << 'EOF'[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mCreate tsconfig.json with strict mode enabled requires approval[39m[0m
-[2K[0m [37mshell → cat > /Users/kang-yumin/Documents/GitHub/ghostnet/tsconfig.json <<[0m
+[2K[0m [37mshell → cat > ./tsconfig.json <<[0m
 [2K[0m [37m'EOF' ...+20 lines[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m
@@ -1542,12 +1542,12 @@
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 21s · Type to steer · Ctrl+S to queue[39m[0m
 [2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l]7501;state=blocked:kind=permission:app=kiro-cli[?2026h[5A[2K[0m[37m↓[39m [39mShell[39m[0m
-[2K[0m    [37m╰ [39m[37mcat > /Users/kang-yumin/Documents/GitHub/ghostnet/tsconfig.app.json <<[0m
+[2K[0m    [37m╰ [39m[37mcat > ./tsconfig.app.json <<[0m
 [2K[0m    [37m'EOF'[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mCreate tsconfig.app.json requires approval[39m[0m
-[2K[0m [37mshell → cat > /Users/kang-yumin/Documents/GitHub/ghostnet/tsconfig.app.json <<[0m
+[2K[0m [37mshell → cat > ./tsconfig.app.json <<[0m
 [2K[0m [37m'EOF' ...+13 lines[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m
@@ -1582,12 +1582,12 @@
 [2K[0m[0m[?2026l[1A[3G[?25l]7501;state=blocked:kind=permission:app=kiro-cli[?2026h[7A[2K[0m[37m    [39m[36m✓[39m[37m [39m[37mrun    [39m[37mCreate tsconfig.json wit… [39m[37mexit 0[39m[37m                               [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[37m    [39m[36m✓[39m[37m [39m[37mrun    [39m[37mCreate tsconfig.app.json  [39m[37mexit 0[39m[37m                               [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[37m↓[39m [39mShell[39m[0m
-[2K[0m    [37m╰ [39m[37mcat > /Users/kang-yumin/Documents/GitHub/ghostnet/tsconfig.spec.json <<[0m
+[2K[0m    [37m╰ [39m[37mcat > ./tsconfig.spec.json <<[0m
 [2K[0m    [37m'EOF'[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mCreate tsconfig.spec.json requires approval[39m[0m
-[2K[0m [37mshell → cat > /Users/kang-yumin/Documents/GitHub/ghostnet/tsconfig.spec.json[0m
+[2K[0m [37mshell → cat > ./tsconfig.spec.json[0m
 [2K[0m [37m<< 'EOF' ...+12 lines[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m
@@ -1619,11 +1619,11 @@
 [2K[0m[37m    [39m[36m✓[39m[37m [39m[37mrun    [39m[37mCreate tsconfig.app.json  [39m[37mexit 0[39m[37m                               [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[37m    [39m[36m✓[39m[37m [39m[37mrun    [39m[37mCreate tsconfig.spec.json [39m[37mexit 0[39m[37m                               [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[37m↓[39m [39mShell[39m[0m
-[2K[0m    [37m╰ [39m[37mcat > /Users/kang-yumin/Documents/GitHub/ghostnet/vite.config.ts << 'EOF'[39m[0m
+[2K[0m    [37m╰ [39m[37mcat > ./vite.config.ts << 'EOF'[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mCreate vite.config.ts requires approval[39m[0m
-[2K[0m [37mshell → cat > /Users/kang-yumin/Documents/GitHub/ghostnet/vite.config.ts <<[0m
+[2K[0m [37mshell → cat > ./vite.config.ts <<[0m
 [2K[0m [37m'EOF' ...+14 lines[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m
@@ -1655,12 +1655,12 @@
 [2K[0m[37m    [39m[36m✓[39m[37m [39m[37mrun    [39m[37mCreate tsconfig.spec.json [39m[37mexit 0[39m[37m                               [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[37m    [39m[36m✓[39m[37m [39m[37mrun    [39m[37mCreate vite.config.ts     [39m[37mexit 0[39m[37m                               [39m[37m[2m0.0s[22m[39m[0m
 [2K[0m[37m↓[39m [39mShell[39m[0m
-[2K[0m    [37m╰ [39m[37mcat > /Users/kang-yumin/Documents/GitHub/ghostnet/vitest.config.ts <<[0m
+[2K[0m    [37m╰ [39m[37mcat > ./vitest.config.ts <<[0m
 [2K[0m    [37m'EOF'[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mCreate vitest.config.ts requires approval[39m[0m
-[2K[0m [37mshell → cat > /Users/kang-yumin/Documents/GitHub/ghostnet/vitest.config.ts <<[0m
+[2K[0m [37mshell → cat > ./vitest.config.ts <<[0m
 [2K[0m [37m'EOF' ...+11 lines[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m
@@ -1696,12 +1696,12 @@
 [2K[0m[0m
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 31s · Type to steer · Ctrl+S to queue[39m[0m
 [2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[3G[?25l]7501;state=blocked:kind=permission:app=kiro-cli[?2026h[5A[2K[0m[37m↓[39m [39mShell[39m[0m
-[2K[0m    [37m╰ [39m[37mcd /Users/kang-yumin/Documents/GitHub/ghostnet && npm pkg set[0m
+[2K[0m    [37m╰ [39m[37mcd ./ && npm pkg set[0m
 [2K[0m    [37m"type=module" "scripts.dev=vite" "scripts.build=vite buil…[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mUpdate package.json with build, dev, and test scripts requires approval[39m[0m
-[2K[0m [37mshell → cd /Users/kang-yumin/Documents/GitHub/ghostnet && npm pkg set[0m
+[2K[0m [37mshell → cd ./ && npm pkg set[0m
 [2K[0m [37m"type=module" "scripts.dev=vite" "scripts.build=vite build"[0m
 [2K[0m [37m"scripts.test=vitest run" "scripts.test:watch=vitest" "scripts.test:ui=vitest[0m
 [2K[0m [37m--ui"[39m[0m
@@ -1745,14 +1745,14 @@
 [2K[0m[39m› [39m[7m [0m[37mKiro is working · 35s · Type to steer · Ctrl+S to queue[39m[0m
 [2K[0m[0m[?2026l[1A[3G[?25l[3G[?25l[3G[?25l]7501;state=blocked:kind=permission:app=kiro-cli[?2026h[5A[2K[0m[37m↓[39m [39mShell[39m[0m
 [2K[0m    [37m╰ [39m[37mmkdir -p[0m
-[2K[0m    [37m/Users/kang-yumin/Documents/GitHub/ghostnet/src/{terminal,shell,audio,conten[0m
-[2K[0m    [37mt,ui} && cat > /Users/kang-yumin/D…[39m[0m
+[2K[0m    [37m./src/{terminal,shell,audio,conten[0m
+[2K[0m    [37mt,ui} && cat > ~/D…[39m[0m
 [2K[0m[0m
 [2K[0m[30m────────────────────────────────────────────────────────────────────────────────[39m[0m
 [2K[0m [39mCreate src directory structure and index.ts requires approval[39m[0m
 [2K[0m [37mshell → mkdir -p[0m
-[2K[0m [37m/Users/kang-yumin/Documents/GitHub/ghostnet/src/{terminal,shell,audio,content,[0m
-[2K[0m [37mui} && cat > /Users/kang-yumin/Documents/GitHub/ghostnet/src/index.ts << 'EOF'[0m
+[2K[0m [37m./src/{terminal,shell,audio,content,[0m
+[2K[0m [37mui} && cat > ./src/index.ts << 'EOF'[0m
 [2K[0m [37m...+9 lines[39m[0m
 [2K[0m [0m
 [2K[0m [95m[1m❯[22m[39m [95m[1mAllow once                                         [22m[39m[0m

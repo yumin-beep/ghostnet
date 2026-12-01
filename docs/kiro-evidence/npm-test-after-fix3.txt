@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+ RUN  v4.1.12 ./
 
  ❯ src/terminal/parser.test.ts (18 tests | 1 failed) 38ms
        × should produce visually identical output for any ANSI-formatted text 15ms

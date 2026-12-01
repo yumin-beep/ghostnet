@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+ RUN  v4.1.12 ./
 
  ❯ src/terminal/throttle.test.ts (7 tests | 3 failed) 15ms
      × should output characters at timing matching the selected baud rate (±10% tolerance) 6ms

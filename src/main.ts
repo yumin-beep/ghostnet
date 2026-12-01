@@ -16,6 +16,7 @@ import { SGR_Parser, ParsedChar, SGR_State } from './terminal/parser';
 import { Audio_Synthesizer, Modem_Handshake } from './audio/synthesizer';
 import { getMainMenuANSI } from './content/main-menu';
 import { getConnectScreen, getLogoffScreen, getHelpScreen } from './content/screens';
+import { renderPostView } from './boards/post-view';
 import { Board_Manager } from './boards/board-manager';
 import { Haunting_Post_Manager } from './boards/haunting-post';
 import { Ghost_Reply_Generator } from './boards/ghost-reply';
@@ -809,12 +810,8 @@ class GhostNetApp {
     // Record post read in session context for sysop conversation
     Session_Context_Manager.recordPostRead(this.sessionContext, post.subject);
 
-    // Display the post
-    let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[${post.subject}]\x1b[0m\x1b[44m\x1b[37m\n`;
-    output += `\x1b[1mBy: ${post.author}\x1b[0m\x1b[44m\x1b[37m\n\n`;
-    output += post.body + '\n\n';
-    output += `[P] Back to board  [T] Top menu`;
-
+    // Display the post, paginated to fit rows 0-23 (24 rows reserved for screen)
+    const output = renderPostView(post);
     this.displayScreen(output);
   }
 

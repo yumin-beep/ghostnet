@@ -46,7 +46,9 @@ function logHookRun(filePath, result) {
     const logPath = path.join(__dirname, '..', 'docs', 'kiro-evidence', 'hook-runs.log');
     const isoTimestamp = new Date().toISOString();
     const scriptName = 'run-related-tests.mjs';
-    const logLine = `${isoTimestamp} ${scriptName} ${filePath} ${result}\n`;
+    const repoRoot = path.join(__dirname, "..");
+    const shownPath = path.isAbsolute(filePath) ? path.relative(repoRoot, filePath) : filePath;
+    const logLine = `${isoTimestamp} ${scriptName} ${shownPath} ${result}\n`;
     fs.appendFileSync(logPath, logLine, 'utf-8');
   } catch (err) {
     // Silent fail: do not interrupt the hook

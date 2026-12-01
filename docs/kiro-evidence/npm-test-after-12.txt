@@ -3,7 +3,7 @@
 > vitest run
 
 
- RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+ RUN  v4.1.12 ./
 
  ❯ src/content/screens.test.ts (12 tests | 1 failed) 6ms
        × should preserve printable characters when stripping ANSI codes 2ms

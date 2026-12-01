@@ -3,7 +3,7 @@
 > vitest run
 
 
- RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+ RUN  v4.1.12 ./
 
 (node:43573) Warning: `--localstorage-file` was provided without a valid path
 (Use `node --trace-warnings ...` to show where the warning was created)
@@ -27,431 +27,431 @@ Line exceeds 80 characters: "It is strange to watch the world end without noise.
 (Use `node --trace-warnings ...` to show where the warning was created)
 stderr | src/boards/board-manager.test.ts > Post Serialization > should handle property-based serialization for valid posts
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:24:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:24:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:25:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:25:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Serialization > should handle property-based serialization for valid posts
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:29:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:29:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:30:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:30:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should save and load user posts
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:24:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:24:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:25:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:25:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should save and load user posts
 Failed to save posts to localStorage: TypeError: localStorage.setItem is not a function
-    at saveUserPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:50:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:214:5
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at saveUserPosts (./src/boards/post-storage.ts:50:18)
+    at ./src/boards/board-manager.test.ts:214:5
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
 Failed to load posts from localStorage: TypeError: localStorage.getItem is not a function
-    at loadUserPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:63:33)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:215:20
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at loadUserPosts (./src/boards/post-storage.ts:63:33)
+    at ./src/boards/board-manager.test.ts:215:20
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should save and load user posts
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:29:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:29:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:30:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:30:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should return empty array on corrupted localStorage data
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:24:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:24:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:25:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:25:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should return empty array on corrupted localStorage data
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:29:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:29:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:30:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:30:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should save and load haunting state
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:24:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:24:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:25:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:25:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should save and load haunting state
 Failed to save haunting state: TypeError: localStorage.getItem is not a function
-    at saveHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:86:35)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:234:5
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at saveHauntingState (./src/boards/post-storage.ts:86:35)
+    at ./src/boards/board-manager.test.ts:234:5
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
 Failed to load haunting state: TypeError: localStorage.getItem is not a function
-    at loadHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:105:33)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:235:19
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at loadHauntingState (./src/boards/post-storage.ts:105:33)
+    at ./src/boards/board-manager.test.ts:235:19
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should save and load haunting state
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:29:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:29:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:30:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:30:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should update haunting state without overwriting
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:24:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:24:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:25:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:25:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should update haunting state without overwriting
 Failed to save haunting state: TypeError: localStorage.getItem is not a function
-    at saveHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:86:35)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:241:5
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at saveHauntingState (./src/boards/post-storage.ts:86:35)
+    at ./src/boards/board-manager.test.ts:241:5
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
 Failed to save haunting state: TypeError: localStorage.getItem is not a function
-    at saveHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:86:35)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:242:5
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at saveHauntingState (./src/boards/post-storage.ts:86:35)
+    at ./src/boards/board-manager.test.ts:242:5
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
 Failed to load haunting state: TypeError: localStorage.getItem is not a function
-    at loadHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:105:33)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:244:19
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at loadHauntingState (./src/boards/post-storage.ts:105:33)
+    at ./src/boards/board-manager.test.ts:244:19
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
 
 stderr | src/boards/board-manager.test.ts > Post Storage > should update haunting state without overwriting
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:29:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:29:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:30:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:30:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Board Manager Operations > should persist user posts across manager instances
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:24:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:24:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:25:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:25:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:722:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
 stderr | src/boards/board-manager.test.ts > Board Manager Operations > should persist user posts across manager instances
 Failed to load posts from localStorage: TypeError: localStorage.getItem is not a function
-    at loadUserPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:63:33)
-    at Board_Manager.loadPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:56:22)
-    at new Board_Manager (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:23:10)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:337:19
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at loadUserPosts (./src/boards/post-storage.ts:63:33)
+    at Board_Manager.loadPersistedPosts (./src/boards/board-manager.ts:56:22)
+    at new Board_Manager (./src/boards/board-manager.ts:23:10)
+    at ./src/boards/board-manager.test.ts:337:19
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
 Failed to load haunting state: TypeError: localStorage.getItem is not a function
-    at loadHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:105:33)
-    at Board_Manager.applyHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:81:27)
-    at Board_Manager.loadPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:58:10)
-    at new Board_Manager (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:23:10)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:337:19
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at loadHauntingState (./src/boards/post-storage.ts:105:33)
+    at Board_Manager.applyHauntingState (./src/boards/board-manager.ts:81:27)
+    at Board_Manager.loadPersistedPosts (./src/boards/board-manager.ts:58:10)
+    at new Board_Manager (./src/boards/board-manager.ts:23:10)
+    at ./src/boards/board-manager.test.ts:337:19
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
 Failed to save posts to localStorage: TypeError: localStorage.setItem is not a function
-    at saveUserPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:50:18)
-    at Board_Manager.saveUserPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:230:12)
-    at Board_Manager.addPost (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:188:10)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:348:13
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at saveUserPosts (./src/boards/post-storage.ts:50:18)
+    at Board_Manager.saveUserPosts (./src/boards/board-manager.ts:230:12)
+    at Board_Manager.addPost (./src/boards/board-manager.ts:188:10)
+    at ./src/boards/board-manager.test.ts:348:13
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
 Failed to load posts from localStorage: TypeError: localStorage.getItem is not a function
-    at loadUserPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:63:33)
-    at Board_Manager.loadPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:56:22)
-    at new Board_Manager (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:23:10)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:351:15
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at loadUserPosts (./src/boards/post-storage.ts:63:33)
+    at Board_Manager.loadPersistedPosts (./src/boards/board-manager.ts:56:22)
+    at new Board_Manager (./src/boards/board-manager.ts:23:10)
+    at ./src/boards/board-manager.test.ts:351:15
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
 Failed to load haunting state: TypeError: localStorage.getItem is not a function
-    at loadHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:105:33)
-    at Board_Manager.applyHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:81:27)
-    at Board_Manager.loadPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:58:10)
-    at new Board_Manager (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.ts:23:10)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:351:15
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at loadHauntingState (./src/boards/post-storage.ts:105:33)
+    at Board_Manager.applyHauntingState (./src/boards/board-manager.ts:81:27)
+    at Board_Manager.loadPersistedPosts (./src/boards/board-manager.ts:58:10)
+    at new Board_Manager (./src/boards/board-manager.ts:23:10)
+    at ./src/boards/board-manager.test.ts:351:15
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
-    at runWithCancel (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at runWithCancel (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
 
 stderr | src/boards/board-manager.test.ts > Board Manager Operations > should persist user posts across manager instances
 Failed to clear persisted posts: TypeError: localStorage.removeItem is not a function
-    at clearPersistedPosts (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:127:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:29:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearPersistedPosts (./src/boards/post-storage.ts:127:18)
+    at ./src/boards/board-manager.test.ts:29:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 Failed to clear haunting state: TypeError: localStorage.removeItem is not a function
-    at clearHauntingState (/Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/post-storage.ts:140:18)
-    at /Users/kang-yumin/Documents/GitHub/ghostnet/src/boards/board-manager.test.ts:30:3
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
-    at wrapper (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at clearHauntingState (./src/boards/post-storage.ts:140:18)
+    at ./src/boards/board-manager.test.ts:30:3
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at wrapper (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:750:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
     at new Promise (<anonymous>)
-    at runWithTimeout (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
-    at file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
-    at run (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
-    at limiterFn (file:///Users/kang-yumin/Documents/GitHub/ghostnet/node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
+    at runWithTimeout (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file://./node_modules/@vitest/runner/dist/chunk-artifact.js:2622:52
+    at run (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1150:20)
+    at limiterFn (file://./node_modules/@vitest/runner/dist/chunk-artifact.js:1162:59)
 
  ❯ src/boards/board-manager.test.ts (29 tests | 6 failed) 18ms
      × should handle property-based serialization for valid posts 1ms

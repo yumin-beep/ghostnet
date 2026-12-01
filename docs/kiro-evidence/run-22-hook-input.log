@@ -1,0 +1,110 @@
+I'll fix the hook scripts to handle file paths robustly and use standard Node.js APIs. Let me start by reading the scripts.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Failed: Read File
+Let me list the scripts directory:
+[tool] Run Command
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Run Command
+Let me check the workspace directly:
+[tool] List all Node scripts in the scripts directory
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: List all Node scripts in the scripts directory
+I'll try a different approach and read the scripts directly:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Now let me read the other two scripts:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Now the third script:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Now I understand the issues. Let me fix all three scripts:
+
+1. **check-ansi-width.mjs**: Replace `glob` import with `readdirSync` (like check-content.mjs)
+2. All three: Try multiple field names for the file path, skip unrelated files, print success message
+3. **run-related-tests.mjs**: Only run tests for `.ts` source files, not other files
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix check-content.mjs:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix run-related-tests.mjs:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now let me verify the scripts work by testing them:
+[tool] Test check-ansi-width.mjs script
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Test check-ansi-width.mjs script
+Let me verify the syntax by reading them back:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Good. Let me also verify check-content.mjs:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Failed: Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Perfect. Now let me verify the run-related-tests.mjs:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Excellent. All three scripts are fixed. Let me create a summary of the changes:
+
+## Hook Scripts Fixed
+
+All three scripts now handle file paths robustly and provide user-friendly output:
+
+**1. check-ansi-width.mjs**
+   - Removed `glob` dependency; uses `node:fs` recursive `readdirSync` instead (like check-content.mjs)
+   - Tries multiple field names: `file_path`, `path`, `file`, `tool_input.path`, `tool_input.file_path`
+   - Skips unrelated files (not in `/content/` or `/door/` directories with `.ts` extension)
+   - Prints `ok: <n> files checked` on success
+
+**2. check-content.mjs**
+   - Added `extractFilePath()` to try multiple field names
+   - Added `isRelevantFile()` to skip unrelated files (must be `/content/*.json`)
+   - Switched to async/await pattern for consistency
+   - Prints `ok: <n> files checked` on success
+
+**3. run-related-tests.mjs**
+   - Added `extractFilePath()` to try multiple field names
+   - Added `isRelevantFile()` to skip test files (`.test.ts`, `.spec.ts`) and non-`.ts` files
+   - Prints `ok: 0 files checked` for skipped files instead of exiting with error
+   - Only runs vitest for relevant source files
+
+**Key improvements:**
+- All scripts gracefully handle missing file paths instead of crashing
+- If no file field is detected, they check all relevant files or skip gracefully
+- Unrelated file saves (e.g., `.json` saved while running check-ansi-width) exit 0 immediately
+- Readable success output on every execution
+- No external dependencies beyond what already exists (removed `glob` import)

@@ -3,7 +3,7 @@
 > vitest run
 
 
- RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+ RUN  v4.1.12 ./
 
  ❯ src/terminal/bounds.test.ts (0 test)
  ❯ src/terminal/throttle.test.ts (7 tests | 4 failed) 9ms
@@ -47,7 +47,7 @@ Error: Transform failed with 1 error:
 [38;5;246m─────╯[0m
 
   Plugin: vite:oxc
-  File: /Users/kang-yumin/Documents/GitHub/ghostnet/src/terminal/bounds.test.ts
+  File: ./src/terminal/bounds.test.ts
  ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:7673:19
  ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:7747:26
  ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8636:51

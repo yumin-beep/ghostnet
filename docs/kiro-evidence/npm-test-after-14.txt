@@ -3,7 +3,7 @@
 > vitest run
 
 
- RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+ RUN  v4.1.12 ./
 
  ❯ src/content/screens.test.ts (13 tests | 2 failed) 8ms
        × should ensure main menu contains expected content 3ms

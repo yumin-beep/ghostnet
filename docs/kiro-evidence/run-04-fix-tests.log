@@ -1,0 +1,156 @@
+Let me read the failing test output and source files to understand what needs to be fixed.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Now I have a clear picture of all three issues. Let me fix them:
+
+1. **`throttle.test.ts`**: Remove the orphaned fragment after the last `resolve()` call before the `verifyTimingAccuracy` helper.
+2. **`router.test.ts`** and **`bounds.test.ts`**: Replace all `fc.hexa()` with a printable-ASCII unit, reduce large `maxLength` values.
+3. **`parser.ts`**: The `processSequence` method strips the trailing character but then checks for `endsWith('m')` on the already-stripped string — the sequence passed in is *without* the trailing `m`/`H`. The logic is broken: `findSequenceEnd` returns the index of the terminator, `sequence = text.substring(i+2, seqEnd)` excludes the terminator, then `processSequence` checks `sequence.endsWith('m')` which never matches. Fix: pass the terminator character separately or check correctly.
+
+Let me trace the parser logic carefully:
+- `sequence = text.substring(i + 2, seqEnd)` — from after `[` to before `m`/`H` (seqEnd is the index of `m`/`H`)
+- Then `processSequence(sequence)` is called, but that method checks `if (sequence.endsWith('m'))` — the sequence does NOT include `m` because `seqEnd` is excluded
+- So `processSGR` is never called → styles never update
+
+The fix: in `processSequence`, the caller already knows whether it's `m` or `H` from the character at `seqEnd`. Simplest fix: include the terminator in `sequence` or change the logic in `findSequenceEnd`/`parse`.
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix the `processSequence` method — it currently does `sequence.slice(0, -1)` to remove the last char before passing to `processSGR`/`processCursorPosition`. That's correct now that we include the terminator. Let me verify the method body:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Good — `processSequence` already does `endsWith('m')` / `endsWith('H')` and strips the trailing character with `slice(0, -1)` before passing the params. Now that we include the terminator in `sequence`, this logic is correct. The fix is complete for parser.ts.
+
+Now fix the `throttle.test.ts` syntax error. The orphaned fragment starts right after the last `resolve()` before `verifyTimingAccuracy`:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix all `fc.hexa()` occurrences in `router.test.ts`. I'll replace each one with the printable-ASCII unit and reduce large lengths:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix `bounds.test.ts`. There are multiple `fc.hexa()` occurrences there:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now fix the last `fc.hexa()` in `bounds.test.ts` — the one inside `fc.oneof`:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now there's one more thing to check for `router.test.ts`. The `Property 6a` test generates printable-ASCII keywords and feeds them as `go <keyword>` — but many printable-ASCII characters like digits, spaces, or special chars might not be valid `go` keywords by the router's logic, causing that test to fail. Let me re-read that test:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+The router's `go` regex is `^GO\s+(\w+)$` — `\w` matches only `[a-zA-Z0-9_]`. With printable-ASCII characters like `!`, `@`, `#`, etc. in the keyword, the regex won't match and the token type will be `unknown`, not `go`. The test expects `token.type` to be `'go'` for any generated keyword, but the generator can produce non-word characters.
+
+The original test used `fc.hexa()` (hex chars `0-9a-f`) which are all `\w`-compatible. The fix is to use only alphanumeric characters for the keyword in Property 6a — not the full printable-ASCII range:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Also, the Property 11c test: it now generates 100–200 char strings from printable ASCII and expects `type === 'unknown'`. Since most random strings won't match any command, that's fine. But let me also check the parser test — `fc.hexa()` appears there too. Looking at the test file again:
+
+The `parser.test.ts` has two uses:
+1. Line 59: `fc.string({ minLength: 0, maxLength: 20, unit: fc.hexa() })`  
+2. Lines 184-186: `fc.string({ minLength: 1, maxLength: 10, unit: fc.hexa() })`
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now let me verify all the files look correct:
+[tool] Verify no remaining fc.hexa() calls in test files
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-tools=run_command to auto-approve this tool, or --trust-all-tools to auto-approve every tool.
+[tool] status: Failed: Verify no remaining fc.hexa() calls in test files
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Good — the orphaned fragment is gone from `throttle.test.ts`. Now let me do a final check on the parser fix to make sure the logic is sound. Looking at a concrete example:
+
+- Input: `\x1b[31mRed`
+- `i=0`: sees `\x1b`, `text[1]='['`
+- `findSequenceEnd(text, 0)` — searches from `i+2=2` for `m` or `H`; finds `m` at index 5
+- `seqEnd=5`, `sequence = text.substring(2, 6)` = `"31m"` (now includes the `m`)
+- `processSequence("31m")` → `endsWith('m')` ✓ → `processSGR("31")` → `applySGRCode(31)` → `fg = 1`
+- `i = 6`, processes `R`, `e`, `d` with `fg=1` ✓
+
+Let me also verify the cursor test: `\x1b[10;5H`
+- `findSequenceEnd` finds `H` at index 7
+- `sequence = text.substring(2, 8)` = `"10;5H"`
+- `processSequence("10;5H")` → `endsWith('H')` ✓ → `processCursorPosition("10;5")` → row=9, col=4 ✓
+
+The logic is correct. Now let me also check the `processSequence` comment is updated to reflect it now receives the terminator:
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Now let me check and update the tasks.md file:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Tasks 1–4 are already marked `[x]`. The work I've done is bug fixes to make those tests pass, not new tasks. No new task entries are needed. The tasks file is correct as-is.
+
+Let me do a final sanity check on all four modified files to confirm no `fc.hexa` remains and the syntax is correct:
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+All changes look correct. Here's a summary of every edit made:
+
+---
+
+**`src/terminal/parser.ts`** — Root cause: `findSequenceEnd` returned the index *of* the terminator (`m`/`H`), but `text.substring(i+2, seqEnd)` excluded it. So `processSequence` received `"31"` instead of `"31m"` and its `endsWith('m')` check never matched, leaving styles unchanged. Fix: changed `seqEnd` to `seqEnd + 1` so the terminator is included. The existing `slice(0, -1)` in `processSequence` then strips it correctly before passing params to `processSGR`/`processCursorPosition`.
+
+**`src/terminal/throttle.test.ts`** — Removed the orphaned fragment (lines `); }, 60000);` and a dangling `resolve` reassignment) that appeared after the last `resolve()` call in the "no characters dropped" test, which caused a parse error at line 374.
+
+**`src/shell/router.test.ts`** — Replaced all six `fc.hexa()` calls (which don't exist in fast-check 4.x) with `fc.integer({min:32,max:126}).map(c=>String.fromCharCode(c))` for printable-ASCII strings. Property 6a uses `fc.constantFrom(...'abcdefghijklmnopqrstuvwxyz0123456789'.split(''))` instead, so generated keywords match the router's `\w+` regex. All `minLength/maxLength` values reduced to ≤200.
+
+**`src/terminal/bounds.test.ts`** and **`src/terminal/parser.test.ts`** — Same `fc.hexa()` → printable-ASCII unit replacement throughout.
