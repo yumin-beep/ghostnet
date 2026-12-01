@@ -61,8 +61,8 @@ export class Action_Handler {
       updated = Game_State_Updater.addItem(updated, item);
       updated = Game_State_Updater.updateHP(updated, 10);
     } else {
-      // Failure: lose HP
-      updated = Game_State_Updater.updateHP(updated, -15);
+      // Failure: lose less HP (8 instead of 15) so it's not too punishing
+      updated = Game_State_Updater.updateHP(updated, -8);
     }
 
     return updated;

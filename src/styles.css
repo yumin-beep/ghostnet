@@ -412,3 +412,73 @@ body:not(.plain-mode) #terminal::before {
   }
 }
 
+/* Screen reader only: visually hidden but available to assistive tech */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Plain text mode: semantic HTML rendering for accessibility */
+#plain-mode {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cccccc;
+  background-color: #000000;
+  padding: 20px;
+}
+
+#plain-mode h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 20px 0 10px 0;
+  color: #ffffff;
+  border-bottom: 1px solid #444444;
+  padding-bottom: 5px;
+}
+
+#plain-mode p {
+  margin: 8px 0;
+  color: #cccccc;
+  word-wrap: break-word;
+}
+
+#plain-mode ul {
+  margin: 10px 0 10px 20px;
+  padding-left: 20px;
+}
+
+#plain-mode li {
+  margin: 6px 0;
+  color: #cccccc;
+  word-wrap: break-word;
+}
+
+#plain-mode br {
+  display: block;
+  content: '';
+  height: 10px;
+}
+
+/* Ensure command input is visible and usable in both modes */
+#mobile-input {
+  min-height: 44px;
+  font-size: 16px; /* Prevent zoom on iOS */
+}
+
+#mobile-input:focus {
+  outline: 2px solid #0000ff;
+  outline-offset: 2px;
+}
+
+

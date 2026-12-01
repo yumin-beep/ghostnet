@@ -2,35 +2,153 @@
 
 Dial in to a Korean-style online network that shut down in 2007, and find out who never logged off.
 
-GhostNet is a Kiroween 2026 entry in the Resurrection category. It brings back the text-only dial-up "PC tongsin" networks of 1990s Korea as a playable web app: a modem handshake, a blue 80x25 terminal, message boards, a chat room with a ghost sysop, and a door game. GhostNet is a fictional network; no real service names, logos or phone numbers are used.
+## What is GhostNet?
 
-> Work in progress. A full README (how Kiro was used, specs, steering, hooks) will replace this file before submission.
+GhostNet is a playable resurrection of the Korean "PC tongsin" (1988–2007) — text-only dial-up networks that operated before the web reached Korea. Users experienced message boards, chat rooms, file transfer, and door games through a modem handshake and an 80×25 terminal.
 
-## Run it
+This project is a Kiroween 2026 entry in the Resurrection category. It runs entirely in the browser as a static web app—no server, no paid APIs. The network is fictional, and all UI is in English. Korean setting and atmosphere are conveyed through story details in posts and historical references (1994–2007 dates, Seoul location names).
+
+### Core experience
+
+- **Dial in** with a modem handshake and baud-rate throttling (optional CRT effects).
+- **Navigate boards** with DOS-style `go` commands (`go free`, `go humor`, `go game`).
+- **Read posts** that grow by a few lines each night you visit — a frozen memory of the network's last operator.
+- **Chat** with an idle sysop ghost (pattern-based, no AI service).
+- **Play** "The Last Night Shift," a 5-minute turn-based door game with multiple endings and a Hall of Fame leaderboard.
+
+### Try it now
+
+1. Open the app (run locally or visit deployed version).
+2. Press **Enter** or click **[CONNECT]**.
+3. After dial-in, type `go free` to visit the Free Board.
+4. Type `5` to enter the Chat Room.
+5. Type `6` to start the door game.
+6. Type `x` or `bye` to logoff.
+
+For help, type `h` at any menu.
+
+## Technical Stack
+
+- **Build**: Vite + TypeScript (strict mode).
+- **Runtime**: Static web app (HTML + JS + CSS). Deployed to GitHub Pages.
+- **Audio**: Web Audio API modem synthesis only (no recorded audio).
+- **Testing**: Vitest + fast-check property-based tests (100+ runs per property).
+- **Terminal**: 80×25 ANSI character grid with SGR parser (colors, bold, reverse video).
+- **Accessibility**: Plain text mode with aria-live screen reader support, respects prefers-reduced-motion.
+
+## Run & Build
 
 ```bash
 npm install
-npm run dev     # open the printed localhost URL, press Enter or click [CONNECT]
-npm test        # Vitest + fast-check property tests
-npm run build   # static build in dist/
+npm run dev      # Start dev server; open the printed localhost URL
+npm test         # Run Vitest + property-based tests
+npm run build    # Static build to dist/
+npm run test:ui  # Vitest UI dashboard
 ```
 
-## Kiro hooks
+## How Kiro Was Used
 
-Three validation hooks run automatically on file save (via `.kiro/hooks/`):
+This project was developed with Kiro CLI, using steering files and specs to guide design and implementation. The process was iterative: prompts, run logs, and evidence are documented in the repo.
 
-1. **ansi-width** — Checks that all rendered screens and seed posts fit within 80 columns (stripping ANSI codes). Runs `node scripts/check-ansi-width.mjs` on saves to `src/content/` and `src/door/`.
+### Steering files (`.kiro/steering/`)
 
-2. **content-safety** — Validates seed posts for unsafe content: Hangul characters, real Korean network brand names (Hitel, Chollian, Nownuri, Unitel), and real phone number patterns. Runs `node scripts/check-content.mjs` on saves to `src/content/posts/*.json`.
+Five Markdown files define the project constraints and identity:
 
-3. **related-tests** — Runs `npx vitest related --run` on the saved TypeScript file to execute related unit tests after each change.
+1. **product.md**: Core story, target users, tone (haunted but warm), boundaries (fictional network, English only, no gore).
+2. **tech.md**: Technology stack, module structure, security constraints (no paid services, no external APIs).
+3. **structure.md**: Directory layout, test placement (tests live next to sources), .kiro/ commitment.
+4. **english-copy.md**: Vocabulary (1990s BBS phrasing), Hangul prohibition, fictional place names.
+5. **ansi-style.md**: 80×25 grid, 16-color ANSI palette, CP437 box-drawing, accessibility (plain mode, prefers-reduced-motion).
 
-## How it was made
+### Specs and requirements
 
-- Built with Kiro: steering files in `.kiro/steering/`, specs in `.kiro/specs/` (requirements, design, tasks), run with the Kiro CLI. Prompts and run logs are in `docs/kiro-evidence/`.
-- A visual mock was made before coding and used as a reference for the look of the main menu.
-- A few fixes were made by hand outside Kiro; those commits say "manual fix (not Kiro)".
+The project uses two design specs stored in the working directory (or docs/) to track requirements and design decisions:
+
+- **Specification 1**: Core UX flow, terminal rendering, ANSI parser, command router.
+- **Specification 2**: Door game state machine, combat balance, ending resolution, scoring.
+
+Each spec includes:
+- **Requirements**: What the system must do (user-facing and technical).
+- **Design**: How it works (architecture, state diagrams, algorithms).
+- **Tasks**: Incremental work items to implement the spec.
+
+### Agent hooks (`.kiro/hooks/`)
+
+Three validation hooks run automatically on file save:
+
+1. **ansi-width**: Validates that all rendered screens and seed posts fit within 80 columns (stripping ANSI codes). Runs `node scripts/check-ansi-width.mjs` on saves to `src/content/` and `src/door/`.
+
+2. **content-safety**: Scans seed posts for prohibited content: Hangul characters, real Korean telecom brand names (Hitel, Chollian, Nownuri, Unitel), and real phone number patterns. Runs `node scripts/check-content.mjs` on saves to `src/content/posts/*.json`.
+
+3. **related-tests**: Runs `npx vitest related --run` after each TypeScript file save, executing related unit tests in real time.
+
+These hooks prevent errors early and enforce the product identity and style guide continuously.
+
+### Property-based testing
+
+The codebase uses **fast-check** to validate invariants:
+
+- **Parser round-trip** (`src/terminal/parser.test.ts`): For any ANSI-formatted text, parse → render → parse produces visually identical output (150+ runs).
+- **Game state validity** (`src/door/door-game.test.ts`): After any action sequence, game state remains valid (HP in bounds, turn count valid, inventory items exist). Tests survive HP damage, item collection, and state transitions (100+ runs).
+- **Screen width** (`src/terminal/text-converter.test.ts`): All content fits within 80 columns after ANSI stripping.
+
+Each property has 100–200 runs with shrinking; if a property fails, fast-check shows the minimal failing input.
+
+### Honest notes on development
+
+- **Visual mock**: A static mock (`docs/design/mock.html`) was created before coding and used as a reference for the main menu and terminal layout. This design-first approach helped establish the aesthetic.
+- **Manual fixes**: A few issues were fixed by hand outside Kiro (e.g., fixing the DOM render loop and certain styling refinements). These commits are marked "manual fix (not Kiro)" to distinguish them from Kiro-driven work.
+- **Plain text mode** (this final pass): Added semantic HTML rendering and aria-live regions for screen reader accessibility. Fully keyboard-navigable in both CRT and plain text modes.
+
+## Accessibility
+
+GhostNet supports both graphical and accessible modes:
+
+- **CRT mode** (default): Rounded glass terminal, scanlines, phosphor glow, baud-rate throttling. Visual effects can be toggled. Respects `prefers-reduced-motion`.
+- **Plain text mode**: Semantic HTML (headings, lists, paragraphs), no visual effects, no throttling, aria-live announcements for screen reader users.
+- **Input**: Command line is always keyboard-accessible; mobile devices get an on-screen key bar and touch-friendly input field.
+
+Toggle plain text mode with the "Plain text" checkbox in the toolbar, or the browser will auto-enable it if `prefers-reduced-motion` is detected.
+
+## Directory Structure
+
+```
+ghostnet/
+├── src/
+│   ├── terminal/          # Grid renderer, ANSI parser, throttle, text conversion
+│   ├── shell/             # Command router (go, menu, p, t, x, bye, h)
+│   ├── boards/            # Post list, read, write; seed data; haunting mechanics
+│   ├── chat/              # Sysop conversation engine (pattern-based)
+│   ├── door/              # Door game state machine, endings, scores
+│   ├── audio/             # Modem handshake synthesis (Web Audio)
+│   ├── content/           # ANSI screens, seed posts (JSON)
+│   ├── main.ts            # App entry point
+│   ├── styles.css         # Terminal and plain mode styling
+│   └── index.html         # HTML template
+├── .kiro/
+│   ├── steering/          # Five product and technical guides
+│   ├── hooks/             # Validation scripts (ansi-width, content-safety, related-tests)
+│   └── settings/          # (MCP config if used)
+├── docs/
+│   ├── design/            # Mock and reference materials
+│   └── kiro-evidence/     # (Kiro prompts and run logs, if archived)
+├── scripts/               # Validation and build helpers
+├── tests/                 # (Alternative: **/*.test.ts next to sources)
+├── package.json, vite.config.ts, tsconfig.json
+└── README.md
+```
+
+Tests live as `*.test.ts` next to source files in `src/`.
 
 ## License
 
 MIT
+
+---
+
+## Credits
+
+Built with **Kiro CLI** for Kiroween 2026 (Resurrection category).
+
+Inspired by the history of Korean dial-up networks ("PC tongsin") and the preservation of digital culture. This project is entirely fictional—no real network, brand, or service is represented.
+

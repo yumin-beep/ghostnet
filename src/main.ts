@@ -909,6 +909,7 @@ class GhostNetApp {
 
   /**
    * Render runs to plain text (accessibility mode)
+   * Provides semantic HTML with aria-live for screen reader support
    */
   private renderToPlainText(runs: RenderedRun[], element: HTMLElement): void {
     element.innerHTML = '';
@@ -918,9 +919,83 @@ class GhostNetApp {
       text += run.text;
     }
 
-    const pre = document.createElement('pre');
-    pre.textContent = text;
-    element.appendChild(pre);
+    // Render as semantic HTML
+    const lines = text.split('\n');
+    let list: HTMLUListElement | null = null;
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+
+      // Detect headers (surrounded by brackets or separator lines)
+      if (trimmed.match(/^\[.*\]$/) || trimmed.match(/^──+$/)) {
+        // End any active list before header
+        list = null;
+
+        if (trimmed.match(/^\[.*\]$/)) {
+          const h2 = document.createElement('h2');
+          h2.textContent = trimmed;
+          element.appendChild(h2);
+        }
+        continue;
+      }
+
+      // Detect list items (indented or starting with •, -, [, 1-9])
+      if (line.match(/^\s*(•|\-|\[|\d+\.|\d\])\s/) || (line.match(/^\s+\S/) && !line.match(/^\s{20,}/))) {
+        if (!list) {
+          list = document.createElement('ul');
+          element.appendChild(list);
+        }
+
+        const li = document.createElement('li');
+        li.textContent = trimmed;
+        list.appendChild(li);
+        continue;
+      }
+
+      // End list if we encounter a non-list line
+      if (list && trimmed && !line.match(/^\s+/)) {
+        list = null;
+      }
+
+      // Regular paragraph or empty line
+      if (trimmed === '') {
+        const br = document.createElement('br');
+        element.appendChild(br);
+      } else {
+        const p = document.createElement('p');
+        p.textContent = line;
+        element.appendChild(p);
+      }
+    }
+
+    // Announce the screen change to screen readers via aria-live region
+    this.announceToScreenReaders(lines);
+  }
+
+  /**
+   * Announce screen content to screen readers via aria-live region
+   */
+  private announceToScreenReaders(lines: string[]): void {
+    // Get or create a live region for announcements
+    let liveRegion = document.getElementById('output-live-region');
+    if (!liveRegion) {
+      liveRegion = document.createElement('div');
+      liveRegion.id = 'output-live-region';
+      liveRegion.setAttribute('aria-live', 'polite');
+      liveRegion.setAttribute('aria-atomic', 'false');
+      liveRegion.className = 'sr-only'; // Screen reader only: visually hidden
+      document.body.appendChild(liveRegion);
+    }
+
+    // Announce just the header or first few lines to avoid verbosity
+    const firstContentLine = lines.find(l => l.trim().length > 0) || 'Screen updated';
+    const headerLine = lines.find(l => l.trim().match(/^\[.*\]$/));
+
+    if (headerLine) {
+      liveRegion.textContent = headerLine.trim();
+    } else {
+      liveRegion.textContent = `${firstContentLine.substring(0, 80)}`;
+    }
   }
 }
 
