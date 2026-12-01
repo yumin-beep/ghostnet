@@ -1,0 +1,4 @@
+Hook scripts, final fixes (no shell commands, minimal edits):
+1. scripts/check-ansi-width.mjs still imports the missing 'glob' package. Use node:fs globSync or a recursive readdir, like check-content.mjs.
+2. The Kiro docs do not name the STDIN field that carries the saved file for PostFileSave. Make all three scripts (check-ansi-width, check-content, run-related-tests) read the path from the first of: `file_path`, `path`, `file`, `tool_input.path`, `tool_input.file_path`, `paths[0]`; if none is present (or STDIN is empty or a TTY), check all files instead of exiting with "missing file field". Unrelated files (not matching the script's own pattern) exit 0.
+3. Each script prints one line "ok: <n> files checked" on success, so the hook output is readable.

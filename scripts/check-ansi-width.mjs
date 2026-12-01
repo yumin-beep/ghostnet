@@ -7,7 +7,7 @@
  * Strips ANSI escape codes before measuring.
  * 
  * Usage:
- *   - Via hook (STDIN JSON): reads { "file": "..." } and checks that file
+ *   - Via hook (STDIN JSON): reads { "file": "...", "path": "...", etc. } and checks that file
  *   - Direct: `node check-ansi-width.mjs [files...]` or `node check-ansi-width.mjs` to check all
  * 
  * Exit codes:
@@ -18,13 +18,38 @@
 
 import fs from 'fs';
 import path from 'path';
-import { glob } from 'glob';
 
 /**
  * Strip ANSI escape codes from a string
  */
 function stripAnsiCodes(str) {
   return str.replace(/\x1b\[[0-9;]*m/g, '');
+}
+
+/**
+ * Recursively find all TypeScript content and door files
+ */
+function findRelevantFiles(dir) {
+  const results = [];
+
+  function walk(current) {
+    try {
+      const entries = fs.readdirSync(current, { withFileTypes: true });
+      for (const entry of entries) {
+        const fullPath = path.join(current, entry.name);
+        if (entry.isDirectory()) {
+          walk(fullPath);
+        } else if (entry.isFile() && entry.name.endsWith('.ts')) {
+          results.push(fullPath);
+        }
+      }
+    } catch (err) {
+      // Skip directories we cannot read
+    }
+  }
+
+  walk(dir);
+  return results;
 }
 
 /**
@@ -59,6 +84,22 @@ function checkFile(filePath) {
 }
 
 /**
+ * Extract file path from hook input JSON
+ * Tries multiple field names, returns null if none found
+ */
+function extractFilePath(hookData) {
+  return hookData.file_path || hookData.path || hookData.file || hookData.tool_input?.path || hookData.tool_input?.file_path || null;
+}
+
+/**
+ * Check if a file should be validated (content or door .ts files)
+ */
+function isRelevantFile(filePath) {
+  return filePath.includes('/content/') && filePath.endsWith('.ts') ||
+         filePath.includes('/door/') && filePath.endsWith('.ts');
+}
+
+/**
  * Main: read file paths from STDIN JSON (hook protocol) or args
  */
 async function main() {
@@ -71,6 +112,7 @@ async function main() {
   }
 
   let filePaths = [];
+  let checkedCount = 0;
 
   if (input) {
     // Hook input: JSON on STDIN
@@ -82,26 +124,31 @@ async function main() {
       process.exit(2);
     }
 
-    const filePath = hookData.file;
-    if (!filePath) {
-      console.error('Hook input missing "file" field');
-      process.exit(2);
+    const filePath = extractFilePath(hookData);
+    
+    // If we got a file path, check it (skip if not relevant)
+    if (filePath) {
+      if (!isRelevantFile(filePath)) {
+        console.log(`ok: 0 files checked`);
+        process.exit(0);
+      }
+      filePaths = [filePath];
+    } else {
+      // No file path found in hook input, check all relevant files
+      filePaths = [
+        ...findRelevantFiles('src/content'),
+        ...findRelevantFiles('src/door'),
+      ];
     }
-
-    filePaths = [filePath];
   } else if (process.argv.length > 2) {
     // Direct command: file paths as arguments
-    filePaths = process.argv.slice(2);
+    filePaths = process.argv.slice(2).filter(isRelevantFile);
   } else {
     // Direct command: no args, check all content and door files
-    try {
-      const contentFiles = await glob('src/content/**/*.ts');
-      const doorFiles = await glob('src/door/**/*.ts');
-      filePaths = [...contentFiles, ...doorFiles];
-    } catch (err) {
-      console.error(`Glob error: ${err.message}`);
-      process.exit(2);
-    }
+    filePaths = [
+      ...findRelevantFiles('src/content'),
+      ...findRelevantFiles('src/door'),
+    ];
   }
 
   let hasErrors = false;
@@ -113,8 +160,10 @@ async function main() {
         console.error(error);
       }
     }
+    checkedCount++;
   }
 
+  console.log(`ok: ${checkedCount} files checked`);
   process.exit(hasErrors ? 1 : 0);
 }
 

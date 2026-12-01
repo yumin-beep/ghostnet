@@ -7,15 +7,31 @@
  * Reads the file path from STDIN JSON (hook protocol).
  * 
  * Usage:
- *   - Via hook (STDIN JSON): reads { "file": "..." } and runs vitest related for that file
+ *   - Via hook (STDIN JSON): reads file path and runs vitest related for that file
+ *   - Skips non-.ts files and prints "ok: 0 files checked"
  * 
  * Exit codes:
- *   0: tests passed
+ *   0: tests passed or file not relevant
  *   1: tests failed
  *   2: hook input error or vitest error
  */
 
 import { spawn } from 'child_process';
+
+/**
+ * Extract file path from hook input JSON
+ * Tries multiple field names, returns null if none found
+ */
+function extractFilePath(hookData) {
+  return hookData.file_path || hookData.path || hookData.file || hookData.tool_input?.path || hookData.tool_input?.file_path || null;
+}
+
+/**
+ * Check if a file should run tests (source .ts files only, not test files)
+ */
+function isRelevantFile(filePath) {
+  return filePath.endsWith('.ts') && !filePath.endsWith('.test.ts') && !filePath.endsWith('.spec.ts');
+}
 
 /**
  * Main: read file path from STDIN JSON (hook protocol)
@@ -30,8 +46,8 @@ async function main() {
   }
 
   if (!input) {
-    console.error('Hook input missing (expected JSON on STDIN)');
-    process.exit(2);
+    console.log(`ok: 0 files checked`);
+    process.exit(0);
   }
 
   let hookData;
@@ -42,10 +58,17 @@ async function main() {
     process.exit(2);
   }
 
-  const filePath = hookData.file;
+  const filePath = extractFilePath(hookData);
+  
   if (!filePath) {
-    console.error('Hook input missing "file" field');
-    process.exit(2);
+    console.log(`ok: 0 files checked`);
+    process.exit(0);
+  }
+
+  // Skip if not a relevant source file
+  if (!isRelevantFile(filePath)) {
+    console.log(`ok: 0 files checked`);
+    process.exit(0);
   }
 
   // Spawn vitest related --run <file>

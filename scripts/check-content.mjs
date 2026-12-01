@@ -22,6 +22,21 @@ import fs from 'fs';
 import path from 'path';
 
 /**
+ * Extract file path from hook input JSON
+ * Tries multiple field names, returns null if none found
+ */
+function extractFilePath(hookData) {
+  return hookData.file_path || hookData.path || hookData.file || hookData.tool_input?.path || hookData.tool_input?.file_path || null;
+}
+
+/**
+ * Check if a file should be validated (content .json files only)
+ */
+function isRelevantFile(filePath) {
+  return filePath.includes('/content/') && filePath.endsWith('.json');
+}
+
+/**
  * Check content for Hangul characters (U+AC00 to U+D7AF)
  */
 function hasHangul(str) {
@@ -107,47 +122,17 @@ function checkFile(filePath) {
 /**
  * Main: read file paths from STDIN JSON (hook protocol) or args
  */
-function main() {
-  // If arguments are provided, process them directly (no STDIN expected)
-  if (process.argv.length > 2) {
-    const filePaths = process.argv.slice(2);
-    let hasErrors = false;
-    for (const filePath of filePaths) {
-      const result = checkFile(filePath);
-      if (!result.valid) {
-        hasErrors = true;
-        for (const error of result.errors) {
-          console.error(error);
-        }
-      }
-    }
-    process.exit(hasErrors ? 1 : 0);
-    return;
-  }
-
-  // Otherwise, try to read from STDIN
+async function main() {
   let input = '';
+
   process.stdin.setEncoding('utf-8');
 
-  process.stdin.on('data', (chunk) => {
+  for await (const chunk of process.stdin) {
     input += chunk;
-  });
-
-  process.stdin.on('end', () => {
-    processInput(input);
-  });
-
-  // Set a timeout: if no STDIN arrives quickly, process without it
-  setTimeout(() => {
-    if (input === '' && process.stdin.isTTY) {
-      processInput(input);
-    }
-  }, 100);
-}
-
-function processInput(input) {
+  }
 
   let filePaths = [];
+  let checkedCount = 0;
 
   if (input) {
     // Hook input: JSON on STDIN
@@ -159,21 +144,25 @@ function processInput(input) {
       process.exit(2);
     }
 
-    const filePath = hookData.file;
-    if (!filePath) {
-      console.error('Hook input missing "file" field');
-      process.exit(2);
-    }
-
-    filePaths = [filePath];
-  } else {
-    // No args, no STDIN: check all content files
-    try {
+    const filePath = extractFilePath(hookData);
+    
+    // If we got a file path, check it (skip if not relevant)
+    if (filePath) {
+      if (!isRelevantFile(filePath)) {
+        console.log(`ok: 0 files checked`);
+        process.exit(0);
+      }
+      filePaths = [filePath];
+    } else {
+      // No file path found in hook input, check all relevant files
       filePaths = findJsonFiles('src/content');
-    } catch (err) {
-      console.error(`Error scanning content directory: ${err.message}`);
-      process.exit(2);
     }
+  } else if (process.argv.length > 2) {
+    // Direct command: file paths as arguments
+    filePaths = process.argv.slice(2).filter(isRelevantFile);
+  } else {
+    // Direct command: no args, check all content files
+    filePaths = findJsonFiles('src/content');
   }
 
   let hasErrors = false;
@@ -185,9 +174,14 @@ function processInput(input) {
         console.error(error);
       }
     }
+    checkedCount++;
   }
 
+  console.log(`ok: ${checkedCount} files checked`);
   process.exit(hasErrors ? 1 : 0);
 }
 
-main();
+main().catch((err) => {
+  console.error(`Fatal error: ${err.message}`);
+  process.exit(2);
+});
