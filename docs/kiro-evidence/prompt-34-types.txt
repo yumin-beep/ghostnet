@@ -1,0 +1,4 @@
+Follow-up on the type errors (docs/kiro-evidence/tsc-before-34.txt). The previous pass changed the ghost reply to `haunting: true`; that was wrong and has been reverted, because ghost replies are normal posts (the test expects haunting false). Correct fixes:
+1. src/boards/ghost-reply.ts: a ghost reply is not the haunted post. Type the reply (and the function's return type) as Post, not Ghost_Post, and keep `haunting: false`.
+2. src/boards/seed-posts.ts: the JSON imports type boardName as string and have no segments_revealed field. Map each JSON post to Post explicitly: cast boardName to Post['boardName'] after checking it is one of "Free" | "Humor" | "Game Club", convert timestamp to Date, and read segments_revealed only when the field exists (e.g. `'segments_revealed' in p ? Number(p.segments_revealed) : undefined`).
+No shell commands. Do not change tests.

@@ -1,0 +1,6 @@
+src/boards/ghost-reply.ts(119,11): error TS2322: Type 'false' is not assignable to type 'true'.
+src/boards/seed-posts.ts(15,14): error TS2322: Type '({ id: string; author: string; subject: string; body: string; boardName: string; haunting: boolean; timestamp: Date; segments_revealed: number | undefined; } | { id: string; author: string; ... 5 m
+src/boards/seed-posts.ts(24,14): error TS2322: Type '{ id: string; author: string; subject: string; body: string; boardName: string; haunting: boolean; timestamp: Date; segments_revealed: any; }[]' is not assignable to type 'Post[]'.
+src/boards/seed-posts.ts(27,24): error TS2339: Property 'segments_revealed' does not exist on type '{ id: string; author: string; timestamp: string; subject: string; body: string; boardName: string; haunting: boolean; }'.
+src/boards/seed-posts.ts(33,14): error TS2322: Type '{ id: string; author: string; subject: string; body: string; boardName: string; haunting: boolean; timestamp: Date; segments_revealed: any; }[]' is not assignable to type 'Post[]'.
+src/boards/seed-posts.ts(36,24): error TS2339: Property 'segments_revealed' does not exist on type '{ id: string; author: string; timestamp: string; subject: string; body: string; boardName: string; haunting: boolean; }'.

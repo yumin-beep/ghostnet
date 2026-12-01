@@ -1,0 +1,5 @@
+src/boards/ghost-reply.ts(119,11): error TS2322: Type 'false' is not assignable to type 'true'.
+src/boards/seed-posts.ts(15,14): error TS2322: Type '({ id: string; author: string; subject: string; body: string; boardName: string; haunting: boolean; segments_revealed?: undefined; timestamp: Date; } | { id: string; a
+src/boards/seed-posts.ts(23,14): error TS2322: Type '{ id: string; author: string; subject: string; body: string; boardName: string; haunting: boolean; timestamp: Date; }[]' is not assignable to type 'Post[]'.
+src/boards/seed-posts.ts(31,14): error TS2322: Type '{ id: string; author: string; subject: string; body: string; boardName: string; haunting: boolean; timestamp: Date; }[]' is not assignable to type 'Post[]'.
+src/chat/chat-engine.ts(30,34): error TS2503: Cannot find namespace 'NodeJS'.

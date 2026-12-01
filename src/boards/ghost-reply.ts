@@ -85,13 +85,13 @@ export class Ghost_Reply_Generator {
   }
 
   /**
-   * Generate a complete Ghost_Post reply.
-   * Returns a Post object ready to store.
+   * Generate a complete reply.
+   * Returns a Post object ready to store (not a haunted post).
    */
   static generateReply(
     userPost: Post,
     delayMs: number = 0
-  ): Promise<Ghost_Post> {
+  ): Promise<Post> {
     return new Promise((resolve) => {
       const delay = delayMs > 0 ? delayMs : Math.floor(Math.random() * 3000) + 2000; // 2-5 seconds
 
@@ -109,7 +109,7 @@ export class Ghost_Reply_Generator {
           );
         }
 
-        const reply: Ghost_Post = {
+        const reply: Post = {
           id: `ghost_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
           author: ghostAuthor,
           timestamp: new Date(),
@@ -128,7 +128,7 @@ export class Ghost_Reply_Generator {
    * Validate reply is well-formed.
    * Property: Sysop reply generation (Requirement 8.5, 8.7)
    */
-  static validateReply(reply: Ghost_Post): {
+  static validateReply(reply: Post): {
     valid: boolean;
     errors: string[];
   } {

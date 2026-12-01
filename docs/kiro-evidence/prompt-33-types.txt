@@ -1,0 +1,3 @@
+Two clean-up items, no shell commands, minimal edits:
+1. `npx tsc --noEmit -p tsconfig.app.json` reports the type errors listed in docs/kiro-evidence/tsc-before-33.txt. Fix them in the source (correct the types; do not silence them with `any` or ts-ignore unless there is no other way).
+2. A fast-check property test failed once in about twenty full `npm test` runs and the failure was not reproduced. Make property tests deterministic in CI: set a fixed seed globally for fast-check in src/test-setup.ts (fc.configureGlobal({ seed: <fixed number>, numRuns: <keep current defaults> })), and add a short comment that a failing seed should be investigated rather than changed.

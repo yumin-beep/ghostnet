@@ -28,3 +28,10 @@
 2026-12-01T01:41:00.540Z run-related-tests.mjs src/main.ts ok
 2026-12-01T01:41:25.660Z run-related-tests.mjs src/main.ts ok
 2026-12-01T01:42:54.168Z run-related-tests.mjs src/audio/synthesizer.ts fail: tests failed
+2026-12-01T01:50:06.409Z run-related-tests.mjs src/boards/ghost-reply.ts fail: tests failed
+2026-12-01T01:50:11.065Z run-related-tests.mjs src/boards/seed-posts.ts ok
+2026-12-01T01:50:14.388Z run-related-tests.mjs src/chat/chat-engine.ts ok
+2026-12-01T01:50:26.079Z run-related-tests.mjs src/test-setup.ts fail: tests failed
+2026-12-01T01:51:40.296Z run-related-tests.mjs src/boards/ghost-reply.ts ok
+2026-12-01T01:51:48.097Z run-related-tests.mjs src/boards/ghost-reply.ts ok
+2026-12-01T01:51:53.910Z run-related-tests.mjs src/boards/seed-posts.ts ok

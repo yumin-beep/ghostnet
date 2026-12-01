@@ -12,26 +12,62 @@ import gameClubPosts from '../content/posts/game-club.json'
 /**
  * Free Board - general discussion
  */
-export const FREE_BOARD_POSTS: Post[] = freePosts.map(p => ({
-  ...p,
-  timestamp: new Date(p.timestamp)
-}))
+export const FREE_BOARD_POSTS: Post[] = freePosts.map(p => {
+  const boardName = p.boardName as Post['boardName']
+  if (!["Free", "Humor", "Game Club"].includes(boardName)) {
+    throw new Error(`Invalid board name: ${boardName}`)
+  }
+  return {
+    id: p.id,
+    author: p.author,
+    subject: p.subject,
+    body: p.body,
+    boardName: boardName,
+    haunting: p.haunting,
+    timestamp: new Date(p.timestamp),
+    segments_revealed: 'segments_revealed' in p ? Number(p.segments_revealed) : undefined,
+  }
+})
 
 /**
  * Humor Board - jokes and witty posts
  */
-export const HUMOR_BOARD_POSTS: Post[] = humorPosts.map(p => ({
-  ...p,
-  timestamp: new Date(p.timestamp)
-}))
+export const HUMOR_BOARD_POSTS: Post[] = humorPosts.map(p => {
+  const boardName = p.boardName as Post['boardName']
+  if (!["Free", "Humor", "Game Club"].includes(boardName)) {
+    throw new Error(`Invalid board name: ${boardName}`)
+  }
+  return {
+    id: p.id,
+    author: p.author,
+    subject: p.subject,
+    body: p.body,
+    boardName: boardName,
+    haunting: p.haunting,
+    timestamp: new Date(p.timestamp),
+    segments_revealed: 'segments_revealed' in p ? Number(p.segments_revealed) : undefined,
+  }
+})
 
 /**
  * Game Club Board - gaming discussion and high scores
  */
-export const GAME_CLUB_POSTS: Post[] = gameClubPosts.map(p => ({
-  ...p,
-  timestamp: new Date(p.timestamp)
-}))
+export const GAME_CLUB_POSTS: Post[] = gameClubPosts.map(p => {
+  const boardName = p.boardName as Post['boardName']
+  if (!["Free", "Humor", "Game Club"].includes(boardName)) {
+    throw new Error(`Invalid board name: ${boardName}`)
+  }
+  return {
+    id: p.id,
+    author: p.author,
+    subject: p.subject,
+    body: p.body,
+    boardName: boardName,
+    haunting: p.haunting,
+    timestamp: new Date(p.timestamp),
+    segments_revealed: 'segments_revealed' in p ? Number(p.segments_revealed) : undefined,
+  }
+})
 
 /**
  * All seed posts combined

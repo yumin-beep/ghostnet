@@ -27,7 +27,7 @@ const GHOST_USER_POOL = [
  */
 export class Chat_Engine {
   private chatRoom: Chat_Room;
-  private ghostPresenceInterval: NodeJS.Timeout | null = null;
+  private ghostPresenceInterval: ReturnType<typeof setTimeout> | null = null;
 
   constructor(sessionContext: Session_Context) {
     this.chatRoom = {
