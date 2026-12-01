@@ -1,6 +1,6 @@
 # Kiro usage summary (GhostNet)
 
-Written 2026-12-01 from the repository history and the files in this folder. Counts are as of commit 90d45da.
+Written 2026-12-01 from the repository history and the files in this folder. Counts are as of commit 9d1f450.
 
 ## Kiro features used, with evidence
 
@@ -15,10 +15,14 @@ Written 2026-12-01 from the repository history and the files in this folder. Cou
 ## Numbers
 
 - Specs: 2. Top-level tasks: 8 (terminal-shell) + 8 (boards-chat-door); 52 checklist lines in total including sub-tasks.
-- Commits: 30 in total. 25 made from Kiro output (steering, 2 specs, and 22 "Kiro:" / Kiro WIP commits), 3 manual fixes outside Kiro, 1 mixed commit, 1 initial commit.
-  - Manual (not Kiro): 207a626, bce3c6e, 63f0b3c. Mixed: 5affa12 (message says which part is manual). Initial: 6964e44 (license and the product requirements document).
-- Tests: 323 passing (`npm test`, Vitest + fast-check).
-- Kiro credits (free plan, 50 per month, no paid plan or add-on credits): November cycle 41.95 used; December cycle 26.42 used and 23.58 left as of 2026-12-01.
+- Commits: 36 in total.
+  - 29 commits made from Kiro output: steering (94e597e), the two specs (d8d47f4, 61cfc77), the first task run (9e75ae8) and 25 commits starting with "Kiro". One of them, a9c4b62, also contains one test expectation changed by hand.
+  - Fixes made outside Kiro: 207a626, bce3c6e, 63f0b3c. Mixed commits (part Kiro, part by hand; each message says which part): 5affa12, a9c4b62, ff8e52e.
+  - Documentation written outside Kiro: 6e108e8 (first version of this summary). Initial commit: 6964e44 (license and the product requirements document).
+- Tests: 386 passing (`npm test`, Vitest + fast-check). One property test failed once in about twenty full runs (not reproduced).
+- Seed posts: 27 (Free 8, Humor 9, Game Club 10).
+- Hook runs logged in `hook-runs.log`: 30 lines, all three hooks present.
+- Kiro credits (free plan, 50 per month, no paid plan or add-on credits): November cycle 41.95 used; December cycle 34.39 used and 15.61 left as of 2026-12-01.
 - Model: claude-haiku-4.5 for almost all runs; one run with `auto` (prompt-04).
 
 ## How the work was split
