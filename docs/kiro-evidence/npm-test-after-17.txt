@@ -1,0 +1,56 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/door/door-game.test.ts (44 tests | 2 failed) 22ms
+     × should qualify scores for hall of fame 3ms
+     × should handle multiple items in inventory 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/door/door-game.test.ts > Score Calculator > should qualify scores for hall of fame
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/door/door-game.test.ts:283:67
+    281|       }));
+    282|
+    283|     expect(Score_Calculator.qualifiesForHallOfFame(50, full_hof)).toBe…
+       |                                                                   ^
+    284|     expect(Score_Calculator.qualifiesForHallOfFame(95, full_hof)).toBe…
+    285|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/door/door-game.test.ts > Property-Based Tests: Game State Validity > should handle multiple items in inventory
+TypeError: this.arb.generate is not a function
+ ❯ Property.generate node_modules/fast-check/lib/fast-check.js:1333:40
+ ❯ tossNext node_modules/fast-check/lib/fast-check.js:2334:19
+ ❯ toss node_modules/fast-check/lib/fast-check.js:2339:54
+ ❯ takeNHelper node_modules/fast-check/lib/fast-check.js:72:17
+ ❯ mapHelper node_modules/fast-check/lib/fast-check.js:59:13
+ ❯ Proxy.sample node_modules/fast-check/lib/fast-check.js:2749:13
+ ❯ src/door/door-game.test.ts:483:31
+    481|   it('should handle multiple items in inventory', () => {
+    482|     fc.assert(
+    483|       fc.property(fc.array(fc.sample(VALID_ITEM_IDS, 1)[0] as any, { m…
+       |                               ^
+    484|         let state = Game_State_Factory.createNewGame();
+    485|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 14 passed (15)
+      Tests  2 failed | 250 passed (252)
+   Start at  09:15:31
+   Duration  4.75s (transform 704ms, setup 120ms, import 871ms, tests 4.86s, environment 1ms)
+

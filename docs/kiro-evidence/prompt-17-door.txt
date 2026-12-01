@@ -1,0 +1,9 @@
+Execute task 8 of the boards-chat-door spec (.kiro/specs/boards-chat-door): the door game "The Last Night Shift", following requirements.md and design.md of that spec and R6 in docs/requirements/product-requirements.md.
+- Turn-based text RPG in a 1990s BBS door-game style: one night = 10 turns. The player is the night operator. Each turn: patrol a board, fix a line, talk to a ghost, or fight a corrupted file (simple combat with HP and a few items).
+- At least 3 endings depending on choices: shut the server down, stay forever, let the ghosts log off.
+- Pure game logic in src/door/ (state machine + actions + combat + endings), no DOM, deterministic with an injectable random source; a thin screen layer renders each turn as an 80x25 ANSI screen.
+- High scores stored in localStorage and shown on a "Hall of Fame" ANSI screen.
+- Wire into the app: main menu 6 (Door Games) and `go door` start it; `x` returns to the main menu.
+- Tests: unit tests for each action and ending, plus the spec's property test (task 2): for any sequence of valid choices the state stays valid (HP within bounds, turn 1..10, game ends by turn 10 with one of the endings). Every screen line at most 80 columns.
+- English only, haunted but warm tone, no gore.
+No shell commands; I will run npm test and check the browser. Mark task 8 in tasks.md when done.

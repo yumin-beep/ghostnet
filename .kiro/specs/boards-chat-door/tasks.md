@@ -208,51 +208,51 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
     - Test Session_Context reference in sysop responses
     - _Requirements: 7.1–7.6, 8.1–8.5, 9.1–9.4, 15.1–15.3_
 
-- [ ] 8. Implement Door Game: State Machine, Actions, Combat, Endings, Scores
+- [x] 8. Implement Door Game: State Machine, Actions, Combat, Endings, Scores
   - Build complete turn-based RPG with 10-turn gameplay, 3+ endings, combat system, and persistent high scores
   - _Requirements: 10, 11, 12, 13, 14, 18, 19_
 
-  - [ ] 8.1 Create Door Game data models and validators
+  - [x] 8.1 Create Door Game data models and validators
     - Define `Game_State` type: hp, inventory (array of item IDs), turn_count, choices_made, ending_flag
     - Define `Item` type: id, name, damage_bonus (or other effect)
     - Define `Ending` type: code, narrative text, score_multiplier
     - Implement Game_State validation function: check HP ≥ 0, inventory IDs valid, turn ≤ 10, ending_flag null or valid
     - _Requirements: 10.2, 11.1, 12.1_
 
-  - [ ] 8.2 Implement Door Game Initialization and Title Screen
+  - [x] 8.2 Implement Door Game Initialization and Title Screen
     - Create title screen with narrative text (200–300 chars) explaining game premise
     - Display menu: start new game, resume (if exists), return to shell
     - On "start new game": initialize Game_State (hp=100, empty inventory, turn=0, ending_flag=null)
     - Display current turn, player status (HP, inventory summary), scenario location
     - _Requirements: 10.2–10.5, 11.1_
 
-  - [ ] 8.3 Implement Turn-Based Action Menu
+  - [x] 8.3 Implement Turn-Based Action Menu
     - Display available actions each turn: Patrol Board, Fix Line, Talk to Ghost, Fight Corrupted File
     - Accept user selection (numeric or letter menu)
     - Display current turn (1–10), player HP, inventory summary, scenario description
     - _Requirements: 11.1–11.3_
 
-  - [ ] 8.4 Implement Patrol Action
+  - [x] 8.4 Implement Patrol Action
     - On "Patrol": prompt user to select which board to visit (Free, Humor, Game Club)
     - Generate patrol scenario outcome: encounter a ghost, find an item, or observe network corruption
     - Randomly generate encounter text; apply effects (item gain, HP loss/gain, story hint)
     - Update Game_State (inventory, hp, choices_made)
     - _Requirements: 11.2–11.3_
 
-  - [ ] 8.5 Implement Fix Action
+  - [x] 8.5 Implement Fix Action
     - On "Fix Line": attempt network repair
     - Randomly determine success/failure: success → gain item or HP, failure → lose HP (risk/reward)
     - Display outcome text; update Game_State (hp, inventory, choices_made)
     - _Requirements: 11.2–11.3_
 
-  - [ ] 8.6 Implement Talk Action
+  - [x] 8.6 Implement Talk Action
     - On "Talk": display dialog tree with 2–3 ghost NPCs
     - Each ghost offers different intel or hints about endings
     - Log dialog in choices_made array for ending determination
     - Update Session_Context to track door game played
     - _Requirements: 11.2–11.3, 15.1_
 
-  - [ ] 8.7 Implement Combat System
+  - [x] 8.7 Implement Combat System
     - On "Fight": encounter a corrupted file; display player HP, enemy HP, action menu (attack, use item)
     - Each turn: resolve player action (attack or item use), determine random damage, update HPs
     - If item used: remove from inventory, apply damage bonus or other effect
@@ -260,13 +260,13 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
     - If player defeated: set ending_flag = "defeat"
     - _Requirements: 11.4–11.5_
 
-  - [ ] 8.8 Implement Game Turn Increment and Ending Trigger
+  - [x] 8.8 Implement Game Turn Increment and Ending Trigger
     - After each action: increment turn count
     - When turn reaches 10 OR player HP ≤ 0: resolve game ending
     - Ending determination: evaluate choices_made and Game_State to select ending (Shut Down, Stay Forever, Let Them Go, or Defeat)
     - _Requirements: 11.3, 12.4, 13.2_
 
-  - [ ] 8.9 Implement Game Endings and Narrative Display
+  - [x] 8.9 Implement Game Endings and Narrative Display
     - Create 3+ distinct ending narratives (200–400 chars each, fit 80 columns)
     - Ending A: "Shut Down" (graceful shutdown; triggered by specific choice sequence)
     - Ending B: "Stay Forever" (choose to remain; different choice sequence)
@@ -274,7 +274,7 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
     - Display ending text, final score, and menu (view high scores, return to shell, restart)
     - _Requirements: 13.1–13.4_
 
-  - [ ] 8.10 Implement Score Calculation and Hall of Fame
+  - [x] 8.10 Implement Score Calculation and Hall of Fame
     - Implement score formula: Base = 100 × (turns_survived / 10) + HP_remaining; Bonus = 50 × (endings reached)
     - On ending: check if score qualifies for top 10
     - If qualifies: prompt for player name (max 16 ASCII chars), store entry to localStorage
@@ -282,14 +282,14 @@ This plan breaks the Boards-Chat-Door feature into 8 strategic tasks: 3 property
     - Ensure Hall_of_Fame persists across browser reloads and fits 80×25 Terminal_Grid
     - _Requirements: 14.1–14.6_
 
-  - [ ] 8.11 Implement Door Game localStorage Persistence
+  - [x] 8.11 Implement Door Game localStorage Persistence
     - On new game start: serialize initial Game_State to localStorage
     - After each action: update Game_State in localStorage
     - On exit/logoff: persist final Game_State (for resume option)
     - On app load: check localStorage for incomplete game; offer resume or new game
     - _Requirements: 10.3, 14.5_
 
-  - [ ]* 8.12 Write unit and integration tests for door game
+  - [x] 8.12 Write unit and integration tests for door game
     - Test Game_State validation: HP, inventory, turn, ending_flag
     - Test action effects (patrol, fix, talk, fight): verify state updates are correct
     - Test combat resolution: HP updates, item consumption, victory/defeat conditions
