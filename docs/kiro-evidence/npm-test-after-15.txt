@@ -1,0 +1,57 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/boards/board-manager.test.ts (29 tests | 2 failed) 16ms
+     × should have correct number of seed posts per board 3ms
+     × should update haunting post segments 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/boards/board-manager.test.ts > Board Models > should have correct number of seed posts per board
+AssertionError: expected [ { id: 'free-001', …(6) }, …(7) ] to have a length of 4 but got 8
+
+- Expected
++ Received
+
+- 4
++ 8
+
+ ❯ src/boards/board-manager.test.ts:46:47
+     44|     const manager = new Board_Manager()
+     45|
+     46|     expect(manager.getPostsFromBoard("Free")).toHaveLength(4)
+       |                                               ^
+     47|     expect(manager.getPostsFromBoard("Humor")).toHaveLength(4)
+     48|     expect(manager.getPostsFromBoard("Game Club")).toHaveLength(4)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/boards/board-manager.test.ts > Board Manager Operations > should update haunting post segments
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/boards/board-manager.test.ts:362:28
+    360|     const result = manager.updateHauntingPost("free-haunting-2007", 4)
+    361|
+    362|     expect(result.success).toBe(true)
+       |                            ^
+    363|     const updated = manager.getPost("free-haunting-2007")
+    364|     expect(updated?.segments_revealed).toBe(4)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 188 passed (190)
+   Start at  09:09:23
+   Duration  6.22s (transform 472ms, setup 86ms, import 577ms, tests 6.31s, environment 1ms)
+

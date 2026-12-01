@@ -228,13 +228,13 @@ class GhostNetApp {
         }
       } else if (e.key.length === 1) {
         e.preventDefault();
-        // Route based on app mode
+        // Route based on app mode; preserve original case
         if (this.appMode === 'chat') {
-          this.commandLine += e.key.toUpperCase();
+          this.commandLine += e.key;
         } else if (this.appMode === 'post') {
-          this.postBuffer += e.key.toUpperCase();
+          this.postBuffer += e.key;
         } else {
-          this.commandLine += e.key.toUpperCase();
+          this.commandLine += e.key;
         }
         this.renderCommandLine();
         this.render();
@@ -491,7 +491,7 @@ class GhostNetApp {
       this.appMode = 'command';
       this.screenContext = 'main_menu';
       return getMainMenuANSI(this.currentBaudRate);
-    } else if (cmd === '1' || cmd === '2' || cmd === '3' || cmd === '4' || cmd === '5') {
+    } else if (/^[1-8]$/.test(cmd)) {
       this.appMode = 'command';
       return this.handleMenuSelection(parseInt(cmd, 10));
     } else if (cmd.startsWith('go ')) {
@@ -504,7 +504,7 @@ class GhostNetApp {
   }
 
   /**
-   * Handle menu selection (1-5)
+   * Handle menu selection (1-8)
    */
   private handleMenuSelection(option: number): string {
     switch (option) {
@@ -515,13 +515,22 @@ class GhostNetApp {
         this.screenContext = 'board_list';
         return this.handleGo('humor');
       case 3:
-        return this.handleChat();
+        this.screenContext = 'board_list';
+        return this.handleGo('game');
       case 4:
         this.screenContext = 'other';
-        return `\x1b[44m\x1b[37m\x1b[1m[The Last Night Shift]\x1b[0m\x1b[44m\x1b[37m\n\nDoor game not yet fully implemented.`;
+        return this.getNoticesScreen();
       case 5:
+        return this.handleChat();
+      case 6:
         this.screenContext = 'other';
-        return `\x1b[44m\x1b[37m\x1b[1m[Hall of Fame]\x1b[0m\x1b[44m\x1b[37m\n\nNo high scores yet.`;
+        return this.getDoorGamesScreen();
+      case 7:
+        this.screenContext = 'other';
+        return this.getMailScreen();
+      case 8:
+        this.screenContext = 'other';
+        return this.handleHelp();
       default:
         this.screenContext = 'other';
         return `\x1b[44m\x1b[37mInvalid selection. Try 'h' for help.`;
@@ -652,6 +661,56 @@ class GhostNetApp {
   private handleLogoff(): string {
     this.isConnected = false;
     return getLogoffScreen();
+  }
+
+  /**
+   * Get notices screen
+   */
+  private getNoticesScreen(): string {
+    const style = `\x1b[0m\x1b[44m\x1b[37m`;
+    const bold = `\x1b[1m`;
+    const reset = `\x1b[0m`;
+    
+    let output = `${style}${bold}[Notices]${reset}${style}\n\n`;
+    output += `The last post on this board is from 2006.\n`;
+    output += `The network is in its final days. Leave a message if you must.\n`;
+    output += `\n[P] Previous  [H] Help`;
+    
+    return output;
+  }
+
+  /**
+   * Get mail screen
+   */
+  private getMailScreen(): string {
+    const style = `\x1b[0m\x1b[44m\x1b[37m`;
+    const bold = `\x1b[1m`;
+    const reset = `\x1b[0m`;
+    
+    let output = `${style}${bold}[Mail]${reset}${style}\n\n`;
+    output += `1 unread message from ${bold}[SYSOP]${reset}${style}:\n\n`;
+    output += `"The last user never logged off. Neither should you."\n\n`;
+    output += `[P] Previous  [H] Help`;
+    
+    return output;
+  }
+
+  /**
+   * Get door games screen
+   */
+  private getDoorGamesScreen(): string {
+    const style = `\x1b[0m\x1b[44m\x1b[37m`;
+    const bold = `\x1b[1m`;
+    const reset = `\x1b[0m`;
+    
+    let output = `${style}${bold}[The Last Night Shift]${reset}${style}\n`;
+    output += `${bold}Opening Soon${reset}${style}\n\n`;
+    output += `A turn-based door game where you play as the last operator,\n`;
+    output += `witnessing the final night of the network.\n\n`;
+    output += `Multiple endings, hidden paths, and secrets to discover.\n\n`;
+    output += `[P] Previous  [H] Help`;
+    
+    return output;
   }
 
   /**

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "free-001",
+    "author": "JG-Lee",
+    "timestamp": "1996-03-15T14:23:00",
+    "subject": "New modem upgrade to 28.8k",
+    "body": "Finally ditched the old 14400 and picked up a 28.8 modem today.\nThe connection feels lightning fast now. Anyone else make the\njump yet? The difference in file transfer speed is incredible.\nWorth every won.",
+    "boardName": "Free",
+    "haunting": false
+  },
+  {
+    "id": "free-002",
+    "author": "SuMin92",
+    "timestamp": "1999-07-22T09:17:00",
+    "subject": "BBS culture fading fast",
+    "body": "I have been here since '94. Something tells me these networks\nwon't last much longer. The internet is coming for everything.\nIt has been an honor posting with you all these years. This\nplace feels like home.",
+    "boardName": "Free",
+    "haunting": false
+  },
+  {
+    "id": "free-003",
+    "author": "SystemOp",
+    "timestamp": "2002-11-10T16:45:00",
+    "subject": "Maintenance notice - System stable",
+    "body": "Network running smoothly. CPU load nominal, storage at 87%.\nUsers: 342 this month. The core group still strong. Miss the\nearly days sometimes, but we have built something special here.\nLong may we persist.",
+    "boardName": "Free",
+    "haunting": false
+  },
+  {
+    "id": "free-004",
+    "author": "Echo-Sys",
+    "timestamp": "1994-06-20T18:30:00",
+    "subject": "Welcome aboard!",
+    "body": "GhostNet is officially online as of today. Hope you enjoy what\nwe have built here. This board is for general discussion. Free\nto post, free to roam. The network is young but we believe it\nwill grow. Welcome, all.",
+    "boardName": "Free",
+    "haunting": false
+  },
+  {
+    "id": "free-005",
+    "author": "NightOwl",
+    "timestamp": "2004-02-14T23:45:00",
+    "subject": "Still here at 2am",
+    "body": "The network gets quieter every year. Used to be 50 people\ndialed in at this hour. Now it is just me and the logs. But I\nkeep coming back. There is something special about this place.\nSomething real. I think I will stay.",
+    "boardName": "Free",
+    "haunting": false
+  },
+  {
+    "id": "free-006",
+    "author": "JG-Lee",
+    "timestamp": "2005-09-30T20:15:00",
+    "subject": "Re: New year, same habits",
+    "body": "Years ago I would dial in every night. Work, then come home\nand log on. The network was always there. Reliable. Warm.\nNow I barely visit. Life moves fast. The internet moves faster.\nBut some part of me will always come back here.",
+    "boardName": "Free",
+    "haunting": false
+  },
+  {
+    "id": "free-007",
+    "author": "MinSu1980",
+    "timestamp": "1997-11-22T14:22:00",
+    "subject": "Downloaded my first game!",
+    "body": "It took 45 minutes over the modem but I finally got the whole\nfile. Text adventure, 400KB. The anticipation was part of the\nfun. Waiting. Watching the progress bar. Actually appreciating\ndata as it arrives. What a time to be online.",
+    "boardName": "Free",
+    "haunting": false
+  },
+  {
+    "id": "free-haunting-2007",
+    "author": "LastOperator",
+    "timestamp": "2007-11-30T23:59:00",
+    "subject": "The Last Log Entry",
+    "body": "The end has come. By tomorrow morning, they will shut us down.\nThe contracts expired. No one is renewing. The internet won.\nI should log off. I should sleep. But I will stay at the\nconsole tonight. Someone should witness this.",
+    "boardName": "Free",
+    "haunting": true,
+    "segments_revealed": 1
+  }
+]

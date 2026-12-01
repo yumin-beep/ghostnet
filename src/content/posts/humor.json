@@ -1,0 +1,83 @@
+[
+  {
+    "id": "humor-001",
+    "author": "CyberJester",
+    "timestamp": "1995-05-18T11:30:00",
+    "subject": "Dial-up speed joke",
+    "body": "Q: How many BBS users does it take to change a lightbulb?\nA: 1 to change it, and 47 to post about their experience.\nAlso, your modem just disconnected. CONNECT 14400.",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-002",
+    "author": "Buffer_Overflow",
+    "timestamp": "1998-02-14T13:22:00",
+    "subject": "Modems in love",
+    "body": "Two modems meet at a carrier wave bar. One says, 'You really\nsync my signal.' The other replies, 'I could buffer for you all\nnight.' They shared a bandwidth, and lived in baud.\n* crash *",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-003",
+    "author": "DiskDrive",
+    "timestamp": "2000-08-30T15:08:00",
+    "subject": "Windows vs GhostNet",
+    "body": "Windows crashed today. Lost 3 hours of work. At least GhostNet\nstays up. Rock solid. No blue screen of death here, just the\ngentle hum of a machine that knows its purpose. Keep the kernel\nclean and it will serve you forever.",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-004",
+    "author": "RetroNerd",
+    "timestamp": "2003-06-12T10:45:00",
+    "subject": "Seen that before",
+    "body": "Every post on the web now is just noise. Here, everyone still\nknows each other. Posts have weight. Text takes time to compose.\nNo spam. No bots. Just real humans talking. I have seen the\nfuture and I do not like it.",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-005",
+    "author": "PixelArt",
+    "timestamp": "1996-12-25T18:00:00",
+    "subject": "Christmas ASCII tree",
+    "body": "    *\n   /|\\\n  / | \\\n   /|\\\n  / | \\\n  Merry Christmas to all users on GhostNet!\nMay your holidays be filled with dial tones and clean buffers.",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-006",
+    "author": "ZeroCool",
+    "timestamp": "2001-03-15T22:11:00",
+    "subject": "The hacker mindset",
+    "body": "Real hackers do not break things. They understand things.\nThe best systems are the ones that run so smooth you forget\nthey are there. GhostNet is like that. Built right. Maintained\nwith care. This is the work of true craftsmanship.",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-007",
+    "author": "NostalgiaPoster",
+    "timestamp": "2006-07-04T16:45:00",
+    "subject": "Remember when internet was new?",
+    "body": "I remember thinking this would never end. That networks would\ntake over the world. And they did, but not like this. Not with\nsoul. I miss the BBS days. When everything felt like a club.\nGuess I am just getting old.",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-008",
+    "author": "Prankster",
+    "timestamp": "1999-04-01T12:00:00",
+    "subject": "BREAKING: GhostNet moving to Internet!",
+    "body": "April Fools everyone! But seriously, I heard a rumor that the\nboard might go online. Can you imagine? No modem needed. Direct\nconnection. It would be amazing and terrible at the same time.\nI hope it never happens. This place is perfect as is.",
+    "boardName": "Humor",
+    "haunting": false
+  },
+  {
+    "id": "humor-009",
+    "author": "SysopGhost",
+    "timestamp": "2002-10-31T20:30:00",
+    "subject": "Spooky season",
+    "body": "They say if you stay logged in past midnight on Halloween,\nyou might see posts from users who have never logged off.\nFunny thing is, I believe it. This place has always had a\nbit of magic to it. Stay weird, friends.",
+    "boardName": "Humor",
+    "haunting": false
+  }
+]

@@ -1,0 +1,4 @@
+Two tests in src/boards/board-manager.test.ts fail after the seed content change (docs/kiro-evidence/npm-test-after-15.txt):
+1. "should have correct number of seed posts per board" still expects 4 posts; boards now load 8 / 9 / 10 posts from src/content/posts/*.json. Assert 6 to 10 posts per board instead.
+2. "should update haunting post segments" returns false: the haunted LastOperator post probably got a new id or lost its `haunting: true` flag when it moved to free.json. Make the haunted post in free.json keep the id and flag the haunting manager expects, so the test passes without weakening it.
+No shell commands. Minimal edits.

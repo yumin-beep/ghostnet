@@ -46,7 +46,7 @@ export class Command_Router {
         return { type: 'unknown', full: String(input) };
       }
 
-      // Convert to string safely
+      // Convert to string safely (preserve original casing)
       const str = String(input).trim();
 
       // Empty input
@@ -56,18 +56,18 @@ export class Command_Router {
 
       const upper = str.toUpperCase();
 
-      // 'go <keyword>' command
+      // 'go <keyword>' command (case-insensitive matching, but preserve original)
       const goMatch = upper.match(/^GO\s+(\w+)$/);
       if (goMatch) {
         return { type: 'go', keyword: goMatch[1], full: input as string };
       }
 
       // Single digit 1-9 (menu selection)
-      if (/^[1-9]$/.test(upper)) {
-        return { type: 'digit', digit: parseInt(upper, 10), full: input as string };
+      if (/^[1-9]$/.test(str)) {
+        return { type: 'digit', digit: parseInt(str, 10), full: input as string };
       }
 
-      // Navigation: p, t, h
+      // Navigation: p, t, h (case-insensitive)
       if (upper === 'P') {
         return { type: 'nav', code: 'p', full: input as string };
       }

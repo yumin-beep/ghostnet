@@ -43,9 +43,9 @@ describe("Board Models", () => {
   it("should have correct number of seed posts per board", () => {
     const manager = new Board_Manager()
 
-    expect(manager.getPostsFromBoard("Free")).toHaveLength(4)
-    expect(manager.getPostsFromBoard("Humor")).toHaveLength(4)
-    expect(manager.getPostsFromBoard("Game Club")).toHaveLength(4)
+    expect(manager.getPostsFromBoard("Free")).toHaveLength(8)
+    expect(manager.getPostsFromBoard("Humor")).toHaveLength(9)
+    expect(manager.getPostsFromBoard("Game Club")).toHaveLength(10)
   })
 
   it("should identify haunting post on Free board", () => {

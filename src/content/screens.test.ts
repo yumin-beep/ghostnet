@@ -11,6 +11,9 @@ import { describe, it, expect } from 'vitest';
 import { getConnectScreen, getLogoffScreen, getHelpScreen } from './screens';
 import { getMainMenuANSI } from './main-menu';
 import { validateScreen, stripANSI } from './box-helper';
+import freePosts from './posts/free.json';
+import humorPosts from './posts/humor.json';
+import gameClubPosts from './posts/game-club.json';
 
 describe('Screen Validation', () => {
   // Helper function to get all exported screens
@@ -81,18 +84,18 @@ describe('Screen Validation', () => {
     it('should ensure help screen contains expected content', () => {
       const screen = getHelpScreen();
       expect(screen).toContain('HELP');
-      expect(screen).toContain('Select menu option');
       expect(screen).toContain('GhostNet');
     });
 
     it('should ensure main menu contains expected content', () => {
       const screen = getMainMenuANSI();
-      expect(screen).toContain('Welcome to GhostNet');
-      expect(screen).toContain('Read Posts');
-      expect(screen).toContain('Write Post');
-      expect(screen).toContain('Chat');
-      expect(screen).toContain('Door Game');
-      expect(screen).toContain('Hall of Fame');
+      expect(screen).toContain('GhostNet');
+      expect(screen).toContain('Free Board');
+      expect(screen).toContain('Humor Board');
+      expect(screen).toContain('Game Club');
+      expect(screen).toContain('Chat Room');
+      expect(screen).toContain('Door Games');
+      expect(screen).toContain('Mail');
     });
   });
 
@@ -127,7 +130,7 @@ describe('Screen Validation', () => {
 
       // Should contain recognizable text
       expect(stripped).toContain('GhostNet');
-      expect(stripped).toMatch(/MAIN MENU/i);
+      expect(stripped).toContain('Free Board');
     });
   });
 
@@ -212,4 +215,55 @@ describe('Screen Validation', () => {
       }
     });
   });
+
+  describe('Seed Posts Validation', () => {
+    const allPosts = [...freePosts, ...humorPosts, ...gameClubPosts];
+
+    it('should ensure all seed post lines fit within 80 columns', () => {
+      for (const post of allPosts) {
+        const lines = post.body.split('\n');
+        for (let i = 0; i < lines.length; i++) {
+          const lineLength = lines[i].length;
+          expect(
+            lineLength,
+            `Post "${post.id}" line ${i + 1} exceeds 80 columns: "${lines[i]}" (${lineLength} chars)`
+          ).toBeLessThanOrEqual(80);
+        }
+      }
+    });
+
+    it('should ensure all seed posts have dates between 1994 and 2007', () => {
+      for (const post of allPosts) {
+        const date = new Date(post.timestamp);
+        const year = date.getFullYear();
+        expect(
+          year,
+          `Post "${post.id}" has year ${year}, expected 1994-2007`
+        ).toBeGreaterThanOrEqual(1994);
+        expect(
+          year,
+          `Post "${post.id}" has year ${year}, expected 1994-2007`
+        ).toBeLessThanOrEqual(2007);
+      }
+    });
+
+    it('should ensure all seed posts have valid structure', () => {
+      for (const post of allPosts) {
+        expect(post.id).toBeDefined();
+        expect(post.author).toBeDefined();
+        expect(post.timestamp).toBeDefined();
+        expect(post.subject).toBeDefined();
+        expect(post.body).toBeDefined();
+        expect(post.boardName).toBeDefined();
+        expect(['Free', 'Humor', 'Game Club']).toContain(post.boardName);
+      }
+    });
+
+    it('should ensure board posts are distributed correctly', () => {
+      expect(freePosts.length).toBeGreaterThanOrEqual(6);
+      expect(humorPosts.length).toBeGreaterThanOrEqual(6);
+      expect(gameClubPosts.length).toBeGreaterThanOrEqual(6);
+    });
+  });
 });
+

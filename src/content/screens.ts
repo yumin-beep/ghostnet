@@ -49,12 +49,12 @@ export function getLogoffScreen(): string {
  */
 export function getHelpScreen(): string {
   const lines = [
-    '  [1-5] Select menu option                                                      ',
+    '  [1-8] Select menu option                                                      ',
     '  [H]   This help                                                               ',
     '  [T]   Return to main menu (Top)                                              ',
     '  [P]   Previous screen                                                        ',
     '  [X]   Logoff (same as [bye])                                                  ',
-    '  [GO <name>] Visit a board (e.g., \'go free\', \'go humor\', \'go chat\')       ',
+    '  [GO <name>] Visit a board (e.g., \'go free\', \'go humor\', \'go game\')      ',
     '',
     '  Welcome to GhostNet. The network is preserved as it was the night             ',
     '  it shut down. Someone never logged off. The last post grows each             ',
