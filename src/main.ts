@@ -23,6 +23,17 @@ import { Chat_Engine } from './chat/chat-engine';
 import { Session_Context_Manager } from './chat/chat-models';
 import { Door_Game } from './door/door-game';
 import { renderGamePlayScreen, renderEndingScreen, renderHallOfFameScreen } from './door/door-screen';
+import {
+  getAppMode,
+  shouldExitChat,
+  shouldExitDoor,
+  shouldExitBoardList,
+  isBoardPostDigit,
+  getBoardPostNumber,
+  shouldReturnToBoard,
+  AppMode,
+  ScreenContext,
+} from './shell/routing-decisions';
 
 interface CharCell {
   char: string;
@@ -40,35 +51,6 @@ interface RenderedRun {
   reverse: boolean;
 }
 
-/**
- * App Mode: tracks the current input mode
- * - 'command': normal command router mode
- * - 'chat': in chat room, text goes to Chat_Engine
- * - 'post': writing a post, text accumulates in buffer
- * - 'door': playing the door game, digits are actions
- */
-type AppMode = 'command' | 'chat' | 'post' | 'door';
-
-/**
- * Pure function to determine app mode based on context.
- * No DOM calls; pure decision logic for testability.
- */
-function getAppMode(
-  currentMode: AppMode,
-  screenContext: 'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'door_game' | 'other'
-): AppMode {
-  if (screenContext === 'chat_room') {
-    return 'chat';
-  }
-  if (screenContext === 'writing_post') {
-    return 'post';
-  }
-  if (screenContext === 'door_game') {
-    return 'door';
-  }
-  return 'command';
-}
-
 class GhostNetApp {
   private grid: Terminal_Grid;
   private parser: SGR_Parser;
@@ -78,6 +60,7 @@ class GhostNetApp {
   private chatEngine: Chat_Engine | null = null;
   private doorGame: Door_Game | null = null;
   private sessionContext = Session_Context_Manager.createContext();
+  private currentBoardName: string | null = null;
 
   private terminalElement: HTMLElement;
   private plainModeElement: HTMLElement;
@@ -89,8 +72,9 @@ class GhostNetApp {
   private commandLine: string = '';
   private handshakeSkipped: boolean = false;
   private appMode: AppMode = 'command';
-  private screenContext: 'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'door_game' | 'other' = 'other';
+  private screenContext: ScreenContext = 'other';
   private postBuffer: string = '';  // Accumulates text in post-writing mode
+  private isViewingPost: boolean = false;  // Track if we're viewing a post
 
   constructor() {
     this.grid = new Terminal_Grid();
@@ -281,19 +265,50 @@ class GhostNetApp {
    */
   private async startDialIn(): Promise<void> {
     const lines = await this.handshake.start();
-    let content = '';
-
-    for (const line of lines) {
-      content += line + '\n';
+    
+    // Display each line one by one with throttling based on baud rate
+    const throttleMs = this.getBaudRateThrottle();
+    
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      
+      // Add the line to the display
+      this.grid.clear();
+      
+      let displayContent = '';
+      for (let j = 0; j <= i; j++) {
+        displayContent += lines[j] + (j < i ? '\n' : '');
+      }
+      
+      this.displayScreen(displayContent);
+      
+      // Wait before showing next line (except the last)
+      if (i < lines.length - 1) {
+        await new Promise((resolve) => setTimeout(resolve, throttleMs));
+      }
     }
 
-    this.displayScreen(content);
+    // After handshake completes, show main menu
+    this.isConnected = true;
+    this.showMainMenu();
+  }
 
-    // After handshake, show main menu
-    setTimeout(() => {
-      this.isConnected = true;
-      this.showMainMenu();
-    }, 500);
+  /**
+   * Get throttle delay in milliseconds based on current baud rate
+   */
+  private getBaudRateThrottle(): number {
+    switch (this.currentBaudRate) {
+      case '2400':
+        return 400; // Slow
+      case '9600':
+        return 200; // Medium
+      case '14400':
+        return 150; // Fast (default)
+      case 'unlimited':
+        return 0; // No throttle
+      default:
+        return 150;
+    }
   }
 
   /**
@@ -421,41 +436,44 @@ class GhostNetApp {
    */
   private submitCommand(): void {
     if (this.appMode === 'chat') {
-      // In chat mode, send the message to chat engine
+      // In chat mode, check for exit commands first
       const msg = this.commandLine.trim();
-      this.commandLine = '';
       
-      if (msg === 'X' || msg === 'BYE' || msg === '/Q') {
-        // Exit chat mode
+      if (shouldExitChat(msg)) {
+        // Exit chat - go back to main menu
         this.appMode = 'command';
-        this.screenContext = 'other';
+        this.screenContext = 'main_menu';
+        this.chatEngine = null;
+        this.commandLine = '';
         this.showMainMenu();
-      } else if (msg.length > 0) {
-        // Send message to chat
-        if (this.chatEngine) {
-          this.chatEngine.addUserMessage(msg);
-          // Re-render chat room with new messages
-          this.displayScreen(this.getChatRoomOutput());
-        }
+        return;
+      }
+      
+      // Not an exit command, send message to chat
+      this.commandLine = '';
+      if (msg.length > 0 && this.chatEngine) {
+        this.chatEngine.addUserMessage(msg);
+        // Re-render chat room with new messages
+        this.displayScreen(this.getChatRoomOutput());
       }
       return;
     }
 
     if (this.appMode === 'door') {
       // In door game mode, handle game actions
-      const input = this.commandLine.trim().toLowerCase();
+      const input = this.commandLine.trim();
       this.commandLine = '';
 
-      if (input === 'x') {
-        // Exit door game
+      if (shouldExitDoor(input)) {
+        // Exit door game back to main menu
         this.appMode = 'command';
-        this.screenContext = 'other';
+        this.screenContext = 'main_menu';
         this.doorGame = null;
         this.showMainMenu();
         return;
       }
 
-      if (input === 'h') {
+      if (input.toLowerCase() === 'h') {
         // Show hall of fame
         if (this.doorGame) {
           const hof = this.doorGame.getHallOfFame();
@@ -492,15 +510,64 @@ class GhostNetApp {
       return;
     }
 
+    if (this.appMode === 'board_list') {
+      // In board list mode, check for digit post selection or navigation
+      const input = this.commandLine.trim();
+      this.commandLine = '';
+
+      if (shouldExitBoardList(input)) {
+        // Go to main menu
+        this.appMode = 'command';
+        this.screenContext = 'main_menu';
+        this.showMainMenu();
+        return;
+      }
+
+      if (input.toLowerCase() === 'p') {
+        // Go back to main menu (previous)
+        this.appMode = 'command';
+        this.screenContext = 'main_menu';
+        this.showMainMenu();
+        return;
+      }
+
+      if (isBoardPostDigit(input)) {
+        // Open the post
+        const postNum = getBoardPostNumber(input);
+        if (postNum !== null) {
+          this.handleOpenBoardPost(postNum);
+        }
+        return;
+      }
+
+      if (input.toLowerCase() === 'w') {
+        // Write a new post (not fully implemented)
+        this.appMode = 'post';
+        this.screenContext = 'writing_post';
+        this.postBuffer = '';
+        this.displayScreen(this.getWritePostScreen());
+        return;
+      }
+
+      if (input.toLowerCase() === 'h') {
+        // Show help
+        this.displayScreen(getHelpScreen());
+        return;
+      }
+
+      // Invalid input in board list, stay on board list
+      return;
+    }
+
     if (this.appMode === 'post') {
       // In post-writing mode, accumulate text or handle commands
       const line = this.commandLine.trim();
       this.commandLine = '';
 
-      if (line === 'X' || line === 'T') {
-        // Exit post mode
+      if (line.toLowerCase() === 'x' || line.toLowerCase() === 't') {
+        // Exit post mode without saving
         this.appMode = 'command';
-        this.screenContext = 'other';
+        this.screenContext = 'main_menu';
         this.postBuffer = '';
         this.showMainMenu();
       } else if (line === '/S') {
@@ -538,6 +605,32 @@ class GhostNetApp {
    * Route command to handler
    */
   private routeCommand(cmd: string): string {
+    // Handle post view navigation
+    if (this.isViewingPost) {
+      if (cmd === 'p' || cmd === 'previous') {
+        this.isViewingPost = false;
+        // Return to board list if we have a current board
+        if (this.currentBoardName) {
+          this.appMode = 'board_list';
+          this.screenContext = 'board_list';
+          const posts = this.boardManager.getPostsFromBoard(this.currentBoardName);
+          return this.renderBoardList(this.currentBoardName, posts);
+        } else {
+          // No board, go to main menu
+          this.appMode = 'command';
+          this.screenContext = 'main_menu';
+          return getMainMenuANSI(this.currentBaudRate);
+        }
+      } else if (cmd === 't' || cmd === 'top') {
+        this.isViewingPost = false;
+        this.appMode = 'command';
+        this.screenContext = 'main_menu';
+        return getMainMenuANSI(this.currentBaudRate);
+      }
+      // Other commands while viewing post are ignored (or we could show help)
+      return '';
+    }
+
     if (cmd === 'h' || cmd === 'help') {
       this.appMode = 'command';
       this.screenContext = 'other';
@@ -555,7 +648,6 @@ class GhostNetApp {
       this.screenContext = 'main_menu';
       return getMainMenuANSI(this.currentBaudRate);
     } else if (/^[1-8]$/.test(cmd)) {
-      this.appMode = 'command';
       return this.handleMenuSelection(parseInt(cmd, 10));
     } else if (cmd.startsWith('go ')) {
       const board = cmd.slice(3).trim();
@@ -581,20 +673,25 @@ class GhostNetApp {
         this.screenContext = 'board_list';
         return this.handleGo('game');
       case 4:
+        this.appMode = 'command';
         this.screenContext = 'other';
         return this.getNoticesScreen();
       case 5:
         return this.handleChat();
       case 6:
+        this.appMode = 'command';
         this.screenContext = 'other';
         return this.getDoorGamesScreen();
       case 7:
+        this.appMode = 'command';
         this.screenContext = 'other';
         return this.getMailScreen();
       case 8:
+        this.appMode = 'command';
         this.screenContext = 'other';
         return this.handleHelp();
       default:
+        this.appMode = 'command';
         this.screenContext = 'other';
         return `\x1b[44m\x1b[37mInvalid selection. Try 'h' for help.`;
     }
@@ -609,17 +706,23 @@ class GhostNetApp {
     if (lower === 'free' || lower === 'boards') {
       Session_Context_Manager.recordBoardVisit(this.sessionContext, 'Free');
       const posts = this.boardManager.getPostsFromBoard('Free');
+      this.appMode = 'board_list';
       this.screenContext = 'board_list';
+      this.currentBoardName = 'Free';
       return this.renderBoardList('Free', posts);
     } else if (lower === 'humor') {
       Session_Context_Manager.recordBoardVisit(this.sessionContext, 'Humor');
       const posts = this.boardManager.getPostsFromBoard('Humor');
+      this.appMode = 'board_list';
       this.screenContext = 'board_list';
+      this.currentBoardName = 'Humor';
       return this.renderBoardList('Humor', posts);
     } else if (lower === 'game' || lower === 'game club') {
       Session_Context_Manager.recordBoardVisit(this.sessionContext, 'Game Club');
       const posts = this.boardManager.getPostsFromBoard('Game Club');
+      this.appMode = 'board_list';
       this.screenContext = 'board_list';
+      this.currentBoardName = 'Game Club';
       return this.renderBoardList('Game Club', posts);
     } else if (lower === 'chat') {
       return this.handleChat();
@@ -638,10 +741,11 @@ class GhostNetApp {
       if (this.doorGame) {
         hof = this.doorGame.getHallOfFame();
       }
-      this.screenContext = 'other';
       this.appMode = 'command';
+      this.screenContext = 'other';
       return renderHallOfFameScreen(hof);
     } else {
+      this.appMode = 'command';
       this.screenContext = 'other';
       return `\x1b[44m\x1b[37mBoard 'go ${board}' not found. Try 'go free', 'go humor', 'go game', 'go chat'.`;
     }
@@ -669,6 +773,40 @@ class GhostNetApp {
       output += `\n[1-${Math.min(posts.length, 9)}] Read post  [P] Previous  [W] Write post`;
     }
 
+    return output;
+  }
+
+  /**
+   * Handle opening a post from board list
+   */
+  private handleOpenBoardPost(postNum: number): void {
+    const board = this.boardManager.getCurrentBoard();
+    if (!board || postNum < 1 || postNum > board.posts.length) {
+      return;
+    }
+
+    const post = board.posts[postNum - 1];
+    this.appMode = 'command';
+    this.screenContext = 'other';
+    this.isViewingPost = true;
+    
+    // Display the post
+    let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[${post.subject}]\x1b[0m\x1b[44m\x1b[37m\n`;
+    output += `\x1b[1mBy: ${post.author}\x1b[0m\x1b[44m\x1b[37m\n\n`;
+    output += post.content + '\n\n';
+    output += `[P] Back to board  [T] Top menu`;
+    
+    this.displayScreen(output);
+  }
+
+  /**
+   * Get write post screen
+   */
+  private getWritePostScreen(): string {
+    let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[Write Post]\x1b[0m\x1b[44m\x1b[37m\n\n`;
+    output += `Enter your message. Press [X] or [T] to cancel.\n\n`;
+    output += this.postBuffer ? this.postBuffer + '\n' : '';
+    output += `\n[X] Cancel  [T] Cancel`;
     return output;
   }
 

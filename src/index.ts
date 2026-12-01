@@ -4,6 +4,16 @@
 export { Terminal_Grid } from './terminal/grid';
 export { SGR_Parser } from './terminal/parser';
 export { Command_Router } from './shell/router';
+export {
+  getAppMode,
+  shouldExitChat,
+  shouldExitDoor,
+  shouldExitBoardList,
+  isBoardPostDigit,
+  getBoardPostNumber,
+  shouldReturnToBoard,
+} from './shell/routing-decisions';
+export type { AppMode, ScreenContext } from './shell/routing-decisions';
 export { Audio_Synthesizer } from './audio/synthesizer';
 
 // Door Game exports
