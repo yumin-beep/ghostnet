@@ -21,6 +21,7 @@ import { Haunting_Post_Manager } from './boards/haunting-post';
 import { Ghost_Reply_Generator } from './boards/ghost-reply';
 import { Chat_Engine } from './chat/chat-engine';
 import { Session_Context_Manager } from './chat/chat-models';
+import { Ghost_Post } from './boards/board-models';
 import { Door_Game } from './door/door-game';
 import { renderGamePlayScreen, renderEndingScreen, renderHallOfFameScreen } from './door/door-screen';
 import {
@@ -780,22 +781,40 @@ class GhostNetApp {
    * Handle opening a post from board list
    */
   private handleOpenBoardPost(postNum: number): void {
-    const board = this.boardManager.getCurrentBoard();
-    if (!board || postNum < 1 || postNum > board.posts.length) {
+    // Look up post using board name and post number
+    if (!this.currentBoardName) {
       return;
     }
 
-    const post = board.posts[postNum - 1];
+    const posts = this.boardManager.getPostsFromBoard(this.currentBoardName);
+    if (postNum < 1 || postNum > posts.length) {
+      return;
+    }
+
+    let post = posts[postNum - 1];
     this.appMode = 'command';
     this.screenContext = 'other';
     this.isViewingPost = true;
-    
+
+    // Handle haunting post: grow by one segment and persist
+    if (post.haunting && post.id === 'free-haunting-2007') {
+      const ghostPost = post as Ghost_Post;
+      const { post: updatedPost, updated } = Haunting_Post_Manager.checkAndAppendSegment(ghostPost);
+      if (updated) {
+        Haunting_Post_Manager.persistHauntingPost(updatedPost);
+        post = updatedPost;
+      }
+    }
+
+    // Record post read in session context for sysop conversation
+    Session_Context_Manager.recordPostRead(this.sessionContext, post.subject);
+
     // Display the post
     let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[${post.subject}]\x1b[0m\x1b[44m\x1b[37m\n`;
     output += `\x1b[1mBy: ${post.author}\x1b[0m\x1b[44m\x1b[37m\n\n`;
-    output += post.content + '\n\n';
+    output += post.body + '\n\n';
     output += `[P] Back to board  [T] Top menu`;
-    
+
     this.displayScreen(output);
   }
 

@@ -1,191 +1,205 @@
 /**
- * Tests for app mode routing logic
- *
- * Tests the pure function getAppMode which determines the current input mode
- * based on screen context. This is extracted from the GhostNetApp class
- * to be testable without DOM interactions.
+ * Tests for main app logic
+ * Focus on post opening and haunting post growth
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from "vitest"
+import { Board_Manager } from "./boards/board-manager"
+import { Haunting_Post_Manager } from "./boards/haunting-post"
+import { Session_Context_Manager } from "./chat/chat-models"
+import { clearPersistedPosts, clearHauntingState } from "./boards/post-storage"
 
-type AppMode = 'command' | 'chat' | 'post';
+beforeEach(() => {
+  clearPersistedPosts()
+  clearHauntingState()
+})
 
-/**
- * Pure function to determine app mode based on context.
- * This determines where user input should be routed.
- */
-function getAppMode(
-  currentMode: AppMode,
-  screenContext: 'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'other'
-): AppMode {
-  if (screenContext === 'chat_room') {
-    return 'chat';
-  }
-  if (screenContext === 'writing_post') {
-    return 'post';
-  }
-  return 'command';
-}
+afterEach(() => {
+  clearPersistedPosts()
+  clearHauntingState()
+})
 
-describe('App Mode Routing (Pure Function)', () => {
-  /**
-   * Test: Chat room context switches to chat mode
-   * When user is on the chat room screen, input goes to chat.
-   */
-  it('routes to chat mode when screenContext is chat_room', () => {
-    const mode = getAppMode('command', 'chat_room');
-    expect(mode).toBe('chat');
-  });
-
-  /**
-   * Test: Post writing context switches to post mode
-   * When user is writing a new post, input accumulates in post buffer.
-   */
-  it('routes to post mode when screenContext is writing_post', () => {
-    const mode = getAppMode('command', 'writing_post');
-    expect(mode).toBe('post');
-  });
-
-  /**
-   * Test: Main menu context is command mode
-   * User can enter commands like '1', 'go boards', 'h' etc.
-   */
-  it('routes to command mode when screenContext is main_menu', () => {
-    const mode = getAppMode('command', 'main_menu');
-    expect(mode).toBe('command');
-  });
-
-  /**
-   * Test: Board list context is command mode
-   * User can navigate boards, read posts, write new posts.
-   */
-  it('routes to command mode when screenContext is board_list', () => {
-    const mode = getAppMode('command', 'board_list');
-    expect(mode).toBe('command');
-  });
-
-  /**
-   * Test: Other contexts default to command mode
-   * Any screen not explicitly mapped defaults to command mode.
-   */
-  it('routes to command mode when screenContext is other', () => {
-    const mode = getAppMode('chat', 'other');
-    expect(mode).toBe('command');
-  });
-
-  /**
-   * Test: Mode transitions from chat to command
-   * Exiting chat room should allow mode to transition back to command.
-   */
-  it('allows mode transition from chat to command', () => {
-    let mode: AppMode = 'chat';
-    expect(mode).toBe('chat');
+describe("Post Lookup by Board Name and Number", () => {
+  it("should look up a post by board name and post number", () => {
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Free")
     
-    // Exit chat by updating screen context
-    mode = getAppMode(mode, 'main_menu');
-    expect(mode).toBe('command');
-  });
+    // Should have posts
+    expect(posts.length).toBeGreaterThan(0)
+    
+    // Post number 1 should be the first post
+    const post = posts[0]
+    expect(post).toBeDefined()
+    expect(post.boardName).toBe("Free")
+  })
 
-  /**
-   * Test: Mode transitions from post to command
-   * Submitting or canceling post writing should transition back to command.
-   */
-  it('allows mode transition from post to command', () => {
-    let mode: AppMode = 'post';
-    expect(mode).toBe('post');
+  it("should return correct post at specific index", () => {
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Humor")
     
-    // Exit post by updating screen context
-    mode = getAppMode(mode, 'other');
-    expect(mode).toBe('command');
-  });
+    expect(posts.length).toBeGreaterThan(2)
+    
+    // Index 2 (post number 3)
+    const post = posts[2]
+    expect(post.boardName).toBe("Humor")
+  })
 
-  /**
-   * Test: Chat mode is sticky across interactions in chat_room
-   * As long as screenContext is chat_room, we stay in chat mode.
-   */
-  it('stays in chat mode while screenContext is chat_room', () => {
-    let mode: AppMode = 'command';
+  it("should handle post number validation", () => {
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Game Club")
     
-    // Switch to chat
-    mode = getAppMode(mode, 'chat_room');
-    expect(mode).toBe('chat');
+    // Valid range
+    expect(posts.length).toBeGreaterThanOrEqual(1)
     
-    // Check multiple times - should remain in chat
-    for (let i = 0; i < 5; i++) {
-      mode = getAppMode(mode, 'chat_room');
-      expect(mode).toBe('chat');
+    // Post number 1 is valid (index 0)
+    expect(posts[0]).toBeDefined()
+    
+    // Post number at length is valid (index length-1)
+    expect(posts[posts.length - 1]).toBeDefined()
+    
+    // Post number 0 would be invalid (index -1)
+    // Post number length+1 would be invalid
+  })
+
+  it("should use post.body not post.content", () => {
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Free")
+    
+    const post = posts[0]
+    
+    // Post model uses 'body'
+    expect(post).toHaveProperty("body")
+    expect(typeof post.body).toBe("string")
+    
+    // Should not have 'content' property
+    expect((post as any).content).toBeUndefined()
+  })
+})
+
+describe("Haunting Post Growth on Read", () => {
+  it("should identify haunting post on Free board", () => {
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Free")
+    
+    const hauntingPost = posts.find(p => p.haunting && p.id === "free-haunting-2007")
+    expect(hauntingPost).toBeDefined()
+    expect(hauntingPost?.author).toBe("LastOperator")
+  })
+
+  it("should start with one segment revealed", () => {
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Free")
+    
+    const hauntingPost = posts.find(p => p.haunting && p.id === "free-haunting-2007")
+    expect(hauntingPost?.segments_revealed).toBe(1)
+  })
+
+  it("should grow haunting post by one segment on first read", () => {
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Free")
+    
+    const post = posts.find(p => p.haunting && p.id === "free-haunting-2007")
+    expect(post).toBeDefined()
+    
+    const initialBody = post!.body
+    const initialSegments = post!.segments_revealed || 1
+    
+    // Simulate reading the post: check and append segment
+    const { post: updatedPost, updated } = Haunting_Post_Manager.checkAndAppendSegment(post as any)
+    
+    expect(updated).toBe(true)
+    expect(updatedPost.segments_revealed).toBe(initialSegments + 1)
+    expect(updatedPost.body.length).toBeGreaterThan(initialBody.length)
+  })
+
+  it("should persist haunting post growth", () => {
+    clearHauntingState()
+    
+    const manager = new Board_Manager()
+    const posts = manager.getPostsFromBoard("Free")
+    const post = posts.find(p => p.haunting && p.id === "free-haunting-2007")
+    
+    expect(post).toBeDefined()
+    
+    // Grow and persist
+    const { post: updatedPost, updated } = Haunting_Post_Manager.checkAndAppendSegment(post as any)
+    expect(updated).toBe(true)
+    
+    Haunting_Post_Manager.persistHauntingPost(updatedPost as any)
+    
+    // Load again and verify persistence
+    const loadedPost = Haunting_Post_Manager.loadHauntingPost()
+    expect(loadedPost.segments_revealed).toBe(updatedPost.segments_revealed)
+    expect(loadedPost.body).toBe(updatedPost.body)
+  })
+
+  it("should stop growing after all segments revealed", () => {
+    // Load initial post
+    let post = Haunting_Post_Manager.loadHauntingPost()
+    
+    // Grow through all segments
+    const totalSegments = Haunting_Post_Manager.getTotalSegments()
+    for (let i = 0; i < totalSegments; i++) {
+      const result = Haunting_Post_Manager.checkAndAppendSegment(post)
+      post = result.post
     }
-  });
-
-  /**
-   * Test: Input source determination for chat mode
-   * In chat mode, text input (not commands) should go to chat engine.
-   * Commands like 'x', '/q', 'bye' should exit chat.
-   */
-  it('identifies chat mode input vs exit commands', () => {
-    const mode = getAppMode('command', 'chat_room');
-    expect(mode).toBe('chat');
     
-    // Not testing chat engine behavior here, just mode detection
-    // The main app would then decide: is input text or a command?
-  });
-
-  /**
-   * Test: Input source determination for post mode
-   * In post mode, each line of text accumulates in post buffer.
-   * Commands like 'x', 't', '/s' have special meaning.
-   */
-  it('identifies post mode text accumulation', () => {
-    const mode = getAppMode('command', 'writing_post');
-    expect(mode).toBe('post');
+    expect(post.segments_revealed).toBe(totalSegments)
     
-    // Not testing post buffer behavior here, just mode detection
-  });
+    // Try to grow beyond max
+    const { post: beyondPost, updated: beyondUpdated } = Haunting_Post_Manager.checkAndAppendSegment(post)
+    expect(beyondUpdated).toBe(false)
+    expect(beyondPost.segments_revealed).toBe(totalSegments)
+  })
+})
 
-  /**
-   * Test: All valid screen contexts are handled
-   * No context should produce an unexpected result.
-   */
-  it('handles all valid screen contexts without throwing', () => {
-    const contexts: Array<'main_menu' | 'chat_room' | 'writing_post' | 'board_list' | 'other'> = [
-      'main_menu',
-      'chat_room',
-      'writing_post',
-      'board_list',
-      'other',
-    ];
+describe("Session Context - Post Tracking", () => {
+  it("should record posts read in session context", () => {
+    const ctx = Session_Context_Manager.createContext()
+    
+    expect(ctx.posts_read).toEqual([])
+    
+    Session_Context_Manager.recordPostRead(ctx, "The Last Log Entry")
+    expect(ctx.posts_read).toContain("The Last Log Entry")
+  })
 
-    for (const context of contexts) {
-      expect(() => {
-        getAppMode('command', context);
-      }).not.toThrow();
+  it("should not duplicate post subjects in context", () => {
+    const ctx = Session_Context_Manager.createContext()
+    
+    Session_Context_Manager.recordPostRead(ctx, "Post 1")
+    Session_Context_Manager.recordPostRead(ctx, "Post 1")
+    
+    expect(ctx.posts_read).toHaveLength(1)
+    expect(ctx.posts_read[0]).toBe("Post 1")
+  })
+
+  it("should track multiple posts read", () => {
+    const ctx = Session_Context_Manager.createContext()
+    
+    Session_Context_Manager.recordPostRead(ctx, "First Post")
+    Session_Context_Manager.recordPostRead(ctx, "Second Post")
+    Session_Context_Manager.recordPostRead(ctx, "Third Post")
+    
+    expect(ctx.posts_read).toHaveLength(3)
+    expect(ctx.posts_read).toContain("First Post")
+    expect(ctx.posts_read).toContain("Second Post")
+    expect(ctx.posts_read).toContain("Third Post")
+  })
+})
+
+describe("80-Column Validation for Haunting Post Body", () => {
+  it("should have all haunting segments within 80 columns", () => {
+    let post = Haunting_Post_Manager.loadHauntingPost()
+    
+    // Grow to max segments
+    const totalSegments = Haunting_Post_Manager.getTotalSegments()
+    for (let i = 0; i < totalSegments; i++) {
+      const result = Haunting_Post_Manager.checkAndAppendSegment(post)
+      post = result.post
     }
-  });
-
-  /**
-   * Test: Mode determination is deterministic
-   * Same input always produces same output.
-   */
-  it('produces deterministic results', () => {
-    const result1 = getAppMode('command', 'chat_room');
-    const result2 = getAppMode('command', 'chat_room');
-    const result3 = getAppMode('post', 'chat_room');
     
-    expect(result1).toBe(result2);
-    expect(result1).toBe(result3); // Current mode is ignored; screen context is authoritative
-  });
-
-  /**
-   * Test: Screen context takes precedence over current mode
-   * Even if currentMode is 'chat', if screenContext is not 'chat_room', exit chat.
-   */
-  it('gives precedence to screenContext over currentMode', () => {
-    // Even in chat mode, if screen changes to main_menu, we exit chat
-    const mode = getAppMode('chat', 'main_menu');
-    expect(mode).toBe('command');
-
-    // Even in post mode, if screen changes to board_list, we exit post
-    const mode2 = getAppMode('post', 'board_list');
-    expect(mode2).toBe('command');
-  });
-});
+    // Validate all lines are within 80 columns
+    const isValid = Haunting_Post_Manager.validateWidth(post as any)
+    expect(isValid).toBe(true)
+  })
+})

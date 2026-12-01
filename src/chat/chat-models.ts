@@ -33,6 +33,7 @@ export interface Ghost_User {
  */
 export interface Session_Context {
   boards_visited: string[]; // Board names (e.g., "Free", "Humor", "Game Club")
+  posts_read: string[]; // Post subjects that were read
   game_played: boolean; // Did user enter door game?
   game_ending_reached: 'defeat' | 'shutdown' | 'stay' | 'let_them_go' | null;
   created_at: Date; // Session start time
@@ -78,6 +79,7 @@ export class Session_Context_Manager {
   static createContext(): Session_Context {
     return {
       boards_visited: [],
+      posts_read: [],
       game_played: false,
       game_ending_reached: null,
       created_at: new Date(),
@@ -90,6 +92,15 @@ export class Session_Context_Manager {
   static recordBoardVisit(ctx: Session_Context, boardName: string): void {
     if (!ctx.boards_visited.includes(boardName)) {
       ctx.boards_visited.push(boardName);
+    }
+  }
+
+  /**
+   * Record a post read in the session.
+   */
+  static recordPostRead(ctx: Session_Context, postSubject: string): void {
+    if (!ctx.posts_read.includes(postSubject)) {
+      ctx.posts_read.push(postSubject);
     }
   }
 
