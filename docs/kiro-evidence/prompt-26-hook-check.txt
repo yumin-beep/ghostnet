@@ -1,0 +1,1 @@
+In src/content/posts/humor.json, fix any typo you find in one post body (or, if there is none, add one short sentence to the last post body in the same 1990s BBS voice, English only, max 80 columns). Save the file and stop. After saving, report any hook output you saw.
