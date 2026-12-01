@@ -1,0 +1,91 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+ ❯ src/content/screens.test.ts (13 tests | 2 failed) 8ms
+       × should ensure main menu contains expected content 3ms
+       × should preserve printable characters when stripping ANSI codes 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > Screen Content Integrity > should ensure main menu contains expected content
+AssertionError: expected '\u001b[0m\u001b[44m\u001b[37m\u001b[1…' to contain 'Welcome to GhostNet'
+
+- Expected
++ Received
+
+- Welcome to GhostNet
++ [0m[44m[37m[1m[36mGhostNet[0m[0m[44m[37m │ [1mCONNECT 14400 bps[0m[0m[44m[37m │ 1996-10-31 23:58 │ [1mOnline: 3,217 (ghosts: 3,214)[0m[0m[44m[37m
++
++ [36m      ██████  ██   ██  ██████  ███████ ████████ ███    ██ ███████ ████████[0m[0m[44m[37m
++ [36m     ██       ██   ██ ██    ██ ██         ██    ████   ██ ██         ██   [0m[0m[44m[37m
++ [94m     ██   ███ ███████ ██    ██ ███████    ██    ██ ██  ██ █████      ██   [0m[0m[44m[37m
++ [94m     ██    ██ ██   ██ ██    ██      ██    ██    ██  ██ ██ ██         ██   [0m[0m[44m[37m
++ [95m      ██████  ██   ██  ██████  ███████    ██    ██   ████ ███████    ██   [0m[0m[44m[37m
++ [0m[0m[44m[37m                  ── the last user never logged off ──[0m[0m[44m[37m
++ [94m                    Seoul, 1996. Lines open all night.[0m[0m[44m[37m
++
++   [1m[36m1.[0m[0m[44m[37m Free Board          [1m[94m[214 posts][0m[0m[44m[37m     [1m[36m5.[0m[0m[44m[37m Chat Room         [1m[94m[3 inside][0m[0m[44m[37m
++   [1m[36m2.[0m[0m[44m[37m Humor Board         [1m[94m[88 posts][0m[0m[44m[37m      [1m[36m6.[0m[0m[44m[37m Door Games        [1m[94m[1 waiting][0m[0m[44m[37m
++   [1m[36m3.[0m[0m[44m[37m Game Club           [1m[94m[57 posts][0m[0m[44m[37m      [1m[36m7.[0m[0m[44m[37m Mail              [1m[1 unread][0m[0m[44m[37m
++   [1m[36m4.[0m[0m[44m[37m Notices             [1m[NEW 1][0m[0m[44m[37m         [1m[36m8.[0m[0m[44m[37m Help[0m[0m[44m[37m
++
++   [1m[36m[SYSOP][0m[0m[44m[37m Funny. Nobody has logged off tonight.
++
++   [1m[0m[0m[44m[37mType GO <menu>, a number, or X to log off.[0m[0m[44m[37m
+
+ ❯ src/content/screens.test.ts:90:22
+     88|     it('should ensure main menu contains expected content', () => {
+     89|       const screen = getMainMenuANSI();
+     90|       expect(screen).toContain('Welcome to GhostNet');
+       |                      ^
+     91|       expect(screen).toContain('Read Posts');
+     92|       expect(screen).toContain('Write Post');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/content/screens.test.ts > Screen Validation > ANSI Code Handling > should preserve printable characters when stripping ANSI codes
+AssertionError: expected 'GhostNet │ CONNECT 14400 bps │ 1996-1…' to match /MAIN MENU/i
+
+- Expected:
+/MAIN MENU/i
+
++ Received:
+"GhostNet │ CONNECT 14400 bps │ 1996-10-31 23:58 │ Online: 3,217 (ghosts: 3,214)
+
+      ██████  ██   ██  ██████  ███████ ████████ ███    ██ ███████ ████████
+     ██       ██   ██ ██    ██ ██         ██    ████   ██ ██         ██   
+     ██   ███ ███████ ██    ██ ███████    ██    ██ ██  ██ █████      ██   
+     ██    ██ ██   ██ ██    ██      ██    ██    ██  ██ ██ ██         ██   
+      ██████  ██   ██  ██████  ███████    ██    ██   ████ ███████    ██   
+                  ── the last user never logged off ──
+                    Seoul, 1996. Lines open all night.
+
+  1. Free Board          [214 posts]     5. Chat Room         [3 inside]
+  2. Humor Board         [88 posts]      6. Door Games        [1 waiting]
+  3. Game Club           [57 posts]      7. Mail              [1 unread]
+  4. Notices             [NEW 1]         8. Help
+
+  [SYSOP] Funny. Nobody has logged off tonight.
+
+  Type GO <menu>, a number, or X to log off."
+
+ ❯ src/content/screens.test.ts:130:24
+    128|       // Should contain recognizable text
+    129|       expect(stripped).toContain('GhostNet');
+    130|       expect(stripped).toMatch(/MAIN MENU/i);
+       |                        ^
+    131|     });
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 184 passed (186)
+   Start at  09:05:56
+   Duration  6.95s (transform 527ms, setup 125ms, import 593ms, tests 7.02s, environment 1ms)
+

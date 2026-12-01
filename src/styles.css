@@ -168,6 +168,21 @@ body.plain-mode #terminal::before {
   display: none;
 }
 
+/* CRT off: hide scanlines and glow effects */
+body.no-crt-effects #terminal::before {
+  display: none;
+}
+
+body.no-crt-effects #terminal {
+  animation: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+body.no-crt-effects #terminal > div {
+  background-color: var(--color-blue, #0000aa);
+}
+
 /* Throttled output animation (only when CRT is on) */
 @keyframes flicker {
   0% { opacity: 1; }

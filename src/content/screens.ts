@@ -61,5 +61,5 @@ export function getHelpScreen(): string {
     '  time you visit it.                                                           ',
   ];
 
-  return `${style}` + box('HELP', lines, 80) + '\nCommand? ';
+  return `${style}` + box('HELP', lines, 80);
 }
