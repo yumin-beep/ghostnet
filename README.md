@@ -97,7 +97,11 @@ Each property has 100–200 runs with shrinking; if a property fails, fast-check
 ### Honest notes on development
 
 - **Visual mock**: A static mock (`docs/design/mock.html`) was created before coding and used as a reference for the main menu and terminal layout. This design-first approach helped establish the aesthetic.
-- **Manual fixes**: A few issues were fixed by hand outside Kiro (e.g., fixing the DOM render loop and certain styling refinements). These commits are marked "manual fix (not Kiro)" to distinguish them from Kiro-driven work.
+- **Manual fixes**: The following commits were fixed by hand outside Kiro to address specific issues:
+  - `207a626`: Fixed ANSI rendering for display/chat board posts
+  - `bce3c6e`: Corrected door game ending transitions
+  - `63f0b3c`: Refined terminal cursor rendering
+  - `5affa12`: Fixed DOM render loop (mixed Kiro + manual; see commit message for split)
 - **Plain text mode** (this final pass): Added semantic HTML rendering and aria-live regions for screen reader accessibility. Fully keyboard-navigable in both CRT and plain text modes.
 
 ## Accessibility

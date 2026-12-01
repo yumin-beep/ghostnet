@@ -1,0 +1,13 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/kang-yumin/Documents/GitHub/ghostnet
+
+
+ Test Files  19 passed (19)
+      Tests  323 passed (323)
+   Start at  10:05:05
+   Duration  6.96s (transform 1.74s, setup 182ms, import 2.04s, tests 7.11s, environment 1ms)
+

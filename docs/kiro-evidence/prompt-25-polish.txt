@@ -1,0 +1,5 @@
+Polish pass (no shell commands; I run npm test and the browser):
+1. Door game: one fight must cost 15 to 25 HP (before items). Check src/door/combat-system.ts and action-handler.ts and adjust; update tests to assert that range.
+2. Main menu contrast: the dim texts (the "[214 posts]" style counts and the "Seoul, 1996. Lines open all night." line) are hard to read on the blue background. Use a brighter colour (e.g. bright cyan or white) while keeping the haunted look.
+3. Sysop memory (R5): when the user enters the chat room after reading a board or a post, the sysop's first or second reply mentions it once, e.g. "You were reading 'The Last Log Entry' on the Free board. He never finished it." Use the existing Session_Context_Manager. Add a test.
+4. README: in the "Manual fixes" note, list the commits made by hand: 207a626, bce3c6e, 63f0b3c, and the mixed commit 5affa12 (part Kiro, part manual; its message says which).

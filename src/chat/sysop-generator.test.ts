@@ -161,6 +161,27 @@ describe('Sysop_Generator - Property-Based Tests (Requirement 3)', () => {
     expect(foundPersonalized).toBe(true);
   });
 
+  it('should reference most recent board visited (Requirement R5)', () => {
+    const ctx = Session_Context_Manager.createContext();
+    Session_Context_Manager.recordBoardVisit(ctx, 'Free');
+    Session_Context_Manager.recordBoardVisit(ctx, 'Humor');
+    Session_Context_Manager.recordBoardVisit(ctx, 'Game Club');
+
+    // Most recent is Game Club
+    let foundGameClubRef = false;
+
+    for (let i = 0; i < 100; i++) {
+      const reply = Sysop_Generator.generateReply('talk', ctx);
+      if (reply.includes('Game Club')) {
+        foundGameClubRef = true;
+        break;
+      }
+    }
+
+    // Should find reference to most recent board with reasonable probability
+    expect(foundGameClubRef).toBe(true);
+  });
+
   it('should track game ending context', () => {
     const ctx = Session_Context_Manager.createContext();
     Session_Context_Manager.recordGamePlayed(ctx, 'shutdown');

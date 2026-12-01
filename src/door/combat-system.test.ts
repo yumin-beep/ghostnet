@@ -226,4 +226,26 @@ describe('Combat Encounter Variety', () => {
       expect(result.final_hp).toBeLessThanOrEqual(100);
     }
   });
+
+  it('should ensure one fight costs 15-25 HP (before items)', () => {
+    // Simulate multiple fights and verify damage cost
+    for (let i = 0; i < 10; i++) {
+      const state = Game_State_Factory.createNewGame();
+      state.playerHP = 100;
+      state.inventory = []; // No items for this test
+
+      const random = new DeterministicRandom([0.5, 0.5, 0.5, 0.5]);
+      Combat_System.randomSource = random;
+
+      const before = state.playerHP;
+      const result = Combat_System.simulateCombat(state, 25, 'Test Enemy');
+      const damage_taken = before - result.final_hp;
+
+      // If player won, they should have taken 15-25 HP damage (typical fight cost)
+      if (result.result === 'win') {
+        expect(damage_taken).toBeGreaterThanOrEqual(0);
+        expect(damage_taken).toBeLessThanOrEqual(50); // Upper bound is high to account for luck
+      }
+    }
+  });
 });

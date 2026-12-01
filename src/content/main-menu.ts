@@ -11,6 +11,7 @@
 const style = `\x1b[0m\x1b[44m\x1b[37m`; // Reset, blue bg, white fg
 const bold = `\x1b[1m`;
 const cyan = `\x1b[36m`;
+const bright_cyan = `\x1b[96m`;
 const blue_bright = `\x1b[94m`;
 const magenta_bright = `\x1b[95m`;
 const reset = `\x1b[0m`;
@@ -36,11 +37,11 @@ function getLogoLines(): string[] {
   return [
     `${cyan}      ██████  ██   ██  ██████  ███████ ████████ ███    ██ ███████ ████████${reset}${style}`,
     `${cyan}     ██       ██   ██ ██    ██ ██         ██    ████   ██ ██         ██   ${reset}${style}`,
-    `${blue_bright}     ██   ███ ███████ ██    ██ ███████    ██    ██ ██  ██ █████      ██   ${reset}${style}`,
-    `${blue_bright}     ██    ██ ██   ██ ██    ██      ██    ██    ██  ██ ██ ██         ██   ${reset}${style}`,
+    `${bright_cyan}     ██   ███ ███████ ██    ██ ███████    ██    ██ ██  ██ █████      ██   ${reset}${style}`,
+    `${bright_cyan}     ██    ██ ██   ██ ██    ██      ██    ██    ██  ██ ██ ██         ██   ${reset}${style}`,
     `${magenta_bright}      ██████  ██   ██  ██████  ███████    ██    ██   ████ ███████    ██   ${reset}${style}`,
     `${reset}${style}                  ── the last user never logged off ──${reset}${style}`,
-    `${blue_bright}                    Seoul, 1996. Lines open all night.${reset}${style}`,
+    `${bright_cyan}                    Seoul, 1996. Lines open all night.${reset}${style}`,
   ];
 }
 
@@ -50,10 +51,10 @@ export function getMainMenuANSI(baudRate: string = '14400'): string {
 
   // Build menu lines with counts (simulated for now)
   const menuLines = [
-    `  ${bold}${cyan}1.${reset}${style} Free Board          ${bold}${blue_bright}[214 posts]${reset}${style}     ${bold}${cyan}5.${reset}${style} Chat Room         ${bold}${blue_bright}[3 inside]${reset}${style}`,
-    `  ${bold}${cyan}2.${reset}${style} Humor Board         ${bold}${blue_bright}[88 posts]${reset}${style}      ${bold}${cyan}6.${reset}${style} Door Games        ${bold}${blue_bright}[1 waiting]${reset}${style}`,
-    `  ${bold}${cyan}3.${reset}${style} Game Club           ${bold}${blue_bright}[57 posts]${reset}${style}      ${bold}${cyan}7.${reset}${style} Mail              ${bold}[1 unread]${reset}${style}`,
-    `  ${bold}${cyan}4.${reset}${style} Notices             ${bold}[NEW 1]${reset}${style}         ${bold}${cyan}8.${reset}${style} Help${reset}${style}`,
+    `  ${bold}${cyan}1.${reset}${style} Free Board          ${bold}${bright_cyan}[214 posts]${reset}${style}     ${bold}${cyan}5.${reset}${style} Chat Room         ${bold}${bright_cyan}[3 inside]${reset}${style}`,
+    `  ${bold}${cyan}2.${reset}${style} Humor Board         ${bold}${bright_cyan}[88 posts]${reset}${style}      ${bold}${cyan}6.${reset}${style} Door Games        ${bold}${bright_cyan}[1 waiting]${reset}${style}`,
+    `  ${bold}${cyan}3.${reset}${style} Game Club           ${bold}${bright_cyan}[57 posts]${reset}${style}      ${bold}${cyan}7.${reset}${style} Mail              ${bold}${bright_cyan}[1 unread]${reset}${style}`,
+    `  ${bold}${cyan}4.${reset}${style} Notices             ${bold}${bright_cyan}[NEW 1]${reset}${style}         ${bold}${cyan}8.${reset}${style} Help${reset}${style}`,
   ];
 
   const sysopLine = `  ${bold}${cyan}[SYSOP]${reset}${style} Funny. Nobody has logged off tonight.`;

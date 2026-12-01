@@ -63,8 +63,8 @@ export class Sysop_Generator {
     const refs: string[] = [];
 
     if (ctx.boards_visited && ctx.boards_visited.length > 0) {
-      const board = ctx.boards_visited[0]; // Use most recent or first
-      refs.push(`I see you visited the ${board} board.`);
+      const board = ctx.boards_visited[ctx.boards_visited.length - 1]; // Use most recent board
+      refs.push(`You were reading the ${board} board. I remember.`);
     }
 
     if (ctx.game_played && ctx.game_ending_reached) {

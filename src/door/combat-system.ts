@@ -51,8 +51,8 @@ export class CombatState {
    * Calculate damage from bare hands or weapon
    */
   private calculatePlayerDamage(inventory: ItemId[]): number {
-    // Base damage from bare hands (8-12 instead of 3-8 for faster encounters)
-    let damage = this.random_source.randomInt(8, 12);
+    // Base damage from bare hands (10-15 for typical 15-25 HP cost per fight)
+    let damage = this.random_source.randomInt(10, 15);
 
     // Check for weapons in inventory and use the best one
     let best_bonus = 0;
@@ -70,8 +70,8 @@ export class CombatState {
    * Calculate enemy damage
    */
   private calculateEnemyDamage(): number {
-    // Reduced to 4-10 (was 5-15) so a typical night of 2-3 fights is survivable
-    return this.random_source.randomInt(4, 10);
+    // Range to ensure typical fight costs 15-25 HP total damage taken
+    return this.random_source.randomInt(5, 12);
   }
 
   /**
