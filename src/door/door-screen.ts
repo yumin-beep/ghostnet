@@ -8,8 +8,65 @@ import { Ending_Resolver } from './ending-resolver';
 import { Score_Calculator, HallOfFameEntry } from './score-calculator';
 
 /**
+ * Get narrative text for the last action based on game state
+ */
+function getLastActionNarrative(state: Game_State, lastChoiceIdx: number): string {
+  if (lastChoiceIdx < 0 || lastChoiceIdx >= state.choices.length) {
+    return '';
+  }
+
+  const lastChoice = state.choices[lastChoiceIdx];
+  const dialogues: Record<string, string[]> = {
+    patrol: [
+      'You patrol the network. A ghost appears and whispers a secret: "Some data is still alive."',
+      'You patrol the boards. Among corrupted files, you find something valuable.',
+      'The digital corruption ripples across the network. You feel a sharp pain.',
+      'You explore the system. Fragments of old memories drift by.',
+    ],
+    fix: [
+      'You carefully repair a corrupted line. The network stabilizes. You recover something precious.',
+      'The repair works. Something precious has been saved from the void.',
+      'You attempt the repair, but the corruption lashes out. You are burned by digital electricity.',
+      'The file resists. It lashes out at you with malicious code.',
+    ],
+    talk: [
+      'The ghost speaks: "Some of us never left. We couldn\'t bear to disconnect."',
+      'A faint voice: "You\'re the first visitor in so long. The network remembers."',
+      'The ghost shares: "If you gather the pieces of the network\'s memory, you might understand."',
+      'The ghost warns: "Be careful. Not all corruption is accidental."',
+    ],
+    fight: [
+      'You confront a corrupted entity. The digital duel is fierce. Its form dissolves.',
+      'You defeat the corrupted file. Its form dissolves into harmless data fragments.',
+      'The corruption overwhelms you. Everything goes dark.',
+      'You cannot fight it alone. The network claims you.',
+    ],
+  };
+
+  const lines = dialogues[lastChoice] || [];
+  if (lines.length === 0) return '';
+
+  // Use turn number for deterministic selection
+  const idx = state.turnCount % lines.length;
+  return lines[idx];
+}
+
+/**
+ * Get scene text based on turn number
+ */
+function getSceneText(turnCount: number): string {
+  if (turnCount <= 2) {
+    return '  The network hums around you, alive but fading.\n  You sense the presence of ghosts, waiting in the dark.';
+  } else if (turnCount <= 5) {
+    return '  Midnight approaches. The corrupted files pulse with strange energy.\n  Time is running out. The network grows colder.';
+  } else {
+    return '  Near dawn. The network feels like a tomb, beautiful and silent.\n  One last chance to find the truth before it fades forever.';
+  }
+}
+
+/**
  * Render the current game state as an 80×25 ANSI screen
- * Shows: title, turn counter, HP bar, inventory, scene, and numbered choices
+ * Shows: title, turn counter, HP bar, inventory, scene, turn result, and numbered choices
  */
 export function renderGamePlayScreen(state: Game_State): string {
   const lines: string[] = [];
@@ -46,10 +103,25 @@ export function renderGamePlayScreen(state: Game_State): string {
   }
   lines.push('');
 
-  // Scene text (placeholder narrative)
+  // Last turn narrative (if any actions taken)
+  if (state.choices.length > 0) {
+    const narrative = getLastActionNarrative(state, state.choices.length - 1);
+    if (narrative) {
+      lines.push('Last Turn:');
+      const narrativeLines = wrapText(narrative, 70);
+      for (const line of narrativeLines) {
+        lines.push(`  ${line}`);
+      }
+      lines.push('');
+    }
+  }
+
+  // Scene text (changes with turn number)
   lines.push('Scene:');
-  lines.push('  The network hums around you. Data flows like water.');
-  lines.push('  You sense the presence of ghosts, waiting...');
+  const sceneLines = getSceneText(state.turnCount).split('\n');
+  for (const line of sceneLines) {
+    lines.push(line);
+  }
   lines.push('');
 
   // Actions / Choices
@@ -59,8 +131,6 @@ export function renderGamePlayScreen(state: Game_State): string {
   lines.push('  [2] Fix      - Repair network systems');
   lines.push('  [3] Talk     - Speak with the ghosts');
   lines.push('  [4] Fight    - Combat corruption');
-  lines.push('');
-  lines.push('  [H] Hall of Fame  [X] Quit');
   lines.push('');
 
   // Pad to 25 lines

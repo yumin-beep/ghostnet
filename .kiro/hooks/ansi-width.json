@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "name": "ansi-width",
+  "description": "Validate that all rendered screens and posts fit within 80 columns",
+  "trigger": "PostFileSave",
+  "matcher": {
+    "path": "/(src\/(content|door)\/.*\\.(ts|json))/"
+  },
+  "commands": [
+    {
+      "run": "node scripts/check-ansi-width.mjs",
+      "input": "file"
+    }
+  ]
+}

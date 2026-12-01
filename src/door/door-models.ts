@@ -35,6 +35,23 @@ export interface Ending {
 }
 
 /**
+ * Represents a turn result (what happened)
+ */
+export interface TurnResult {
+  action: string;
+  resultText: string;
+  hpChange: number;
+  itemsGained: ItemId[];
+  itemsLost: ItemId[];
+  combatInfo?: {
+    enemy: string;
+    playerDamage: number;
+    enemyDamage: number;
+    won: boolean;
+  };
+}
+
+/**
  * Represents the complete game state at any turn
  */
 export interface Game_State {

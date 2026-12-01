@@ -3,9 +3,9 @@
  * Implements patrol, fix, talk, and fight actions
  */
 
-import { Game_State, ActionResult, ItemId } from './door-models';
+import { Game_State, ActionResult, ItemId, ITEM_REGISTRY } from './door-models';
 import { Game_State_Updater } from './game-state';
-import { Combat_System, RandomSource, DEFAULT_RANDOM_SOURCE } from './combat-system';
+import { Combat_System, CombatState, RandomSource, DEFAULT_RANDOM_SOURCE } from './combat-system';
 
 /**
  * Action handler registry
@@ -21,7 +21,6 @@ export class Action_Handler {
    * Patrol a board: encounter a ghost, find an item, or observe corruption
    */
   static patrol(state: Game_State): Game_State {
-    const boards = ['Free', 'Humor', 'Game Club'];
     const encounter_type = this.random_source.randomInt(0, 2);
 
     let updated = Game_State_Updater.recordChoice(state, 'patrol');
@@ -52,15 +51,15 @@ export class Action_Handler {
    * Fix a line: attempt network repair with risk/reward
    */
   static fix(state: Game_State): Game_State {
-    let updated = Game_State_Updater.recordChoice(state, 'fix');
-
     const success = this.random_source.random() > 0.5;
+    let updated = Game_State_Updater.recordChoice(state, 'fix');
 
     if (success) {
       // Success: gain a helpful item
       const items: ItemId[] = ['memory_shard', 'backup_tape'];
       const item = items[this.random_source.randomInt(0, items.length - 1)];
       updated = Game_State_Updater.addItem(updated, item);
+      updated = Game_State_Updater.updateHP(updated, 10);
     } else {
       // Failure: lose HP
       updated = Game_State_Updater.updateHP(updated, -15);
@@ -71,20 +70,30 @@ export class Action_Handler {
 
   /**
    * Talk to a ghost: dialog tree with hints
-   * This records the choice but doesn't immediately change state
    */
   static talk(state: Game_State): Game_State {
     return Game_State_Updater.recordChoice(state, 'talk');
   }
 
   /**
-   * Fight a corrupted file: enter combat
+   * Fight a corrupted file: combat
    */
   static fight(state: Game_State): Game_State {
-    // For the action handler, we just record the choice
-    // Combat resolution happens in the game loop
+    // Generate enemy
+    const enemy = Combat_System.generateEnemy(state.turnCount);
+    const combat = new CombatState(state.playerHP, enemy.max_hp, enemy.name, this.random_source);
 
-    return Game_State_Updater.recordChoice(state, 'fight');
+    let updated = Game_State_Updater.recordChoice(state, 'fight');
+
+    // Resolve combat
+    while (!combat.isCombatOver()) {
+      combat.resolvePlayerAttack(state.inventory);
+    }
+
+    // Update player HP
+    updated = Game_State_Updater.updateHP(updated, combat.player_hp - state.playerHP);
+
+    return updated;
   }
 
   /**

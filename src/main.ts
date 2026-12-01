@@ -790,22 +790,19 @@ class GhostNetApp {
   }
 
   /**
-   * Get door games screen
+   * Get door games screen - now starts a new game directly
    */
   private getDoorGamesScreen(): string {
-    const style = `\x1b[0m\x1b[44m\x1b[37m`;
-    const bold = `\x1b[1m`;
-    const reset = `\x1b[0m`;
+    // Start a new door game
+    if (!this.doorGame) {
+      this.doorGame = new Door_Game();
+    }
+    const state = this.doorGame.startNewGame();
+    this.appMode = 'door';
+    this.screenContext = 'door_game';
     
-    let output = `${style}${bold}[The Last Night Shift]${reset}${style}\n\n`;
-    output += `A turn-based door game where you play as the last operator,\n`;
-    output += `witnessing the final night of the network.\n\n`;
-    output += `Multiple endings, hidden paths, and secrets to discover.\n\n`;
-    output += `Use 'go door' to start a new game.\n`;
-    output += `Use 'go hall' to see the Hall of Fame.\n`;
-    output += `Use 'p' to return to the main menu.`;
-    
-    return output;
+    // Return the game play screen directly (no info screen)
+    return renderGamePlayScreen(state);
   }
 
   /**

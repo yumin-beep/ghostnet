@@ -15,6 +15,16 @@ npm test        # Vitest + fast-check property tests
 npm run build   # static build in dist/
 ```
 
+## Kiro hooks
+
+Three validation hooks run automatically on file save (via `.kiro/hooks/`):
+
+1. **ansi-width** — Checks that all rendered screens and seed posts fit within 80 columns (stripping ANSI codes). Runs `node scripts/check-ansi-width.mjs` on saves to `src/content/` and `src/door/`.
+
+2. **content-safety** — Validates seed posts for unsafe content: Hangul characters, real Korean network brand names (Hitel, Chollian, Nownuri, Unitel), and real phone number patterns. Runs `node scripts/check-content.mjs` on saves to `src/content/posts/*.json`.
+
+3. **related-tests** — Runs `npx vitest related --run` on the saved TypeScript file to execute related unit tests after each change.
+
 ## How it was made
 
 - Built with Kiro: steering files in `.kiro/steering/`, specs in `.kiro/specs/` (requirements, design, tasks), run with the Kiro CLI. Prompts and run logs are in `docs/kiro-evidence/`.

@@ -1,0 +1,12 @@
+Two parts, one pass, no shell commands (I run npm test and the browser).
+
+A. Door game polish (task 8 follow-up):
+1. Main menu 6 (Door Games) should start a new night directly, not show the info screen that asks for `go door`.
+2. After each choice the screen must show what happened: a 2-4 line result text (e.g. "You patrol the Humor board. A ghost has left a joke nobody laughed at in 1999. +5 score"), HP change, item found, combat rounds. Right now choosing 4 (Fight) only advances the turn and the scene text never changes.
+3. Scene text must change with the turn number (early night / midnight / near dawn).
+
+B. Agent hooks in .kiro/hooks/ (JSON, schema version "v1", see https://kiro.dev/docs/hooks): create three hook files, each running a small Node script in scripts/ that exits non-zero with a clear message on failure:
+1. ansi-width.json - trigger PostFileSave, matcher for src/content/ and src/door/ .ts/.json files -> `node scripts/check-ansi-width.mjs` checks that every rendered screen and seed post line is at most 80 columns (strip ANSI codes).
+2. content-safety.json - trigger PostFileSave, matcher for src/content/posts/*.json -> `node scripts/check-content.mjs` fails on Hangul characters, real Korean network brand names (Hitel, Chollian, Nownuri, Unitel), and phone-number patterns.
+3. related-tests.json - trigger PostFileSave, matcher for src/**/*.ts -> `npx vitest related --run` on the saved file path read from STDIN JSON.
+Add a short section "Kiro hooks" to README.md listing the three hooks. Keep all tests passing; add unit tests for the two check scripts' pure functions if easy.

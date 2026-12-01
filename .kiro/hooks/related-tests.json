@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "name": "related-tests",
+  "description": "Run tests related to the saved source file",
+  "trigger": "PostFileSave",
+  "matcher": {
+    "path": "/(src\\/.*\\.ts)/"
+  },
+  "commands": [
+    {
+      "run": "npx vitest related --run",
+      "input": "file"
+    }
+  ]
+}
