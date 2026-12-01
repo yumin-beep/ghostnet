@@ -21,6 +21,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawn } from 'child_process';
+import { fileURLToPath } from 'url';
 
 /**
  * Check a JSON post file for 80-column compliance
@@ -106,6 +107,22 @@ function isScreenTsFile(filePath) {
 }
 
 /**
+ * Log hook run to docs/kiro-evidence/hook-runs.log
+ */
+function logHookRun(filePath, result) {
+  try {
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    const logPath = path.join(__dirname, '..', 'docs', 'kiro-evidence', 'hook-runs.log');
+    const isoTimestamp = new Date().toISOString();
+    const scriptName = 'check-ansi-width.mjs';
+    const logLine = `${isoTimestamp} ${scriptName} ${filePath} ${result}\n`;
+    fs.appendFileSync(logPath, logLine, 'utf-8');
+  } catch (err) {
+    // Silent fail: do not interrupt the hook
+  }
+}
+
+/**
  * Run vitest for screen-width tests
  */
 async function runVitestScreenTests() {
@@ -157,6 +174,8 @@ async function main() {
 function processFiles(stdinInput, argFilePaths) {
   let filePaths = [];
   let shouldRunVitest = false;
+  let isFromHook = !!stdinInput;
+  let hookedFilePath = null;
 
   if (stdinInput) {
     // Hook input: JSON on STDIN
@@ -169,6 +188,7 @@ function processFiles(stdinInput, argFilePaths) {
     }
 
     const filePath = extractFilePath(hookData);
+    hookedFilePath = filePath;
     
     if (filePath) {
       if (isJsonPostFile(filePath)) {
@@ -204,6 +224,12 @@ function processFiles(stdinInput, argFilePaths) {
         console.error(error);
       }
     }
+  }
+
+  // Log hook run if from STDIN
+  if (isFromHook && hookedFilePath) {
+    const logResult = hasErrors ? `fail: validation errors` : `ok`;
+    logHookRun(hookedFilePath, logResult);
   }
 
   if (filePaths.length > 0) {

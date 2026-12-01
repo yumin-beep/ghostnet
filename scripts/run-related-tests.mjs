@@ -18,6 +18,9 @@
  */
 
 import { spawn } from 'child_process';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 /**
  * Extract file path from hook input JSON
@@ -32,6 +35,22 @@ function extractFilePath(hookData) {
  */
 function isRelevantFile(filePath) {
   return filePath.endsWith('.ts') && !filePath.endsWith('.test.ts') && !filePath.endsWith('.spec.ts');
+}
+
+/**
+ * Log hook run to docs/kiro-evidence/hook-runs.log
+ */
+function logHookRun(filePath, result) {
+  try {
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    const logPath = path.join(__dirname, '..', 'docs', 'kiro-evidence', 'hook-runs.log');
+    const isoTimestamp = new Date().toISOString();
+    const scriptName = 'run-related-tests.mjs';
+    const logLine = `${isoTimestamp} ${scriptName} ${filePath} ${result}\n`;
+    fs.appendFileSync(logPath, logLine, 'utf-8');
+  } catch (err) {
+    // Silent fail: do not interrupt the hook
+  }
 }
 
 /**
@@ -59,6 +78,9 @@ async function main() {
 }
 
 function processFile(input) {
+  let isFromHook = !!input;
+  let hookedFilePath = null;
+
   if (!input) {
     console.log(`ok: 0 files checked`);
     process.exit(0);
@@ -73,6 +95,7 @@ function processFile(input) {
   }
 
   const filePath = extractFilePath(hookData);
+  hookedFilePath = filePath;
   
   if (!filePath) {
     console.log(`ok: 0 files checked`);
@@ -91,11 +114,20 @@ function processFile(input) {
   });
 
   vitest.on('close', (code) => {
+    // Log hook run if from STDIN
+    if (isFromHook && hookedFilePath) {
+      const logResult = code === 0 ? `ok` : `fail: tests failed`;
+      logHookRun(hookedFilePath, logResult);
+    }
     process.exit(code ?? 0);
   });
 
   vitest.on('error', (err) => {
     console.error(`Failed to spawn vitest: ${err.message}`);
+    // Log hook run if from STDIN
+    if (isFromHook && hookedFilePath) {
+      logHookRun(hookedFilePath, `fail: vitest error`);
+    }
     process.exit(2);
   });
 }

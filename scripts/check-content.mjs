@@ -20,6 +20,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
 /**
  * Extract file path from hook input JSON
@@ -41,6 +42,22 @@ function isRelevantFile(filePath) {
  */
 function hasHangul(str) {
   return /[\uAC00-\uD7AF]/.test(str);
+}
+
+/**
+ * Log hook run to docs/kiro-evidence/hook-runs.log
+ */
+function logHookRun(filePath, result) {
+  try {
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    const logPath = path.join(__dirname, '..', 'docs', 'kiro-evidence', 'hook-runs.log');
+    const isoTimestamp = new Date().toISOString();
+    const scriptName = 'check-content.mjs';
+    const logLine = `${isoTimestamp} ${scriptName} ${filePath} ${result}\n`;
+    fs.appendFileSync(logPath, logLine, 'utf-8');
+  } catch (err) {
+    // Silent fail: do not interrupt the hook
+  }
 }
 
 /**
@@ -147,6 +164,8 @@ async function main() {
 function processFiles(stdinInput, argFilePaths) {
   let filePaths = [];
   let checkedCount = 0;
+  let isFromHook = !!stdinInput;
+  let hookedFilePath = null;
 
   if (stdinInput) {
     // Hook input: JSON on STDIN
@@ -159,6 +178,7 @@ function processFiles(stdinInput, argFilePaths) {
     }
 
     const filePath = extractFilePath(hookData);
+    hookedFilePath = filePath;
     
     // If we got a file path, check it (skip if not relevant)
     if (filePath) {
@@ -189,6 +209,12 @@ function processFiles(stdinInput, argFilePaths) {
       }
     }
     checkedCount++;
+  }
+
+  // Log hook run if from STDIN
+  if (isFromHook && hookedFilePath) {
+    const logResult = hasErrors ? `fail: ${checkedCount} errors` : `ok`;
+    logHookRun(hookedFilePath, logResult);
   }
 
   console.log(`ok: ${checkedCount} files checked`);
