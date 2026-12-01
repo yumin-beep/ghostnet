@@ -201,17 +201,17 @@ export class Modem_Handshake {
     for (let i = 0; i < this.lines.length; i++) {
       const line = this.lines[i];
 
+      // Allow skip after first line is displayed
+      if (i === 0) {
+        this.canSkip = true;
+      }
+
       // Emit the line event immediately (this is when the line appears on screen)
       yield {
         line,
         lineIndex: i,
         totalLines: this.lines.length,
       };
-
-      // Allow skip after first line is displayed
-      if (i === 0) {
-        this.canSkip = true;
-      }
 
       // After emitting the line, play audio and wait for the phase to complete
       // This keeps the lines timed to their corresponding audio events
