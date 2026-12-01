@@ -20,7 +20,6 @@
 
 import fs from 'fs';
 import path from 'path';
-import { glob } from 'glob';
 
 /**
  * Check content for Hangul characters (U+AC00 to U+D7AF)
@@ -46,6 +45,32 @@ function hasRealPhoneNumbers(str) {
   // Real mobile: 010-XXXX-XXXX, 011-XXXX-XXXX, etc.
   const realPatterns = /\b(02|031|032|033|041|042|043|051|052|053|054|055|061|062|063|064|070|010|011|016|017|018|019)-\d{3,4}-\d{4}\b/;
   return realPatterns.test(str);
+}
+
+/**
+ * Recursively find all .json files in a directory
+ */
+function findJsonFiles(dir) {
+  const results = [];
+
+  function walk(current) {
+    try {
+      const entries = fs.readdirSync(current, { withFileTypes: true });
+      for (const entry of entries) {
+        const fullPath = path.join(current, entry.name);
+        if (entry.isDirectory()) {
+          walk(fullPath);
+        } else if (entry.isFile() && entry.name.endsWith('.json')) {
+          results.push(fullPath);
+        }
+      }
+    } catch (err) {
+      // Skip directories we cannot read
+    }
+  }
+
+  walk(dir);
+  return results;
 }
 
 /**
@@ -82,14 +107,45 @@ function checkFile(filePath) {
 /**
  * Main: read file paths from STDIN JSON (hook protocol) or args
  */
-async function main() {
-  let input = '';
+function main() {
+  // If arguments are provided, process them directly (no STDIN expected)
+  if (process.argv.length > 2) {
+    const filePaths = process.argv.slice(2);
+    let hasErrors = false;
+    for (const filePath of filePaths) {
+      const result = checkFile(filePath);
+      if (!result.valid) {
+        hasErrors = true;
+        for (const error of result.errors) {
+          console.error(error);
+        }
+      }
+    }
+    process.exit(hasErrors ? 1 : 0);
+    return;
+  }
 
+  // Otherwise, try to read from STDIN
+  let input = '';
   process.stdin.setEncoding('utf-8');
 
-  for await (const chunk of process.stdin) {
+  process.stdin.on('data', (chunk) => {
     input += chunk;
-  }
+  });
+
+  process.stdin.on('end', () => {
+    processInput(input);
+  });
+
+  // Set a timeout: if no STDIN arrives quickly, process without it
+  setTimeout(() => {
+    if (input === '' && process.stdin.isTTY) {
+      processInput(input);
+    }
+  }, 100);
+}
+
+function processInput(input) {
 
   let filePaths = [];
 
@@ -110,15 +166,12 @@ async function main() {
     }
 
     filePaths = [filePath];
-  } else if (process.argv.length > 2) {
-    // Direct command: file paths as arguments
-    filePaths = process.argv.slice(2);
   } else {
-    // Direct command: no args, check all content files
+    // No args, no STDIN: check all content files
     try {
-      filePaths = await glob('src/content/**/*.json');
+      filePaths = findJsonFiles('src/content');
     } catch (err) {
-      console.error(`Glob error: ${err.message}`);
+      console.error(`Error scanning content directory: ${err.message}`);
       process.exit(2);
     }
   }
@@ -137,7 +190,4 @@ async function main() {
   process.exit(hasErrors ? 1 : 0);
 }
 
-main().catch((err) => {
-  console.error(`Fatal error: ${err.message}`);
-  process.exit(2);
-});
+main();
