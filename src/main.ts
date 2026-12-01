@@ -72,7 +72,7 @@ class GhostNetApp {
   private isPlainTextMode: boolean = false;
   private isConnected: boolean = false;
   private commandLine: string = '';
-  private handshakeSkipped: boolean = false;
+  private handshakeSkipped: boolean = false;  // Flag to skip handshake mid-sequence
   private appMode: AppMode = 'command';
   private screenContext: ScreenContext = 'other';
   private postBuffer: string = '';  // Accumulates text in post-writing mode
@@ -221,6 +221,11 @@ class GhostNetApp {
         }
       } else if (e.key.length === 1) {
         e.preventDefault();
+        // During handshake, any key skips the sequence
+        if (!this.isConnected && this.handshakeSkipped === false && this.commandLine === '') {
+          this.handshakeSkipped = true;
+          return;
+        }
         // Route based on app mode; preserve original case
         if (this.appMode === 'chat') {
           this.commandLine += e.key;
@@ -264,34 +269,47 @@ class GhostNetApp {
 
   /**
    * Start dial-in handshake sequence
+   * Renders each line as it's emitted from the handshake async iterator
    */
   private async startDialIn(): Promise<void> {
-    const lines = await this.handshake.start();
-    
-    // Display each line one by one with throttling based on baud rate
-    const throttleMs = this.getBaudRateThrottle();
-    
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      
-      // Add the line to the display
-      this.grid.clear();
-      
-      let displayContent = '';
-      for (let j = 0; j <= i; j++) {
-        displayContent += lines[j] + (j < i ? '\n' : '');
+    this.grid.clear();
+    const displayedLines: string[] = [];
+    let isSkipped = false;
+
+    try {
+      // Consume the async iterator: each iteration waits for the line's audio phase
+      for await (const event of this.handshake.start()) {
+        // Check if user pressed a key to skip (only after first line)
+        if (this.handshakeSkipped) {
+          isSkipped = true;
+          break;
+        }
+
+        displayedLines.push(event.line);
+
+        // Render all lines displayed so far
+        const displayContent = displayedLines.join('\n');
+        this.displayScreen(displayContent);
+
+        // Apply baud rate throttling on top of the audio timing
+        // (audio phases already have their own delays, this adds extra visual throttle)
+        const throttleMs = this.getBaudRateThrottle();
+        if (throttleMs > 0) {
+          await new Promise((resolve) => setTimeout(resolve, throttleMs));
+        }
       }
-      
-      this.displayScreen(displayContent);
-      
-      // Wait before showing next line (except the last)
-      if (i < lines.length - 1) {
-        await new Promise((resolve) => setTimeout(resolve, throttleMs));
+
+      // If not skipped, hold the final log for about 1 second before showing menu
+      if (!isSkipped) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
       }
+    } catch (e) {
+      // If iterator is aborted/cancelled, still proceed to menu
     }
 
-    // After handshake completes, show main menu
+    // After handshake completes (or skipped), show main menu
     this.isConnected = true;
+    this.handshakeSkipped = false; // Reset for next session
     this.showMainMenu();
   }
 

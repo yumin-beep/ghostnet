@@ -160,9 +160,19 @@ export class Audio_Synthesizer {
 }
 
 /**
+ * HandshakeLineEvent: Emitted when a new line is ready
+ */
+export interface HandshakeLineEvent {
+  line: string;
+  lineIndex: number;
+  totalLines: number;
+}
+
+/**
  * Modem_Handshake: Orchestrates the dial-in sequence
  *
- * Displays connection log line by line and plays audio synthesis.
+ * Emits line events with timing synchronized to audio phases.
+ * Each line is emitted at the moment its audio phase begins (or should begin if silent).
  */
 export class Modem_Handshake {
   private synthesizer: Audio_Synthesizer;
@@ -183,39 +193,42 @@ export class Modem_Handshake {
   }
 
   /**
-   * Start the handshake sequence
-   * Displays connection log line by line, plays audio if available
-   * Returns array of text lines for display
+   * Start the handshake sequence using async iterator pattern
+   * Each iteration yields the next line with its timing aligned to audio
+   * Usage: for await (const event of handshake.start()) { ... }
    */
-  async start(): Promise<string[]> {
-    const output: string[] = [];
-
-    // Display each line with timing
+  async *start(): AsyncGenerator<HandshakeLineEvent, void, unknown> {
     for (let i = 0; i < this.lines.length; i++) {
-      output.push(this.lines[i]);
+      const line = this.lines[i];
 
-      // Play audio during appropriate phases
+      // Emit the line event immediately (this is when the line appears on screen)
+      yield {
+        line,
+        lineIndex: i,
+        totalLines: this.lines.length,
+      };
+
+      // Allow skip after first line is displayed
+      if (i === 0) {
+        this.canSkip = true;
+      }
+
+      // After emitting the line, play audio and wait for the phase to complete
+      // This keeps the lines timed to their corresponding audio events
       if (i === 0) {
         // ATDT - dial tone for 2 seconds
         await this.synthesizer.playDial();
       } else if (i >= 1 && i <= 3) {
-        // Ringing phase - wait a bit
+        // Ringing phase - 400ms per ring
         await new Promise((resolve) => setTimeout(resolve, 400));
       } else if (i === 4) {
-        // CONNECT - play connect tone
+        // CONNECT - connect tone for 1 second
         await this.synthesizer.playConnect();
       } else if (i > 4) {
-        // Final auth/connect - wait
+        // Final auth/connect - 300ms per line
         await new Promise((resolve) => setTimeout(resolve, 300));
       }
-
-      // Allow skip after first line
-      if (i === 0) {
-        this.canSkip = true;
-      }
     }
-
-    return output;
   }
 
   /**

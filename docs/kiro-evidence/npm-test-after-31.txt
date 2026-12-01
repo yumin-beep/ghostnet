@@ -1,0 +1,94 @@
+
+> ghostnet@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 ./
+
+(node:45543) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 3)
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/audio/synthesizer.test.ts (8 tests | 3 failed) 12ms
+     × should play dial tone for ATDT phase (0ms timing) 3ms
+     × should ring for 400ms per ring (3 rings total = ~1200ms) 1ms
+     × should set canSkip flag after first line 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/audio/synthesizer.test.ts > Modem_Handshake > should play dial tone for ATDT phase (0ms timing)
+AssertionError: expected [ …(3) ] to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ src/audio/synthesizer.test.ts:81:20
+     79|     expect(events).toHaveLength(0);
+     80|     await vi.runOnlyPendingTimersAsync();
+     81|     expect(events).toHaveLength(1);
+       |                    ^
+     82|     expect(events[0].line).toBe('ATDT 555-0131');
+     83|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/audio/synthesizer.test.ts > Modem_Handshake > should ring for 400ms per ring (3 rings total = ~1200ms)
+TypeError: vi.getMsTimerCount is not a function
+ ❯ src/audio/synthesizer.test.ts:108:20
+    106|     // Get through ATDT (dial) phase
+    107|     await vi.runOnlyPendingTimersAsync();
+    108|     startTime = vi.getMsTimerCount();
+       |                    ^
+    109|     expect(events).toHaveLength(1);
+    110|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/audio/synthesizer.test.ts > Modem_Handshake > should set canSkip flag after first line
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/audio/synthesizer.test.ts:186:42
+    184|       for await (const event of handshake.start()) {
+    185|         if (event.lineIndex === 0) {
+    186|           expect(handshake.getCanSkip()).toBe(true);
+       |                                          ^
+    187|           break; // Exit early
+    188|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+AssertionError: expected false to be true // Object.is equality
+ ❯ src/audio/synthesizer.test.ts:186:42
+    184|       for await (const event of handshake.start()) {
+    185|         if (event.lineIndex === 0) {
+    186|           expect(handshake.getCanSkip()).toBe(true);
+       |                                          ^
+    187|           break; // Exit early
+    188|         }
+
+This error originated in "src/audio/synthesizer.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should set canSkip flag after first line". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 20 passed (21)
+      Tests  3 failed | 383 passed (386)
+     Errors  1 error
+   Start at  10:42:11
+   Duration  4.97s (transform 991ms, setup 119ms, import 1.21s, tests 5.15s, environment 1ms)
+
