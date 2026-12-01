@@ -1,0 +1,4 @@
+Three small bugs left after the last pass (found by clicking through). Minimal edits in src/main.ts only (plus a test if cheap). No shell commands.
+1. Write Post: body lines are not shown on screen while typing. After each Enter the screen must list the subject and every body line typed so far.
+2. After saving a post with /S the board list is shown, but typing the new post's number (e.g. 9) gives "Unknown command": the app mode is not set back to board_list after saving (and after cancel). Set appMode = 'board_list' and screenContext = 'board_list' whenever the board list is shown from the write flow.
+3. `go hall` from the main menu always shows "No scores recorded yet", while P on the ending screen shows the saved score. Make `go hall` (and H in the door game) read the same Hall of Fame storage as the P path (src/door/hall-of-fame-storage.ts).

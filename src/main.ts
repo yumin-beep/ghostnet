@@ -625,7 +625,7 @@ class GhostNetApp {
       // Check for cancel commands (X, T, /X all cancel)
       if (line.toLowerCase() === 'x' || line.toLowerCase() === 't' || line === '/X') {
         // Exit post mode without saving
-        this.appMode = 'command';
+        this.appMode = 'board_list';
         this.screenContext = 'board_list';
         this.postBuffer = [];
         this.postSubject = '';
@@ -670,8 +670,8 @@ class GhostNetApp {
             
             const result = this.boardManager.addPost(post);
             if (result.success) {
-              // Post saved, return to board list
-              this.appMode = 'command';
+              // Post saved, return to board list with proper app mode
+              this.appMode = 'board_list';
               this.screenContext = 'board_list';
               this.postBuffer = [];
               this.postSubject = '';
@@ -689,8 +689,7 @@ class GhostNetApp {
 
         // Add line to post buffer
         this.postBuffer.push(line);
-        this.renderCommandLine();
-        this.render();
+        this.displayScreen(this.getWritePostBodyScreen());
         return;
       }
 
@@ -854,11 +853,8 @@ class GhostNetApp {
       this.screenContext = 'door_game';
       return renderGamePlayScreen(state);
     } else if (lower === 'hall') {
-      // Show hall of fame
-      let hof: any[] = [];
-      if (this.doorGame) {
-        hof = this.doorGame.getHallOfFame();
-      }
+      // Show hall of fame - load from persistent storage
+      const hof = loadHallOfFame();
       this.appMode = 'command';
       this.screenContext = 'other';
       return renderHallOfFameScreen(hof);
@@ -949,18 +945,21 @@ class GhostNetApp {
    */
   private getWritePostBodyScreen(error?: string): string {
     let output = `\x1b[0m\x1b[44m\x1b[37m\x1b[1m[Write Post]\x1b[0m\x1b[44m\x1b[37m\n\n`;
-    output += `Subject: \x1b[1m${this.postSubject}\x1b[0m\x1b[44m\x1b[37m\n\n`;
-    if (error) {
-      output += `\x1b[1mError: ${error}\x1b[0m\x1b[44m\x1b[37m\n\n`;
-    }
-    output += `Enter message body (each line as typed):\n`;
-    output += `Press /S on its own line to save, or [X]/[T] to cancel.\n\n`;
+    output += `Subject: \x1b[1m${this.postSubject}\x1b[0m\x1b[44m\x1b[37m\n`;
     
+    // Always show accumulated body lines on screen
     if (this.postBuffer.length > 0) {
+      output += `\n`;
       for (const line of this.postBuffer) {
         output += `${line}\n`;
       }
     }
+    
+    output += `\n`;
+    if (error) {
+      output += `\x1b[1mError: ${error}\x1b[0m\x1b[44m\x1b[37m\n\n`;
+    }
+    output += `Press /S on its own line to save, or [X]/[T] to cancel.\n`;
     
     return output;
   }

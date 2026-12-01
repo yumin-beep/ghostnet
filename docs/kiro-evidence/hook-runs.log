@@ -57,3 +57,6 @@
 2026-12-01T07:04:27.599Z check-ansi-width.mjs src/door/door-ending-flow.test.ts ok
 2026-12-01T07:04:49.145Z run-related-tests.mjs src/main.ts ok
 2026-12-01T07:04:54.156Z run-related-tests.mjs src/main.ts ok
+2026-12-01T07:12:32.645Z run-related-tests.mjs src/main.ts ok
+2026-12-01T07:12:39.080Z run-related-tests.mjs src/main.ts ok
+2026-12-01T07:12:41.775Z run-related-tests.mjs src/main.ts ok
