@@ -105,6 +105,8 @@ Each property has 100–200 runs with shrinking; if a property fails, fast-check
   - `a9c4b62`: mixed commit; one test expectation in `src/main.test.ts` was changed by hand
   - `ff8e52e`: post view that never reaches the command line, relative paths in hook logs, `.gitignore` so evidence logs are kept (its message says which part was Kiro)
   - `42f13f7`: mixed commit; one Kiro change (ghost replies marked as haunted) was reverted by hand before the next Kiro run fixed the types
+  - `c287df5`: mixed commit; four new test files switched from `window` to `globalThis`, the storage date keeps its UTC marker, one mail-count test relaxed
+  - `ccae7d4`: mixed commit; the Write Post screen is redrawn after each body line
 - **Plain text mode** (this final pass): Added semantic HTML rendering and aria-live regions for screen reader accessibility. Fully keyboard-navigable in both CRT and plain text modes.
 
 ## Accessibility
