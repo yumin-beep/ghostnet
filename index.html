@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GhostNet</title>
+  <script type="module" crossorigin src="/ghostnet/assets/index-Dj82kXPu.js"></script>
+  <link rel="stylesheet" crossorigin href="/ghostnet/assets/index-D7doFizM.css">
+</head>
+<body>
+  <main id="app">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <label class="toggle">
+          <input type="checkbox" id="crt-toggle" aria-label="Toggle CRT effects" checked>
+          <span>CRT</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="plain-text-toggle" aria-label="Plain text mode">
+          <span>Plain text</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="mute-toggle" aria-label="Mute audio">
+          <span>Mute</span>
+        </label>
+      </div>
+      <div class="toolbar-right">
+        <label for="baud-selector" class="label">Baud:</label>
+        <select id="baud-selector" aria-label="Select baud rate">
+          <option value="14400" selected>14400</option>
+          <option value="9600">9600</option>
+          <option value="2400">2400</option>
+          <option value="unlimited">Unlimited</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="terminal-wrapper">
+      <div id="terminal" class="terminal" role="main" aria-label="GhostNet terminal display"></div>
+      <div id="plain-mode" class="plain-mode" role="main" aria-label="GhostNet terminal plain text" style="display: none;"></div>
+    </div>
+
+    <div id="mobile-keybar" class="mobile-keybar" style="display: none;" aria-label="Mobile command buttons">
+      <button class="key-btn" data-command="h" aria-label="Help">Help</button>
+      <button class="key-btn" data-command="t" aria-label="Top menu">Top</button>
+      <button class="key-btn" data-command="p" aria-label="Previous">Prev</button>
+      <button class="key-btn" data-command="bye" aria-label="Logoff">Logoff</button>
+      <input type="text" id="mobile-input" class="mobile-input" placeholder="Command" aria-label="Enter command">
+    </div>
+  </main>
+
+</body>
+</html>
