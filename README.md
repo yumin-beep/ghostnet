@@ -103,7 +103,8 @@ Each property has 100–200 runs with shrinking; if a property fails, fast-check
   - `5affa12`: mixed commit; the remaining fast-check v4 test arbitraries in `board-manager.test.ts` were changed by hand (the commit message says which part)
   - `63f0b3c`: the screen did not refresh after Enter/CONNECT (old frame never cleared), layout and CRT styles, README stub
   - `a9c4b62`: mixed commit; one test expectation in `src/main.test.ts` was changed by hand
-  - the commit that adds `src/boards/post-view.ts`: post view that never reaches the command line, relative paths in hook logs, `.gitignore` so evidence logs are kept (its message says which part was Kiro)
+  - `ff8e52e`: post view that never reaches the command line, relative paths in hook logs, `.gitignore` so evidence logs are kept (its message says which part was Kiro)
+  - `42f13f7`: mixed commit; one Kiro change (ghost replies marked as haunted) was reverted by hand before the next Kiro run fixed the types
 - **Plain text mode** (this final pass): Added semantic HTML rendering and aria-live regions for screen reader accessibility. Fully keyboard-navigable in both CRT and plain text modes.
 
 ## Accessibility
